@@ -116,7 +116,7 @@ main{max-width:1240px;margin:0 auto;padding:28px 20px 64px}h1{font-size:clamp(26
 <ul>
 <li>옆 회전은 정면과 30도 그림 두 장을 겹쳐 넘깁니다. 사이 각도, 옆모습, 뒷모습, 위아래 각도는 그림이 없습니다.</li>
 <li>거리는 그림을 키우는 것이라, 입체 인형처럼 가까이 서면 앞에 있는 손발이 커지는 변화는 없습니다.</li>
-<li>셀카 크기 그림(표정 24종, 머리 모양 일곱 가지)은 캐릭터1(하루), 캐릭터2(모아), 캐릭터3(시아)까지 들어왔습니다. 정면의 가슴 위·얼굴 화면에서 쓰이고, 옆 회전이나 전신 화면에서는 전신 그림으로 바뀝니다.</li>
+<li>셀카 크기 그림(표정 24종과 머리 모양)은 네 캐릭터 모두 들어왔습니다. 캐릭터4(작화선생)는 머리 모양이 네 가지입니다. 정면의 가슴 위·얼굴 화면에서 쓰이고, 옆 회전이나 전신 화면에서는 전신 그림으로 바뀝니다.</li>
 <li>표정 24종은 얼굴 전체를 바꿔 끼우는 그림이라, 그 표정에서는 깜빡임과 말하기가 쉽니다. 기본 얼굴에서만 눈·입 조각이 움직입니다.</li>
 <li>자세는 팔을 조금 벌리고 선 자세 하나입니다. 팔과 눈썹은 따로 움직이지 않습니다.</li>
 <li>옷은 티셔츠와 반바지 한 벌입니다. 색은 화면에서 덧입힌 것이고 어두운 옷은 밝은 색으로 잘 바뀌지 않습니다.</li>
@@ -144,8 +144,8 @@ fetchSet(S.who,S.ang);setTimeout(()=>{for(const [w] of WHO)for(const a of['v00',
 function chips(id,list,get,set,soon){const el=$(id);el.textContent='';for(const [v,label] of list){const b=document.createElement('button');b.textContent=label;if(soon){b.disabled=true;b.title='그림 준비 중'}else{b.setAttribute('aria-pressed',get()===v);b.onclick=()=>{set(v);sync()}}b.dataset.v=String(v);el.appendChild(b)}el._get=get}
 const GROUPS=[];
 function group(id,list,get,set){chips(id,list,get,set);GROUPS.push(id)}
-function sync(){for(const id of GROUPS){const el=$(id);[...el.children].forEach(c=>c.setAttribute('aria-pressed',String(el._get())===c.dataset.v))}for(const id of['talk','auto','sway','pause'])$(id).setAttribute('aria-pressed',S[id]);$('yawO').textContent=S.yaw+'도';$('distO').textContent=S.dist.toFixed(1)+'배';$('rollO').textContent=S.roll+'도';const has=!!SF[S.who];[...$('exprSoon').children].forEach(c=>{c.disabled=!has});[...$('hairStyle').children].forEach(c=>{c.disabled=!has&&c.dataset.v!=='H00'});$('selfNote').textContent=has?'':'이 인물의 셀카 크기 그림(표정 24종·머리 모양)은 준비 중입니다. 지금은 전신 그림에서 자른 얼굴을 보여 줍니다.'}
-function turn(w,a){if(w===S.who&&a===S.ang)return;if(w!==S.who&&!SF[w]){S.sx='B';S.hs='H00'}S.prev={who:S.who,ang:S.ang};S.fade=0;S.who=w;S.ang=a;fetchSet(w,a)}
+function sync(){for(const id of GROUPS){const el=$(id);[...el.children].forEach(c=>c.setAttribute('aria-pressed',String(el._get())===c.dataset.v))}for(const id of['talk','auto','sway','pause'])$(id).setAttribute('aria-pressed',S[id]);$('yawO').textContent=S.yaw+'도';$('distO').textContent=S.dist.toFixed(1)+'배';$('rollO').textContent=S.roll+'도';const has=!!SF[S.who];[...$('exprSoon').children].forEach(c=>{c.disabled=!has});[...$('hairStyle').children].forEach(c=>{c.disabled=!has&&c.dataset.v!=='H00';c.style.display=c.dataset.v==='H00'||(has?!!SF[S.who].hair[c.dataset.v]:c.dataset.v[0]==='H')?'':'none'});$('selfNote').textContent=has?'':'이 인물의 셀카 크기 그림(표정 24종·머리 모양)은 준비 중입니다. 지금은 전신 그림에서 자른 얼굴을 보여 줍니다.'}
+function turn(w,a){if(w===S.who&&a===S.ang)return;if(w!==S.who&&!SF[w]){S.sx='B';S.hs='H00'}if(w!==S.who&&SF[w]&&!SF[w].hair[S.hs])S.hs='H00';S.prev={who:S.who,ang:S.ang};S.fade=0;S.who=w;S.ang=a;fetchSet(w,a)}
 group('who',WHO,()=>S.who,v=>turn(v,S.ang));
 group('pose',[['quiet','기본 서기']],()=>'quiet',()=>{});
 chips('poseSoon',[['a','차렷'],['b','앉기'],['c','손 흔들기'],['d','팔짱'],['e','걷기'],['f','옆차기']],null,null,true);
@@ -163,7 +163,7 @@ group('bot',[['shorts','반바지'],['','벗기']],()=>S.bot,v=>{S.bot=v});
 chips('botSoon',[['a','청바지'],['b','주름치마'],['c','조거 바지'],['d','슬랙스']],null,null,true);
 group('outer',[['foot','맨발']],()=>'foot',()=>{});
 chips('outerSoon',[['a','흰 가운'],['b','코트'],['c','카디건'],['d','목도리'],['e','운동화'],['f','부츠'],['g','로퍼']],null,null,true);
-group('hairStyle',[["H00", "기본 머리"], ["H01", "하프 업 컬"], ["H29", "하이 포니테일"], ["H08", "트윈 브레이드"], ["H12", "탑 액세서리"], ["H17", "풀 번"], ["H21", "비대칭 단발"]],()=>S.hs,v=>{S.hs=v});
+group('hairStyle',[["H00", "기본 머리"], ["H01", "하프 업 컬"], ["H29", "하이 포니테일"], ["H08", "트윈 브레이드"], ["H12", "탑 액세서리"], ["H17", "풀 번"], ["H21", "비대칭 단발"], ["T01", "긴 생머리"], ["T02", "낮게 묶은 머리"], ["T03", "반묶음"]],()=>S.hs,v=>{S.hs=v});
 const SELFIE=[['front','정면 셀카',0,1,0,'bust'],['side','살짝 옆에서',30,1,0,'bust'],['close','얼굴 가까이',0,1,0,'face'],['tilt','고개 기울여',0,1,-8,'bust'],['up','상반신 넓게',0,1,0,'waist']];
 group('selfie',SELFIE.map(e=>[e[0],e[1]]),()=>{const e=SELFIE.find(e=>e[2]===S.yaw&&e[3]===S.dist&&e[4]===S.roll&&e[5]===S.shot);return e?e[0]:''},v=>{const e=SELFIE.find(e=>e[0]===v);S.yaw=e[2];S.dist=e[3];S.roll=e[4];S.shot=e[5];$('yaw').value=e[2];$('dist').value=e[3]*100;$('roll').value=e[4];turn(S.who,S.yaw>=15?'v30':'v00')});
 group('hair',[[true,'머리카락 보이기'],[false,'머리카락 숨기기']],()=>S.hair,v=>{S.hair=v==='true'||v===true});
