@@ -1,0 +1,1101 @@
+{
+ "character": "캐릭터3(시아)",
+ "key": "sia",
+ "px_per_cm": 6.12,
+ "unit_3d": "m",
+ "axes": "Y 위 · +Z 앞 · +X 캐릭터 왼쪽",
+ "rest_pose": "팔을 약 40도 내린 쉬는 자세",
+ "parts": {
+  "earring_R": {
+   "name_ko": "귀걸이 오른쪽",
+   "image_front": "2d_front/earring_R.png",
+   "bbox_front": [
+    126,
+    140,
+    134,
+    155
+   ],
+   "size_cm_front": [
+    1.3,
+    2.5
+   ],
+   "image_back": "2d_back/earring_R.png",
+   "bbox_back": [
+    300,
+    70,
+    315,
+    131
+   ],
+   "size_cm_back": [
+    2.5,
+    10.0
+   ],
+   "mesh": "earring_R",
+   "joint": "Head",
+   "pivot_m": [
+    0.0,
+    1.31,
+    -0.018
+   ],
+   "size_cm_3d": [
+    1.5,
+    5.4,
+    1.5
+   ],
+   "triangles": 1776,
+   "closed": true,
+   "status": "앞 그림 · 뒤 그림 · 3D"
+  },
+  "earring_L": {
+   "name_ko": "귀걸이 왼쪽",
+   "image_front": "2d_front/earring_L.png",
+   "bbox_front": [
+    211,
+    140,
+    219,
+    155
+   ],
+   "size_cm_front": [
+    1.3,
+    2.5
+   ],
+   "image_back": "2d_back/earring_L.png",
+   "bbox_back": [
+    184,
+    106,
+    201,
+    131
+   ],
+   "size_cm_back": [
+    2.8,
+    4.1
+   ],
+   "mesh": "earring_L",
+   "joint": "Head",
+   "pivot_m": [
+    0.0,
+    1.31,
+    -0.018
+   ],
+   "size_cm_3d": [
+    1.5,
+    5.4,
+    1.5
+   ],
+   "triangles": 1774,
+   "closed": true,
+   "status": "앞 그림 · 뒤 그림 · 3D"
+  },
+  "face": {
+   "name_ko": "얼굴·머리 바탕",
+   "image_front": "2d_front/face.png",
+   "bbox_front": [
+    119,
+    60,
+    225,
+    170
+   ],
+   "size_cm_front": [
+    17.3,
+    18.0
+   ],
+   "mesh": "face",
+   "joint": "Head",
+   "pivot_m": [
+    0.0,
+    1.31,
+    -0.018
+   ],
+   "size_cm_3d": [
+    17.7,
+    28.2,
+    19.0
+   ],
+   "triangles": 55402,
+   "closed": false,
+   "status": "앞 그림 · 3D"
+  },
+  "neck": {
+   "name_ko": "목",
+   "image_front": "2d_front/neck.png",
+   "bbox_front": [
+    140,
+    162,
+    206,
+    212
+   ],
+   "size_cm_front": [
+    10.8,
+    8.2
+   ],
+   "status": "앞 그림",
+   "note": "3D에서는 torso에 들어 있음"
+  },
+  "eye_R": {
+   "name_ko": "눈 오른쪽",
+   "image_front": "2d_front/eye_R.png",
+   "bbox_front": [
+    131,
+    100,
+    164,
+    120
+   ],
+   "size_cm_front": [
+    5.4,
+    3.3
+   ],
+   "mesh": "eye_R",
+   "joint": "Head",
+   "pivot_m": [
+    0.0,
+    1.31,
+    -0.018
+   ],
+   "size_cm_3d": [
+    3.6,
+    2.8,
+    2.9
+   ],
+   "triangles": 288,
+   "closed": false,
+   "status": "앞 그림 · 3D"
+  },
+  "eye_L": {
+   "name_ko": "눈 왼쪽",
+   "image_front": "2d_front/eye_L.png",
+   "bbox_front": [
+    184,
+    100,
+    215,
+    120
+   ],
+   "size_cm_front": [
+    5.1,
+    3.3
+   ],
+   "mesh": "eye_L",
+   "joint": "Head",
+   "pivot_m": [
+    0.0,
+    1.31,
+    -0.018
+   ],
+   "size_cm_3d": [
+    3.6,
+    2.8,
+    2.9
+   ],
+   "triangles": 288,
+   "closed": false,
+   "status": "앞 그림 · 3D"
+  },
+  "hair_side_R": {
+   "name_ko": "옆머리 오른쪽",
+   "image_front": "2d_front/hair_side_R.png",
+   "bbox_front": [
+    107,
+    128,
+    141,
+    331
+   ],
+   "size_cm_front": [
+    5.6,
+    33.2
+   ],
+   "mesh": "hair_side_R",
+   "joint": "Head",
+   "pivot_m": [
+    0.0,
+    1.31,
+    -0.018
+   ],
+   "size_cm_3d": [
+    9.8,
+    50.6,
+    14.7
+   ],
+   "triangles": 5036,
+   "closed": true,
+   "status": "앞 그림 · 3D"
+  },
+  "hair_side_L": {
+   "name_ko": "옆머리 왼쪽",
+   "image_front": "2d_front/hair_side_L.png",
+   "bbox_front": [
+    204,
+    128,
+    236,
+    333
+   ],
+   "size_cm_front": [
+    5.2,
+    33.5
+   ],
+   "mesh": "hair_side_L",
+   "joint": "Head",
+   "pivot_m": [
+    0.0,
+    1.31,
+    -0.018
+   ],
+   "size_cm_3d": [
+    10.2,
+    51.1,
+    14.7
+   ],
+   "triangles": 5044,
+   "closed": true,
+   "status": "앞 그림 · 3D"
+  },
+  "hair_front": {
+   "name_ko": "앞머리",
+   "image_front": "2d_front/hair_front.png",
+   "bbox_front": [
+    105,
+    11,
+    237,
+    141
+   ],
+   "size_cm_front": [
+    21.6,
+    21.2
+   ],
+   "mesh": "hair_front",
+   "joint": "Head",
+   "pivot_m": [
+    0.0,
+    1.31,
+    -0.018
+   ],
+   "size_cm_3d": [
+    20.3,
+    20.5,
+    11.1
+   ],
+   "triangles": 4840,
+   "closed": true,
+   "status": "앞 그림 · 3D"
+  },
+  "hair_back": {
+   "name_ko": "뒷머리",
+   "image_front": "2d_front/hair_back.png",
+   "bbox_front": [
+    94,
+    78,
+    248,
+    393
+   ],
+   "size_cm_front": [
+    25.2,
+    51.5
+   ],
+   "image_back": "2d_back/hair_back.png",
+   "bbox_back": [
+    178,
+    0,
+    322,
+    381
+   ],
+   "size_cm_back": [
+    23.5,
+    62.3
+   ],
+   "mesh": "hair_back",
+   "joint": "HairBack",
+   "pivot_m": [
+    0.0,
+    1.43,
+    -0.05
+   ],
+   "size_cm_3d": [
+    37.4,
+    70.5,
+    19.9
+   ],
+   "triangles": 19360,
+   "closed": true,
+   "status": "앞 그림 · 뒤 그림 · 3D"
+  },
+  "tee": {
+   "name_ko": "티셔츠",
+   "image_front": "2d_front/tee.png",
+   "bbox_front": [
+    65,
+    195,
+    276,
+    450
+   ],
+   "size_cm_front": [
+    34.5,
+    41.7
+   ],
+   "image_back": "2d_back/tee.png",
+   "bbox_back": [
+    141,
+    165,
+    359,
+    428
+   ],
+   "size_cm_back": [
+    35.6,
+    43.0
+   ],
+   "mesh": "tee",
+   "joint": "Chest",
+   "pivot_m": [
+    0.0,
+    0.9764,
+    0.0
+   ],
+   "size_cm_3d": [
+    43.8,
+    41.5,
+    20.8
+   ],
+   "triangles": 25422,
+   "closed": true,
+   "status": "앞 그림 · 뒤 그림 · 3D"
+  },
+  "shorts": {
+   "name_ko": "반바지",
+   "image_front": "2d_front/shorts.png",
+   "bbox_front": [
+    85,
+    441,
+    259,
+    520
+   ],
+   "size_cm_front": [
+    28.4,
+    12.9
+   ],
+   "image_back": "2d_back/shorts.png",
+   "bbox_back": [
+    163,
+    420,
+    340,
+    502
+   ],
+   "size_cm_back": [
+    28.9,
+    13.4
+   ],
+   "mesh": "shorts",
+   "joint": "Pelvis",
+   "pivot_m": [
+    0.0,
+    0.81,
+    0.0
+   ],
+   "size_cm_3d": [
+    28.8,
+    21.3,
+    18.8
+   ],
+   "triangles": 12108,
+   "closed": true,
+   "status": "앞 그림 · 뒤 그림 · 3D"
+  },
+  "upperarm_R": {
+   "name_ko": "위팔 오른쪽",
+   "image_front": "2d_front/upperarm_R.png",
+   "bbox_front": [
+    70,
+    294,
+    107,
+    356
+   ],
+   "size_cm_front": [
+    6.0,
+    10.1
+   ],
+   "image_back": "2d_back/upperarm_R.png",
+   "bbox_back": [
+    315,
+    272,
+    352,
+    333
+   ],
+   "size_cm_back": [
+    6.0,
+    10.0
+   ],
+   "mesh": "upperarm_R",
+   "joint": "R_UpperArm",
+   "pivot_m": [
+    -0.121,
+    1.246,
+    -0.016
+   ],
+   "size_cm_3d": [
+    18.9,
+    19.8,
+    7.0
+   ],
+   "triangles": 2954,
+   "closed": true,
+   "status": "앞 그림 · 뒤 그림 · 3D"
+  },
+  "forearm_R": {
+   "name_ko": "아래팔 오른쪽",
+   "image_front": "2d_front/forearm_R.png",
+   "bbox_front": [
+    47,
+    356,
+    100,
+    484
+   ],
+   "size_cm_front": [
+    8.7,
+    20.9
+   ],
+   "image_back": "2d_back/forearm_R.png",
+   "bbox_back": [
+    321,
+    333,
+    374,
+    461
+   ],
+   "size_cm_back": [
+    8.7,
+    20.9
+   ],
+   "mesh": "forearm_R",
+   "joint": "R_LowerArm",
+   "pivot_m": [
+    -0.258,
+    1.085,
+    -0.022
+   ],
+   "size_cm_3d": [
+    17.1,
+    18.2,
+    6.6
+   ],
+   "triangles": 1876,
+   "closed": true,
+   "status": "앞 그림 · 뒤 그림 · 3D"
+  },
+  "hand_R": {
+   "name_ko": "손 오른쪽",
+   "image_front": "2d_front/hand_R.png",
+   "bbox_front": [
+    39,
+    484,
+    71,
+    569
+   ],
+   "size_cm_front": [
+    5.2,
+    13.9
+   ],
+   "image_back": "2d_back/hand_R.png",
+   "bbox_back": [
+    351,
+    461,
+    383,
+    546
+   ],
+   "size_cm_back": [
+    5.2,
+    13.9
+   ],
+   "mesh": "hand_R",
+   "joint": "R_Hand",
+   "pivot_m": [
+    -0.398,
+    0.935,
+    0.005
+   ],
+   "size_cm_3d": [
+    9.2,
+    12.2,
+    6.5
+   ],
+   "triangles": 5822,
+   "closed": true,
+   "status": "앞 그림 · 뒤 그림 · 3D"
+  },
+  "thigh_R": {
+   "name_ko": "허벅지 오른쪽",
+   "image_front": "2d_front/thigh_R.png",
+   "bbox_front": [
+    87,
+    503,
+    169,
+    697
+   ],
+   "size_cm_front": [
+    13.4,
+    31.7
+   ],
+   "image_back": "2d_back/thigh_R.png",
+   "bbox_back": [
+    253,
+    485,
+    338,
+    674
+   ],
+   "size_cm_back": [
+    13.9,
+    30.9
+   ],
+   "mesh": "thigh_R",
+   "joint": "R_UpperLeg",
+   "pivot_m": [
+    -0.074,
+    0.82,
+    -0.004
+   ],
+   "size_cm_3d": [
+    13.3,
+    29.1,
+    15.8
+   ],
+   "triangles": 6210,
+   "closed": true,
+   "status": "앞 그림 · 뒤 그림 · 3D"
+  },
+  "shin_R": {
+   "name_ko": "종아리 오른쪽",
+   "image_front": "2d_front/shin_R.png",
+   "bbox_front": [
+    99,
+    697,
+    156,
+    943
+   ],
+   "size_cm_front": [
+    9.3,
+    40.2
+   ],
+   "image_back": "2d_back/shin_R.png",
+   "bbox_back": [
+    264,
+    674,
+    324,
+    920
+   ],
+   "size_cm_back": [
+    9.8,
+    40.2
+   ],
+   "mesh": "shin_R",
+   "joint": "R_LowerLeg",
+   "pivot_m": [
+    -0.074,
+    0.464,
+    -0.008
+   ],
+   "size_cm_3d": [
+    9.1,
+    40.4,
+    11.5
+   ],
+   "triangles": 5400,
+   "closed": true,
+   "status": "앞 그림 · 뒤 그림 · 3D"
+  },
+  "foot_R": {
+   "name_ko": "발 오른쪽",
+   "image_front": "2d_front/foot_R.png",
+   "bbox_front": [
+    98,
+    943,
+    156,
+    995
+   ],
+   "size_cm_front": [
+    9.5,
+    8.5
+   ],
+   "image_back": "2d_back/foot_R.png",
+   "bbox_back": [
+    268,
+    920,
+    325,
+    972
+   ],
+   "size_cm_back": [
+    9.3,
+    8.5
+   ],
+   "mesh": "foot_R",
+   "joint": "R_Foot",
+   "pivot_m": [
+    -0.064,
+    0.085,
+    -0.012
+   ],
+   "size_cm_3d": [
+    7.8,
+    11.4,
+    20.9
+   ],
+   "triangles": 8346,
+   "closed": false,
+   "status": "앞 그림 · 뒤 그림 · 3D"
+  },
+  "upperarm_L": {
+   "name_ko": "위팔 왼쪽",
+   "image_front": "2d_front/upperarm_L.png",
+   "bbox_front": [
+    235,
+    295,
+    272,
+    356
+   ],
+   "size_cm_front": [
+    6.0,
+    10.0
+   ],
+   "image_back": "2d_back/upperarm_L.png",
+   "bbox_back": [
+    147,
+    274,
+    185,
+    333
+   ],
+   "size_cm_back": [
+    6.2,
+    9.6
+   ],
+   "mesh": "upperarm_L",
+   "joint": "L_UpperArm",
+   "pivot_m": [
+    0.121,
+    1.246,
+    -0.016
+   ],
+   "size_cm_3d": [
+    18.9,
+    19.8,
+    7.1
+   ],
+   "triangles": 2988,
+   "closed": true,
+   "status": "앞 그림 · 뒤 그림 · 3D"
+  },
+  "forearm_L": {
+   "name_ko": "아래팔 왼쪽",
+   "image_front": "2d_front/forearm_L.png",
+   "bbox_front": [
+    242,
+    356,
+    294,
+    484
+   ],
+   "size_cm_front": [
+    8.5,
+    20.9
+   ],
+   "image_back": "2d_back/forearm_L.png",
+   "bbox_back": [
+    126,
+    333,
+    179,
+    461
+   ],
+   "size_cm_back": [
+    8.7,
+    20.9
+   ],
+   "mesh": "forearm_L",
+   "joint": "L_LowerArm",
+   "pivot_m": [
+    0.258,
+    1.085,
+    -0.022
+   ],
+   "size_cm_3d": [
+    17.1,
+    18.2,
+    6.6
+   ],
+   "triangles": 1912,
+   "closed": true,
+   "status": "앞 그림 · 뒤 그림 · 3D"
+  },
+  "hand_L": {
+   "name_ko": "손 왼쪽",
+   "image_front": "2d_front/hand_L.png",
+   "bbox_front": [
+    271,
+    484,
+    302,
+    569
+   ],
+   "size_cm_front": [
+    5.1,
+    13.9
+   ],
+   "image_back": "2d_back/hand_L.png",
+   "bbox_back": [
+    118,
+    461,
+    150,
+    545
+   ],
+   "size_cm_back": [
+    5.2,
+    13.7
+   ],
+   "mesh": "hand_L",
+   "joint": "L_Hand",
+   "pivot_m": [
+    0.398,
+    0.935,
+    0.005
+   ],
+   "size_cm_3d": [
+    9.2,
+    12.2,
+    6.5
+   ],
+   "triangles": 5850,
+   "closed": false,
+   "status": "앞 그림 · 뒤 그림 · 3D"
+  },
+  "thigh_L": {
+   "name_ko": "허벅지 왼쪽",
+   "image_front": "2d_front/thigh_L.png",
+   "bbox_front": [
+    174,
+    501,
+    257,
+    697
+   ],
+   "size_cm_front": [
+    13.6,
+    32.0
+   ],
+   "image_back": "2d_back/thigh_L.png",
+   "bbox_back": [
+    165,
+    485,
+    249,
+    674
+   ],
+   "size_cm_back": [
+    13.7,
+    30.9
+   ],
+   "mesh": "thigh_L",
+   "joint": "L_UpperLeg",
+   "pivot_m": [
+    0.074,
+    0.82,
+    -0.004
+   ],
+   "size_cm_3d": [
+    13.3,
+    29.1,
+    15.8
+   ],
+   "triangles": 6258,
+   "closed": true,
+   "status": "앞 그림 · 뒤 그림 · 3D"
+  },
+  "shin_L": {
+   "name_ko": "종아리 왼쪽",
+   "image_front": "2d_front/shin_L.png",
+   "bbox_front": [
+    184,
+    697,
+    240,
+    943
+   ],
+   "size_cm_front": [
+    9.2,
+    40.2
+   ],
+   "image_back": "2d_back/shin_L.png",
+   "bbox_back": [
+    178,
+    674,
+    237,
+    920
+   ],
+   "size_cm_back": [
+    9.6,
+    40.2
+   ],
+   "mesh": "shin_L",
+   "joint": "L_LowerLeg",
+   "pivot_m": [
+    0.074,
+    0.464,
+    -0.008
+   ],
+   "size_cm_3d": [
+    9.1,
+    39.0,
+    11.6
+   ],
+   "triangles": 5382,
+   "closed": true,
+   "status": "앞 그림 · 뒤 그림 · 3D"
+  },
+  "foot_L": {
+   "name_ko": "발 왼쪽",
+   "image_front": "2d_front/foot_L.png",
+   "bbox_front": [
+    182,
+    943,
+    240,
+    995
+   ],
+   "size_cm_front": [
+    9.5,
+    8.5
+   ],
+   "image_back": "2d_back/foot_L.png",
+   "bbox_back": [
+    179,
+    920,
+    235,
+    972
+   ],
+   "size_cm_back": [
+    9.2,
+    8.5
+   ],
+   "mesh": "foot_L",
+   "joint": "L_Foot",
+   "pivot_m": [
+    0.064,
+    0.085,
+    -0.012
+   ],
+   "size_cm_3d": [
+    7.8,
+    11.4,
+    20.9
+   ],
+   "triangles": 8452,
+   "closed": false,
+   "status": "앞 그림 · 뒤 그림 · 3D"
+  },
+  "ear": {
+   "name_ko": "귀",
+   "image_back": "2d_back/ear.png",
+   "bbox_back": [
+    195,
+    93,
+    306,
+    112
+   ],
+   "size_cm_back": [
+    18.1,
+    3.1
+   ],
+   "status": "뒤 그림"
+  },
+  "torso": {
+   "name_ko": "몸통(목 포함)",
+   "mesh": "torso",
+   "joint": "Chest",
+   "pivot_m": [
+    0.0,
+    0.9764,
+    0.0
+   ],
+   "size_cm_3d": [
+    28.7,
+    62.1,
+    21.1
+   ],
+   "triangles": 56590,
+   "closed": true,
+   "status": "3D"
+  },
+  "hair_base": {
+   "name_ko": "머리카락 받침",
+   "mesh": "hair_base",
+   "joint": "Head",
+   "pivot_m": [
+    0.0,
+    1.31,
+    -0.018
+   ],
+   "size_cm_3d": [
+    27.6,
+    72.9,
+    23.9
+   ],
+   "triangles": 53882,
+   "closed": true,
+   "status": "3D",
+   "note": "다발 밑을 덮는 받침. 그림에는 따로 없음"
+  },
+  "ear_L": {
+   "name_ko": "귀 왼쪽",
+   "mesh": "ear_L",
+   "joint": "Head",
+   "pivot_m": [
+    0.0,
+    1.31,
+    -0.018
+   ],
+   "size_cm_3d": [
+    2.2,
+    5.8,
+    3.5
+   ],
+   "triangles": 2760,
+   "closed": true,
+   "status": "3D"
+  },
+  "ear_R": {
+   "name_ko": "귀 오른쪽",
+   "mesh": "ear_R",
+   "joint": "Head",
+   "pivot_m": [
+    0.0,
+    1.31,
+    -0.018
+   ],
+   "size_cm_3d": [
+    2.2,
+    5.8,
+    3.5
+   ],
+   "triangles": 2762,
+   "closed": true,
+   "status": "3D"
+  }
+ },
+ "tee_filled_ratio": {
+  "front": 0.06
+ },
+ "joints": {
+  "Pelvis": {
+   "parent": null,
+   "pos_m": [
+    0.0,
+    0.81,
+    0.0
+   ]
+  },
+  "Chest": {
+   "parent": "Pelvis",
+   "pos_m": [
+    0.0,
+    0.9764,
+    0.0
+   ]
+  },
+  "Head": {
+   "parent": "Chest",
+   "pos_m": [
+    0.0,
+    1.31,
+    -0.018
+   ]
+  },
+  "HairBack": {
+   "parent": "Head",
+   "pos_m": [
+    0.0,
+    1.43,
+    -0.05
+   ]
+  },
+  "L_UpperArm": {
+   "parent": "Chest",
+   "pos_m": [
+    0.121,
+    1.246,
+    -0.016
+   ]
+  },
+  "L_LowerArm": {
+   "parent": "L_UpperArm",
+   "pos_m": [
+    0.258,
+    1.085,
+    -0.022
+   ]
+  },
+  "L_Hand": {
+   "parent": "L_LowerArm",
+   "pos_m": [
+    0.398,
+    0.935,
+    0.005
+   ]
+  },
+  "L_UpperLeg": {
+   "parent": "Pelvis",
+   "pos_m": [
+    0.074,
+    0.82,
+    -0.004
+   ]
+  },
+  "L_LowerLeg": {
+   "parent": "L_UpperLeg",
+   "pos_m": [
+    0.074,
+    0.464,
+    -0.008
+   ]
+  },
+  "L_Foot": {
+   "parent": "L_LowerLeg",
+   "pos_m": [
+    0.064,
+    0.085,
+    -0.012
+   ]
+  },
+  "R_UpperArm": {
+   "parent": "Chest",
+   "pos_m": [
+    -0.121,
+    1.246,
+    -0.016
+   ]
+  },
+  "R_LowerArm": {
+   "parent": "R_UpperArm",
+   "pos_m": [
+    -0.258,
+    1.085,
+    -0.022
+   ]
+  },
+  "R_Hand": {
+   "parent": "R_LowerArm",
+   "pos_m": [
+    -0.398,
+    0.935,
+    0.005
+   ]
+  },
+  "R_UpperLeg": {
+   "parent": "Pelvis",
+   "pos_m": [
+    -0.074,
+    0.82,
+    -0.004
+   ]
+  },
+  "R_LowerLeg": {
+   "parent": "R_UpperLeg",
+   "pos_m": [
+    -0.074,
+    0.464,
+    -0.008
+   ]
+  },
+  "R_Foot": {
+   "parent": "R_LowerLeg",
+   "pos_m": [
+    -0.064,
+    0.085,
+    -0.012
+   ]
+  }
+ }
+}
