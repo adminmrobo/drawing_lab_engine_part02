@@ -83,6 +83,27 @@ main{max-width:1240px;margin:0 auto;padding:28px 20px 64px}h1{font-size:clamp(26
 </div>
 </div>
 
+<h2 id="multicam">카메라 여러 대로 보기</h2>
+<p>방송에서는 카메라를 한 대만 쓰지 않습니다. 모니터 위의 웹캠, 삼각대에 세운 폰, 조금 떨어진 곳의 카메라를 함께 두면 같은 순간의 캐릭터가 화면마다 다르게 잡힙니다. 카메라 수, 종류, 자리를 바꿔 보세요. 작은 화면을 누르면 그 카메라가 위의 큰 화면으로 넘어갑니다.</p>
+<style>.mc{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}@media(max-width:940px){.mc{grid-template-columns:1fr}}
+.views{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}.views figure{margin:0}.views canvas{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer;max-width:100%;height:auto}.views figcaption{font-size:14px;color:var(--sub);margin-top:4px}
+.camrow{border-top:1px solid var(--line);padding:10px 0}.camrow b{display:block;margin-bottom:6px}.camrow .chips{margin-bottom:6px}#plan{width:100%;max-width:300px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}</style>
+<div class="mc"><div>
+<div class="views" id="views"></div>
+<p class="hint" id="camNote"></p>
+</div><div>
+<div class="chips" id="ncam" style="margin-bottom:8px"></div>
+<div id="camrows"></div>
+<details class="soon"><summary>그림 준비 중인 카메라 자리</summary><div class="chips" id="posSoon"></div></details>
+<svg id="plan" viewBox="0 0 300 230" role="img" aria-label="위에서 본 카메라 배치"></svg>
+<p class="hint">위에서 내려다본 배치입니다. 동그라미가 캐릭터, 아래쪽이 캐릭터의 앞입니다.</p>
+</div></div>
+<ul>
+<li><b>종류</b>마다 화면 비율과 잡는 범위가 다릅니다. 웹캠은 가로 16:9에 가슴 위, 폰카는 세로 9:16에 무릎 위, 카메라는 가로 3:2에 허리 위입니다. 렌즈에 따라 얼굴이 넓어 보이거나 눌려 보이는 차이는 넣지 못했습니다.</li>
+<li><b>자리</b>는 그림이 있는 정면과 대각선 30도 두 곳입니다. 옆, 뒤, 위, 아래는 그 각도의 그림을 새로 받아야 합니다.</li>
+<li>표정 24종과 머리 모양은 정면의 가슴 위 화면에만 보입니다. 대각선 화면과 허리 아래까지 잡는 화면은 전신 그림이라 기본 얼굴과 기본 머리로 나옵니다.</li>
+</ul>
+
 <h2>어떻게 만들었나</h2>
 <ol>
 <li><b>입체 인형으로 밑그림을 찍습니다.</b> 자세와 각도를 정해 <a href="engine3d.html">3D 밑그림 도구</a>에서 한 장 찍습니다.</li>
@@ -109,7 +130,8 @@ const PARTS=['hair_back','body','face_eyes_closed','face_mouth_small','face_mout
 const BASE='docs/view2d_layers/parts/';
 const S={who:'haru',ang:'v00',yaw:0,dist:1,roll:0,shot:'bust',floor:true,talk:false,auto:true,sway:true,pause:false,top:'tee',bot:'shorts',hair:true,eyes:0,mouth:0,sx:'B',hs:'H00',blinkT:-1,nextBlink:1.5,talkMouth:0,mouthT:0,fade:1,prev:null,col:{tee:null,shorts:null}};
 const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(RM){S.auto=false;S.sway=false}
-const IMG={},TINT={},cv=document.getElementById('cv'),g=cv.getContext('2d'),st=document.getElementById('state');
+const IMG={},TINT={},cv=document.getElementById('cv'),st=document.getElementById('state');
+let g=cv.getContext('2d');
 let LM={},want=0,done=0,failed=0;
 const SF={},SIMG={},SBASE='docs/view2d_selfie/parts/';
 function simg(w,n){const k=w+'/'+n;if(!SIMG[k]){const im=new Image();im.src=SBASE+k+'.webp';SIMG[k]=im}return SIMG[k]}
@@ -185,7 +207,29 @@ function view(){if(useSelfie()){const m=SF[S.who];let y0=0,y1=1024;if(S.shot==='
   else if(S.shot==='face'){y0=m.top-30;y1=m.neck+H*0.03}
   if(S.shot!=='full')cx=m.cx;
   const k=1536/(y1-y0)*S.dist,cy=(y0+y1)/2;return {k,cx,cy,m}}
-let last=performance.now()/1000,said='',tp=0;
+
+const DEV={web:{label:'웹캠',w:480,h:270,shot:'bust',where:'모니터 위'},phone:{label:'폰카',w:225,h:400,shot:'knee',where:'삼각대'},cam:{label:'카메라',w:405,h:270,shot:'waist',where:'떨어진 곳'}};
+const CAMS=[{dev:'web',ang:'v00'},{dev:'phone',ang:'v30'},{dev:'cam',ang:'v00'}];let NC=3;
+function buildCams(){const V=$('views'),R=$('camrows');V.textContent='';R.textContent='';
+  CAMS.forEach((c,i)=>{const f=document.createElement('figure'),cn=document.createElement('canvas'),cap=document.createElement('figcaption');cn.id='cam'+i;cn.tabIndex=0;cn.setAttribute('role','button');f.id='camf'+i;f.append(cn,cap);V.appendChild(f);
+    const go=()=>{const d=DEV[c.dev];S.shot=d.shot;S.dist=1;S.roll=0;S.yaw=c.ang==='v30'?30:0;$('yaw').value=S.yaw;$('dist').value=100;$('roll').value=0;turn(S.who,c.ang);sync();cv.scrollIntoView({block:'center'})};cn.onclick=go;cn.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};
+    const r=document.createElement('div');r.className='camrow';r.id='camr'+i;r.innerHTML='<b>카메라 '+(i+1)+'</b><div class="chips" id="cdev'+i+'"></div><div class="chips" id="cpos'+i+'"></div>';R.appendChild(r);
+    group('cdev'+i,Object.entries(DEV).map(([k,d])=>[k,d.label]),()=>c.dev,v=>{c.dev=v;layoutCams()});
+    group('cpos'+i,[['v00','정면'],['v30','대각선 30도']],()=>c.ang,v=>{c.ang=v;layoutCams()})});
+  group('ncam',[[1,'카메라 1대'],[2,'2대'],[3,'3대']],()=>NC,v=>{NC=+v;layoutCams()});
+  chips('posSoon',[['a','옆 90도'],['b','뒤 대각선'],['c','위에서'],['d','아래에서']],null,null,true);layoutCams()}
+function layoutCams(){CAMS.forEach((c,i)=>{const d=DEV[c.dev],cn=$('cam'+i),on=i<NC;$('camf'+i).style.display=on?'':'none';$('camr'+i).style.display=on?'':'none';cn.width=d.w*2;cn.height=d.h*2;cn.style.width=d.w+'px';cn.setAttribute('aria-label','카메라 '+(i+1)+' 화면을 큰 화면으로 보내기');
+    $('camf'+i).lastChild.textContent='카메라 '+(i+1)+' · '+d.label+' · '+(c.ang==='v30'?'대각선 30도':'정면')});
+  const P=$('plan'),X=150,Y=62,L=[];let h='<rect x="105" y="92" width="90" height="26" rx="4" fill="#fff" stroke="#9aa1bd"/><text x="150" y="109" text-anchor="middle" font-size="11" fill="#5d6178">책상</text><circle cx="'+X+'" cy="'+Y+'" r="20" fill="#f3c6d2" stroke="#27376f" stroke-width="2"/><path d="M'+(X-7)+' '+(Y+24)+' L'+X+' '+(Y+34)+' L'+(X+7)+' '+(Y+24)+'" fill="#27376f"/>';
+  CAMS.slice(0,NC).forEach((c,i)=>{const far=c.dev==='web'?66:c.dev==='phone'?112:148,a=(c.ang==='v30'?30:0)*Math.PI/180;let x=X+far*Math.sin(a),y=Y+far*Math.cos(a);while(L.some(p=>Math.hypot(p[0]-x,p[1]-y)<30))x-=34;L.push([x,y]);
+    h+='<line x1="'+X+'" y1="'+(Y+20)+'" x2="'+x+'" y2="'+(y-9)+'" stroke="#c93a66" stroke-dasharray="4 3"/><rect x="'+(x-13)+'" y="'+(y-9)+'" width="26" height="18" rx="4" fill="#27376f"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" font-size="11" fill="#fff">'+(i+1)+'</text><text x="'+x+'" y="'+(y+21)+'" text-anchor="middle" font-size="10" fill="#26283e">'+DEV[c.dev].label+'</text>'});
+  P.innerHTML=h;sync()}
+function paintCam(cn,c){const d=DEV[c.dev],keep={ang:S.ang,shot:S.shot,dist:S.dist,roll:S.roll,fade:S.fade},g0=g;S.ang=c.ang;S.shot=d.shot;S.dist=1;S.roll=0;S.fade=1;fetchSet(S.who,S.ang);
+  const v=view(),ch=v.self?1024:1536,W=cn.width,H=cn.height,k=v.k*H/ch;g=cn.getContext('2d');g.setTransform(1,0,0,1,0,0);g.fillStyle='#fff';g.fillRect(0,0,W,H);g.translate(W/2,H/2);g.scale(k,k);g.translate(-v.cx,-v.cy);
+  if(v.self)drawSelfie(tp,1);else drawChar(S.who,S.ang,tp,1);
+  g=g0;Object.assign(S,keep);return v.self}
+buildCams();
+let last=performance.now()/1000,said='',tp=0,camSaid='';
 function frame(ms){
   const now=ms/1000,dt=S.pause?0:Math.min(0.1,now-last);last=now;if(!S.pause)tp+=dt;
   if(S.blinkT>=0){S.blinkT+=dt;if(S.blinkT>0.14)S.blinkT=-1}
@@ -202,6 +246,8 @@ function frame(ms){
   else if(v.self){const E=S.sx!=='B'?S.sx:null;d='지금: 셀카 크기 그림, '+(E?'표정 '+E+' (얼굴 전체를 바꿔 끼운 그림이라 이 표정에서는 깜빡임과 말하기가 쉽니다)':['눈 뜸','눈 감음','눈 반쯤 감음','윙크'][S.blinkT>=0?1:S.eyes]+', '+['입 다묾','입 조금 벌림','입 크게 벌림'][S.talk?S.talkMouth:S.mouth])+', 머리 모양 '+S.hs+'. 겹친 순서는 뒷머리 → 얼굴과 어깨 → 입·눈 → 앞머리 → 만화 효과.'}
   else{const eyes=S.blinkT>=0?1:S.eyes,mouth=S.talk?S.talkMouth:S.mouth;d='지금: '+(S.ang==='v30'?'30도':'정면')+' 그림, '+(eyes===1?'눈 감음':'눈 뜸')+', '+(S.sx!=='B'||S.hs!=='H00'?'(고른 표정·머리 모양은 정면의 가슴 위·얼굴 화면에서 보입니다) ':'')+['입 다묾','입 조금 벌림','입 크게 벌림'][mouth]+'. 겹친 순서는 뒷머리 → 몸 → 입·눈 → 반바지 → 티셔츠 → 앞머리.'}
   if(d!==said){said=d;st.textContent=d}
+  let lost=0;for(let i=0;i<NC;i++){if(!paintCam($('cam'+i),CAMS[i]))lost++}
+  const cn=(S.sx!=='B'||S.hs!=='H00')&&lost?'고른 표정·머리 모양이 안 보이는 화면이 '+lost+'개 있습니다. 그 화면은 전신 그림을 씁니다.':'';if(cn!==camSaid){camSaid=cn;$('camNote').textContent=cn}
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
