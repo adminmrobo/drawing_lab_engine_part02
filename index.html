@@ -87,6 +87,26 @@ main{max-width:1240px;margin:0 auto;padding:28px 20px 64px}h1{font-size:clamp(26
 </div>
 </div>
 
+<h2 id="link">카메라와 잇기 — 사람이 캐릭터가 되는 길</h2>
+<p>방송하는 사람은 웹캠이나 폰 앞에 앉아 있고, 보는 사람에게는 캐릭터만 보입니다. 아래 왼쪽이 카메라 앞의 사람, 가운데가 카메라가 읽은 얼굴 값, 오른쪽이 그 값으로 움직인 캐릭터입니다. "시범 보기"를 누르면 카메라 없이도 이 흐름이 돌아가고, 위의 큰 화면도 함께 움직입니다.</p>
+<style>.lk{display:grid;grid-template-columns:minmax(0,1fr) 190px minmax(0,1fr);gap:14px;align-items:center;margin:14px 0}@media(max-width:760px){.lk{grid-template-columns:1fr}}
+.lk figure{margin:0;border:1px solid #d5d9ea;border-radius:10px;background:#fff;padding:8px;text-align:center}.lk figcaption{font-size:14px;color:var(--sub);margin-top:4px}.lk svg,.lk canvas{width:100%;max-width:300px;height:auto;display:block;margin:0 auto}
+.lkt{border-collapse:collapse;width:100%;font-size:15px}.lkt th,.lkt td{border:1px solid #d5d9ea;padding:7px 9px;text-align:left;vertical-align:top}.lkt th{background:var(--soft)}
+.lkv{font-size:14px;border:1px dashed #9aa1bd;border-radius:10px;padding:10px;background:var(--soft)}.lkv div{display:grid;grid-template-columns:76px 1fr 34px;gap:6px;align-items:center;margin:3px 0}.lkv i{display:block;height:8px;border-radius:4px;background:#dfe3f1;position:relative;overflow:hidden}.lkv i b{position:absolute;top:0;bottom:0;background:#c93a66}.lkv span:last-child{text-align:right;font-variant-numeric:tabular-nums}</style>
+<div class="chips" style="margin-bottom:6px"><button id="demo" aria-pressed="false">시범 보기</button><button id="linkCam">내 카메라로 잇기</button></div>
+<div class="chips" id="lkWho" style="margin-bottom:6px"></div><div class="chips" id="lkDev"></div>
+<div class="lk"><figure><svg id="lkP" viewBox="0 0 300 300" role="img" aria-label="카메라 앞에 앉은 사람"></svg><figcaption id="lkCapP"></figcaption></figure>
+<div class="lkv" id="lkV" aria-label="카메라가 읽은 얼굴 값"></div>
+<figure><canvas id="lkC" width="600" height="600" aria-label="얼굴 값으로 움직인 캐릭터"></canvas><figcaption>보는 사람에게 보이는 화면</figcaption></figure></div>
+<p class="hint" id="lkNote" role="status"></p>
+<h3>실제로 쓰려면 무엇을 이어야 하나</h3>
+<table class="lkt"><thead><tr><th>이을 것</th><th>지금 상태</th></tr></thead><tbody>
+<tr><td>컴퓨터의 웹캠 → 이 화면</td><td>들어 있습니다. "내 카메라로 잇기"를 누르고 카메라 사용을 허락하면 됩니다.</td></tr>
+<tr><td>폰의 앞 카메라 → 이 화면</td><td>폰 브라우저에서 이 페이지를 열고 같은 단추를 누르면 폰 카메라로 이어집니다. 폰에서는 아직 돌려 보지 못했습니다.</td></tr>
+<tr><td>폰은 카메라로, 컴퓨터는 화면으로</td><td>아직 없습니다. 두 기기 사이에 얼굴 값(숫자 몇 개)을 실어 나를 연결이 있어야 합니다.</td></tr>
+<tr><td>이 화면 → 화상 회의·방송</td><td>아직 없습니다. 방송 프로그램이 이 화면을 잡아 가상 카메라로 내보내는 길을 따로 이어야 합니다.</td></tr>
+</tbody></table>
+
 <h2 id="multicam">카메라 여러 대로 보기</h2>
 <p>방송에서는 카메라를 한 대만 쓰지 않습니다. 모니터 위의 웹캠, 삼각대에 세운 폰, 조금 떨어진 곳의 카메라를 함께 두면 같은 순간의 캐릭터가 화면마다 다르게 잡힙니다. 카메라 수, 종류, 자리를 바꿔 보세요. 작은 화면을 누르면 그 카메라가 위의 큰 화면으로 넘어갑니다.</p>
 <style>.mc{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}@media(max-width:940px){.mc{grid-template-columns:1fr}}
@@ -204,12 +224,12 @@ function drawSelfie(t,alpha){const w=S.who,m=SF[w],live=S.sway&&!S.pause,now=per
   if(TR.sx!==S.sx){TR.sxPrev=TR.sx;TR.sx=S.sx;TR.sxT=now}
   const ease=x=>x<0?0:x>1?1:x*x*(3-2*x),hf=ease((now-TR.hsT)/0.32),xf=ease((now-TR.sxT)/0.24);
   // 살아 있는 느낌: 숨(위아래·세로 늘임), 느린 기울임, 말할 때 끄덕임, 머리카락은 한 박자 늦게 더 크게 따라온다
-  const tk=TRK.on&&TRK.seen,idle=live&&!tk,br=live?Math.sin(t*1.6):0,lean=idle?Math.sin(t*0.7)*0.011+Math.sin(t*0.31+1)*0.006:0,hl=(idle?Math.sin(t*0.7-0.55)*0.016+Math.sin(t*0.31+0.5)*0.008:0)+(live?Math.sin(t*1.6-0.8)*0.003:0)+(tk?(TRK.rollSlow-TRK.roll)*TRK.flip*0.5:0);
+  const tk=(TRK.on&&TRK.seen)||TRK.demo,idle=live&&!tk,br=live?Math.sin(t*1.6):0,lean=idle?Math.sin(t*0.7)*0.011+Math.sin(t*0.31+1)*0.006:0,hl=(idle?Math.sin(t*0.7-0.55)*0.016+Math.sin(t*0.31+0.5)*0.008:0)+(live?Math.sin(t*1.6-0.8)*0.003:0)+(tk?(TRK.rollSlow-TRK.roll)*TRK.flip*0.5:0);
   const mouthNow=S.talk?S.talkMouth:S.mouth;if(S.talk&&!S.pause&&mouthNow!==TR.lastMouth&&mouthNow>0)TR.nod=1;TR.lastMouth=mouthNow;TR.nod*=0.86;
   const pop=Math.sin(Math.PI*xf)*0.012,nod=S.sway?TR.nod:0;
   g.save();if(tk){g.translate(512,1024);g.scale(1.12,1.12);g.translate(-512,-1024);g.translate(-TRK.yaw*TRK.flip*90,TRK.pitch*45);g.translate(m.cx,m.neck+140);g.rotate(TRK.roll*TRK.flip*0.75);g.translate(-m.cx,-m.neck-140)}g.translate(m.cx,1024);g.rotate(lean+nod*0.004);g.scale(1+pop,1+br*0.004+pop);g.translate(-m.cx,-1024);g.translate(0,br*2+nod*2.5);
   const put=(n,o)=>{const im=simg(w,n);if(!ok(im))return false;o=o||{};g.save();g.globalAlpha=alpha*(o.a==null?1:o.a);if(o.rot){g.translate(m.cx,m.neck);g.rotate(o.rot);g.translate(-m.cx,-m.neck)}g.drawImage(im,0,o.dy||0);g.restore();return true};
-  const face=(sx,a)=>{const E=sx!=='B'&&m.expr[sx]?sx:null;if(E&&put(E,{a}))return E;put('B',{a});if(!E){const bt=S.blinkT,eyes=bt>=0?(bt<0.04||bt>0.12?2:1):S.eyes;if(mouthNow===1)put('p_mouth_small',{a});if(mouthNow===2)put('p_mouth_wide',{a});if(eyes)put(['','p_eyes_closed','p_eyes_half','p_wink'][eyes],{a})}return null};
+  const face=(sx,a)=>{const E=sx!=='B'&&m.expr[sx]?sx:null;if(E&&put(E,{a}))return E;put('B',{a});if(!E){const c01=x=>x<0?0:x>1?1:x,ms=c01(AV.mouth/0.4),mw=c01((AV.mouth-0.4)/0.6),eh=c01(AV.eye/0.5),ec=c01((AV.eye-0.5)/0.5);if(ms>0.02)put('p_mouth_small',{a:a*ms});if(mw>0.02)put('p_mouth_wide',{a:a*mw});if(eh>0.02&&ec<0.98)put('p_eyes_half',{a:a*eh});if(ec>0.02)put('p_eyes_closed',{a:a*ec});if(AV.wink>0.02)put('p_wink',{a:a*AV.wink})}return null};
   const hair=(hs,side,a,dy)=>put('hair_'+hs+'_'+side,{a,rot:side==='back'?hl*1.25:hl,dy});
   const old=TR.hsPrev&&hf<1&&m.hair[TR.hsPrev]?TR.hsPrev:null,drop=(1-hf)*-14;
   if(S.hair){if(old)hair(old,'back',1-hf,0);hair(S.hs,'back',old?hf:1,old?drop:0)}
@@ -250,10 +270,11 @@ function paintCam(cn,c){const d=DEV[c.dev],keep={ang:S.ang,shot:S.shot,dist:S.di
 buildCams();
 
 // 내 얼굴 따라 하기: 웹캠 영상에서 얼굴 값(고개 각도, 눈 감김, 입 벌림, 웃음)을 읽어 캐릭터 상태로 옮긴다. 영상은 밖으로 보내지 않는다.
-const TRK={on:false,fl:null,stream:null,lastT:-1,seen:false,roll:0,rollSlow:0,yaw:0,pitch:0,flip:1,want:'B',wantT:0};
+const AV={eye:0,mouth:0,wink:0,te:0,tm:0,tw:0};
+const TRK={demo:false,on:false,fl:null,stream:null,lastT:-1,seen:false,roll:0,rollSlow:0,yaw:0,pitch:0,flip:1,want:'B',wantT:0};
 const TRK_MODEL='https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
 const TRK_HELP=$('trkNote').textContent;
-async function trkStart(){const note=$('trkNote'),v=$('trkv');
+async function trkStart(){const note=$('trkNote'),v=$('trkv');demoStop();
   try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw Object.assign(new Error('이 브라우저는 카메라를 쓸 수 없습니다'),{name:'NoMedia'});
     note.textContent='카메라를 켜는 중입니다…';TRK.stream=await navigator.mediaDevices.getUserMedia({video:{width:480,height:360,facingMode:'user'},audio:false});v.srcObject=TRK.stream;await v.play();v.style.display='block';
     if(!TRK.fl){note.textContent='얼굴 인식 모델을 받는 중입니다…';const mp=await import('./vendor/mediapipe/vision_bundle.mjs'),fs=await mp.FilesetResolver.forVisionTasks('vendor/mediapipe/wasm');
@@ -261,7 +282,7 @@ async function trkStart(){const note=$('trkNote'),v=$('trkv');
       try{TRK.fl=await mp.FaceLandmarker.createFromOptions(fs,opt('GPU'))}catch(e){TRK.fl=await mp.FaceLandmarker.createFromOptions(fs,opt('CPU'))}}
     if(!TRK.stream)return;TRK.on=true;S.talk=false;S.sx='B';S.shot=S.shot==='face'?'face':'bust';S.yaw=0;$('yaw').value=0;turn(S.who,'v00');note.textContent='따라 하는 중입니다. 얼굴이 화면 가운데 오게 해 주세요. 고개가 반대로 움직이면 "좌우 반대로"를 누르세요.';sync()}
   catch(e){trkStop();note.textContent='켜지 못했습니다. '+(e&&e.name==='NotAllowedError'?'카메라 사용을 허락해야 합니다.':e&&(e.name==='NotFoundError'||e.name==='NoMedia')?'쓸 수 있는 카메라를 찾지 못했습니다.':'얼굴 인식 모델을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.')}}
-function trkStop(){TRK.on=false;if(TRK.stream){TRK.stream.getTracks().forEach(t=>t.stop());TRK.stream=null}const v=$('trkv');v.srcObject=null;v.style.display='none';TRK.roll=TRK.rollSlow=TRK.yaw=TRK.pitch=0;TRK.seen=false;S.eyes=0;S.mouth=0;$('trkNote').textContent=TRK_HELP;sync()}
+function trkStop(){TRK.on=false;AV.te=AV.tm=AV.tw=0;if(TRK.stream){TRK.stream.getTracks().forEach(t=>t.stop());TRK.stream=null}const v=$('trkv');v.srcObject=null;v.style.display='none';TRK.roll=TRK.rollSlow=TRK.yaw=TRK.pitch=0;TRK.seen=false;S.eyes=0;S.mouth=0;$('trkNote').textContent=TRK_HELP;sync()}
 function trkStep(dt){if(!TRK.on||!TRK.fl)return;const v=$('trkv');if(v.readyState<2||v.currentTime===TRK.lastT)return;TRK.lastT=v.currentTime;let r;try{r=TRK.fl.detectForVideo(v,performance.now())}catch(e){return}
   const seen=!!(r&&r.faceBlendshapes&&r.faceBlendshapes.length);if(seen!==TRK.seen){TRK.seen=seen;$('trkNote').textContent=seen?'따라 하는 중입니다. 고개가 반대로 움직이면 "좌우 반대로"를 누르세요.':'얼굴이 보이지 않습니다. 카메라 앞으로 와 주세요.'}
   if(!seen){TRK.roll*=0.9;TRK.yaw*=0.9;TRK.pitch*=0.9;return}
@@ -269,16 +290,48 @@ function trkStep(dt){if(!TRK.on||!TRK.fl)return;const v=$('trkv');if(v.readyStat
   const M=r.facialTransformationMatrixes&&r.facialTransformationMatrixes[0]&&r.facialTransformationMatrixes[0].data,cl=(x,a)=>Math.max(-a,Math.min(a,x)),k=0.4;
   if(M){const yaw=Math.atan2(M[8],M[10]),pitch=Math.asin(cl(-M[9],1)),roll=Math.atan2(M[1],M[5]);TRK.roll+=(cl(roll,0.5)-TRK.roll)*k;TRK.yaw+=(cl(yaw,0.6)-TRK.yaw)*k;TRK.pitch+=(cl(pitch,0.5)-TRK.pitch)*k;TRK.rollSlow+=(TRK.roll-TRK.rollSlow)*0.12}
   const L=b.eyeBlinkLeft||0,R=b.eyeBlinkRight||0,jaw=b.jawOpen||0,smile=((b.mouthSmileLeft||0)+(b.mouthSmileRight||0))/2,up=b.browInnerUp||0;
-  S.eyes=L>0.55&&R>0.55?1:Math.abs(L-R)>0.35&&Math.max(L,R)>0.6?3:(L+R)/2>0.32?2:0;S.mouth=jaw>0.45?2:jaw>0.12?1:0;
+  const wk=Math.abs(L-R)>0.35&&Math.max(L,R)>0.6;AV.tw=wk?1:0;AV.te=wk?0:Math.max(0,Math.min(1,((L+R)/2-0.12)/0.5));AV.tm=Math.max(0,Math.min(1,(jaw-0.05)/0.5));S.eyes=L>0.55&&R>0.55?1:Math.abs(L-R)>0.35&&Math.max(L,R)>0.6?3:(L+R)/2>0.32?2:0;S.mouth=jaw>0.45?2:jaw>0.12?1:0;
   const want=smile>0.6&&jaw>0.22?'E01':up>0.6&&jaw>0.4?'E04':'B';if(want!==TRK.want){TRK.want=want;TRK.wantT=performance.now()}else if(S.sx!==want&&performance.now()-TRK.wantT>220&&(want==='B'?['E01','E04'].includes(S.sx):true))S.sx=want;
 }
 $('trk').onclick=()=>{if(TRK.on||TRK.stream)trkStop();else trkStart();$('trk').setAttribute('aria-pressed',String(!TRK.on&&!!1))};
 $('trkFlip').onclick=()=>{TRK.flip=-TRK.flip;$('trkFlip').setAttribute('aria-pressed',String(TRK.flip<0))};
+
+// 카메라와 잇기: 왼쪽 사람(실루엣) → 얼굴 값 → 오른쪽 캐릭터. 시범은 카메라 없이 정해 둔 얼굴 값을 흘려 보낸다.
+const LK={who:'X1',dev:'web',t0:0,said:''};
+const LKW={X1:['캐릭터5(X1)','#2b3050'],X2:['캐릭터6(X2)','#3d2f55'],X3:['캐릭터7(X3)','#24404a']};
+group('lkWho',Object.entries(LKW).map(([k,v])=>[k,v[0]]),()=>LK.who,v=>{LK.who=v;linkBuild()});
+group('lkDev',[['web','웹캠 앞에 앉음'],['phone','폰을 들고 봄']],()=>LK.dev,v=>{LK.dev=v;linkBuild()});
+function linkBuild(){const c=LKW[LK.who][1],ph=LK.dev==='phone';
+  $('lkP').innerHTML='<rect width="300" height="300" fill="#f6f7fb"/><path d="M70 300c0-70 35-100 80-100s80 30 80 100z" fill="'+c+'"/>'
+   +'<g id="lkH"><ellipse cx="150" cy="135" rx="58" ry="66" fill="'+c+'"/><ellipse id="lkEL" cx="128" cy="128" rx="9" ry="9" fill="#fff"/><ellipse id="lkER" cx="172" cy="128" rx="9" ry="9" fill="#fff"/><ellipse id="lkM" cx="150" cy="165" rx="14" ry="2" fill="#fff"/></g>'
+   +(ph?'<path d="M222 300c-4-50 8-78 26-92" stroke="'+c+'" stroke-width="22" fill="none" stroke-linecap="round"/><rect x="226" y="150" width="46" height="84" rx="7" fill="#11142a"/><rect x="230" y="156" width="38" height="66" rx="3" fill="#8fd0e8"/><circle cx="249" cy="153" r="1.6" fill="#c93a66"/>'
+       :'<rect x="196" y="238" width="96" height="58" rx="5" fill="#11142a"/><rect x="201" y="243" width="86" height="48" rx="2" fill="#8fd0e8"/><rect x="230" y="224" width="28" height="15" rx="5" fill="#27376f"/><circle cx="244" cy="231" r="4" fill="#c93a66"/>');
+  $('lkCapP').textContent=LKW[LK.who][0]+' · '+(ph?'폰의 앞 카메라를 봄':'모니터 위 웹캠을 봄');
+  $('lkV').innerHTML=[['roll','고개 기울임'],['yaw','고개 돌림'],['pitch','끄덕임'],['eye','눈 감김'],['mouth','입 벌림']].map(([k,l])=>'<div><span>'+l+'</span><i><b id="lkb_'+k+'"></b></i><span id="lkn_'+k+'">0</span></div>').join('')+'<p style="margin:8px 0 0;color:var(--sub)">카메라는 영상이 아니라 이 숫자 몇 개만 넘깁니다.</p>'}
+function demoStop(){if(!TRK.demo)return;TRK.demo=false;TRK.roll=TRK.rollSlow=TRK.yaw=TRK.pitch=0;AV.te=AV.tm=AV.tw=0;if(S.sx==='E01')S.sx='B';$('demo').setAttribute('aria-pressed','false')}
+function demoStep(now){if(!TRK.demo)return;const t=now-LK.t0,c=t%14;
+  TRK.roll=Math.sin(t*0.9)*0.16+Math.sin(t*0.37)*0.05;TRK.yaw=Math.sin(t*0.55)*0.28;TRK.pitch=Math.sin(t*1.2)*0.07;TRK.rollSlow+=(TRK.roll-TRK.rollSlow)*0.12;
+  const b=t%3.1;AV.te=b<0.16?Math.sin(Math.PI*b/0.16):c>10&&c<11.2?0.55:0;AV.tw=0;
+  AV.tm=c>2&&c<7?Math.max(0,Math.sin(t*9))*(0.35+0.45*Math.abs(Math.sin(t*1.7))):c>=7.6&&c<9.6?0.5:0;
+  const want=c>=7.6&&c<9.6?'E01':'B';if(S.sx!==want&&(want==='E01'||S.sx==='E01'))S.sx=want}
+$('demo').onclick=()=>{if(TRK.demo){demoStop();return}if(TRK.on||TRK.stream)trkStop();TRK.demo=true;LK.t0=performance.now()/1000;S.talk=false;S.sx='B';S.shot=S.shot==='face'?'face':'bust';S.yaw=0;$('yaw').value=0;turn(S.who,'v00');$('demo').setAttribute('aria-pressed','true');sync()};
+$('linkCam').onclick=()=>{$('trk').click()};
+function linkDraw(){if(!$('lkH'))return;const act=(TRK.on&&TRK.seen)||TRK.demo,f=TRK.flip,ro=act?TRK.roll:0,ya=act?TRK.yaw:0,pi=act?TRK.pitch:0;
+  $('lkH').setAttribute('transform','translate('+(-ya*40*f).toFixed(1)+' '+(pi*50).toFixed(1)+') rotate('+(ro*57.3*f).toFixed(1)+' 150 200)');
+  const ey=Math.max(1,9*(1-AV.eye));$('lkEL').setAttribute('ry',ey);$('lkER').setAttribute('ry',AV.wink>0.5?1:ey);$('lkM').setAttribute('ry',2+AV.mouth*13);
+  const bar=(k,v,sym)=>{const e=$('lkb_'+k);if(sym){const w=Math.min(50,Math.abs(v)*50);e.style.left=(v<0?50-w:50)+'%';e.style.width=w+'%'}else{e.style.left='0';e.style.width=Math.round(v*100)+'%'}$('lkn_'+k).textContent=(sym?Math.round(v*57.3*2)/2+'°':v.toFixed(2))};
+  bar('roll',ro/0.5,1);$('lkn_roll').textContent=Math.round(ro*57.3)+'°';bar('yaw',ya/0.6,1);$('lkn_yaw').textContent=Math.round(ya*57.3)+'°';bar('pitch',pi/0.5,1);$('lkn_pitch').textContent=Math.round(pi*57.3)+'°';bar('eye',AV.eye);bar('mouth',AV.mouth);
+  const cn=$('lkC'),ok2=SF[S.who]&&S.ang==='v00';if(ok2){const g0=g,keep={shot:S.shot,dist:S.dist,roll:S.roll};S.shot='bust';S.dist=1;S.roll=0;g=cn.getContext('2d');g.setTransform(1,0,0,1,0,0);g.fillStyle='#fff';g.fillRect(0,0,600,600);g.scale(600/1024,600/1024);drawSelfie(tp,1);g=g0;Object.assign(S,keep)}
+  const n=TRK.demo?'시범 중입니다. 정해 둔 얼굴 값(고개, 깜빡임, 말하기, 웃음)을 14초마다 되풀이해 흘려 보냅니다.':TRK.on?(TRK.seen?'내 카메라와 이어져 있습니다. 왼쪽 사람이 지금의 나입니다.':'카메라는 켜졌지만 얼굴이 보이지 않습니다.'):!ok2?'정면 셀카 그림이 보일 때 움직입니다. 셀카 카메라에서 "정면 셀카"를 골라 주세요.':'"시범 보기"나 "내 카메라로 잇기"를 누르면 움직입니다.';if(n!==LK.said){LK.said=n;$('lkNote').textContent=n}}
+linkBuild();
 let last=performance.now()/1000,said='',tp=0,camSaid='';
 function frame(ms){
   const now=ms/1000,dt=S.pause?0:Math.min(0.1,now-last);last=now;if(!S.pause)tp+=dt;
-  trkStep(dt);$('trk').setAttribute('aria-pressed',String(TRK.on));
-  if(TRK.on)S.blinkT=-1;else if(S.blinkT>=0){S.blinkT+=dt;if(S.blinkT>0.16)S.blinkT=-1}
+  trkStep(dt);demoStep(now);$('trk').setAttribute('aria-pressed',String(TRK.on));
+  if(!((TRK.on&&TRK.seen)||TRK.demo)){const bt=S.blinkT,mo=S.talk?S.talkMouth:S.mouth;AV.tw=bt<0&&S.eyes===3?1:0;AV.te=bt>=0?Math.sin(Math.PI*Math.min(1,bt/0.16)):S.eyes===1?1:S.eyes===2?0.5:0;AV.tm=[0,0.4,1][mo]}
+  {const rd=Math.min(0.1,now-(frame.a||now));frame.a=now;const go=(k,t,r)=>{AV[k]+=(AV[t]-AV[k])*Math.min(1,rd*r)};go('eye','te',S.blinkT>=0||TRK.demo?40:AV.te>AV.eye?22:16);go('mouth','tm',S.talk||TRK.demo?20:14);go('wink','tw',18)}
+  linkDraw();
+  if(TRK.on||TRK.demo)S.blinkT=-1;else if(S.blinkT>=0){S.blinkT+=dt;if(S.blinkT>0.16)S.blinkT=-1}
   else if(S.auto&&!S.pause){S.nextBlink-=dt;if(S.nextBlink<=0){S.blinkT=0;S.nextBlink=Math.random()<0.18?0.28:2.2+Math.random()*3}}
   if(S.talk&&!S.pause){S.mouthT-=dt;if(S.mouthT<=0){const r=Math.random(),wide=[0,0.08,0.3][S.talkSize],was=S.talkMouth;S.talkMouth=r<0.42?0:(r>1-wide&&was!==2)?2:1;if(S.talkMouth===was&&was===1&&Math.random()<0.5)S.talkMouth=0;S.mouthT=0.11+Math.random()*0.1}}
   if(S.fade<1)S.fade=Math.min(1,S.fade+Math.min(0.1,now-(frame.t||now))/0.22);frame.t=now;
