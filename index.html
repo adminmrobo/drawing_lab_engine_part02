@@ -53,7 +53,7 @@ main{max-width:1240px;margin:0 auto;padding:28px 20px 64px}h1{font-size:clamp(26
 <div class="chips" id="eyes"></div><div class="chips" id="mouth" style="margin-top:6px"></div></div>
 <div class="row"><h3>동작 보기</h3><div class="chips">
 <button id="talk" aria-pressed="false">말하기</button><button id="blink">지금 깜빡이기</button><button id="auto" aria-pressed="true">저절로 깜빡임</button><button id="sway" aria-pressed="true">숨쉬기와 머리 흔들림</button><button id="pause" aria-pressed="false">모두 멈춤</button></div>
-<p class="hint">말하기는 소리 없이 입 모양을 바꿉니다.</p></div>
+<p class="hint">말하기는 소리 없이 입 모양을 바꿉니다.</p><p class="hint" style="margin:8px 0 4px">말할 때 입 크기</p><div class="chips" id="talkSize"></div></div>
 <div class="row"><h3>머리 모양</h3><div class="chips" id="hairStyle"></div>
 <p class="hint">머리 모양은 <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/hair.html">헤어스타일 가이드</a>에서 묶음마다 하나씩 골랐습니다.</p>
 <div class="chips" id="hair" style="margin-top:6px"></div></div>
@@ -120,7 +120,7 @@ main{max-width:1240px;margin:0 auto;padding:28px 20px 64px}h1{font-size:clamp(26
 <li>표정 24종은 얼굴 전체를 바꿔 끼우는 그림이라, 그 표정에서는 깜빡임과 말하기가 쉽니다. 기본 얼굴에서만 눈·입 조각이 움직입니다.</li>
 <li>자세는 팔을 조금 벌리고 선 자세 하나입니다. 팔과 눈썹은 따로 움직이지 않습니다.</li>
 <li>옷은 티셔츠와 반바지 한 벌입니다. 색은 화면에서 덧입힌 것이고 어두운 옷은 밝은 색으로 잘 바뀌지 않습니다.</li>
-<li>옷을 벗기면 보이는 회색 운동복은 옷을 갈아입히려고 몸 그림에 함께 그린 밑옷입니다.</li>
+<li>옷은 지금 티셔츠와 반바지 한 벌입니다. 다른 옷 그림이 들어오면 갈아입히는 단추가 열립니다.</li>
 <li>머리카락을 숨기면 리본과 귀걸이도 함께 숨습니다.</li>
 </ul>
 
@@ -128,7 +128,7 @@ main{max-width:1240px;margin:0 auto;padding:28px 20px 64px}h1{font-size:clamp(26
 const WHO=[['haru','캐릭터1(하루)'],['moa','캐릭터2(모아)'],['sia','캐릭터3(시아)'],['teacher','캐릭터4(작화선생)']];
 const PARTS=['hair_back','body','face_eyes_closed','face_mouth_small','face_mouth_wide','shorts','tee','hair_front'];
 const BASE='docs/view2d_layers/parts/';
-const S={who:'haru',ang:'v00',yaw:0,dist:1,roll:0,shot:'bust',floor:true,talk:false,auto:true,sway:true,pause:false,top:'tee',bot:'shorts',hair:true,eyes:0,mouth:0,sx:'B',hs:'H00',blinkT:-1,nextBlink:1.5,talkMouth:0,mouthT:0,fade:1,prev:null,col:{tee:null,shorts:null}};
+const S={who:'haru',ang:'v00',yaw:0,dist:1,roll:0,shot:'bust',floor:true,talk:false,auto:true,sway:true,pause:false,top:'tee',bot:'shorts',hair:true,eyes:0,mouth:0,sx:'B',hs:'H00',blinkT:-1,nextBlink:1.5,talkMouth:0,mouthT:0,talkSize:0,fade:1,prev:null,col:{tee:null,shorts:null}};
 const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(RM){S.auto=false;S.sway=false}
 const IMG={},TINT={},cv=document.getElementById('cv'),st=document.getElementById('state');
 let g=cv.getContext('2d');
@@ -144,7 +144,8 @@ fetchSet(S.who,S.ang);setTimeout(()=>{for(const [w] of WHO)for(const a of['v00',
 function chips(id,list,get,set,soon){const el=$(id);el.textContent='';for(const [v,label] of list){const b=document.createElement('button');b.textContent=label;if(soon){b.disabled=true;b.title='그림 준비 중'}else{b.setAttribute('aria-pressed',get()===v);b.onclick=()=>{set(v);sync()}}b.dataset.v=String(v);el.appendChild(b)}el._get=get}
 const GROUPS=[];
 function group(id,list,get,set){chips(id,list,get,set);GROUPS.push(id)}
-function sync(){for(const id of GROUPS){const el=$(id);[...el.children].forEach(c=>c.setAttribute('aria-pressed',String(el._get())===c.dataset.v))}for(const id of['talk','auto','sway','pause'])$(id).setAttribute('aria-pressed',S[id]);$('yawO').textContent=S.yaw+'도';$('distO').textContent=S.dist.toFixed(1)+'배';$('rollO').textContent=S.roll+'도';const has=!!SF[S.who];[...$('exprSoon').children].forEach(c=>{c.disabled=!has});[...$('hairStyle').children].forEach(c=>{c.disabled=!has&&c.dataset.v!=='H00';c.style.display=c.dataset.v==='H00'||(has?!!SF[S.who].hair[c.dataset.v]:c.dataset.v[0]==='H')?'':'none'});$('selfNote').textContent=has?'':'이 인물의 셀카 크기 그림(표정 24종·머리 모양)은 준비 중입니다. 지금은 전신 그림에서 자른 얼굴을 보여 줍니다.'}
+function sync(){for(const id of GROUPS){const el=$(id);[...el.children].forEach(c=>c.setAttribute('aria-pressed',String(el._get())===c.dataset.v))}group('talkSize',[[0,'작게'],[1,'보통'],[2,'크게']],()=>S.talkSize,v=>{S.talkSize=+v});
+for(const id of['talk','auto','sway','pause'])$(id).setAttribute('aria-pressed',S[id]);$('yawO').textContent=S.yaw+'도';$('distO').textContent=S.dist.toFixed(1)+'배';$('rollO').textContent=S.roll+'도';const has=!!SF[S.who];[...$('exprSoon').children].forEach(c=>{c.disabled=!has});[...$('hairStyle').children].forEach(c=>{c.disabled=!has&&c.dataset.v!=='H00';c.style.display=c.dataset.v==='H00'||(has?!!SF[S.who].hair[c.dataset.v]:c.dataset.v[0]==='H')?'':'none'});$('selfNote').textContent=has?'':'이 인물의 셀카 크기 그림(표정 24종·머리 모양)은 준비 중입니다. 지금은 전신 그림에서 자른 얼굴을 보여 줍니다.'}
 function turn(w,a){if(w===S.who&&a===S.ang)return;if(w!==S.who&&!SF[w]){S.sx='B';S.hs='H00'}if(w!==S.who&&SF[w]&&!SF[w].hair[S.hs])S.hs='H00';S.prev={who:S.who,ang:S.ang};S.fade=0;S.who=w;S.ang=a;fetchSet(w,a)}
 group('who',WHO,()=>S.who,v=>turn(v,S.ang));
 group('pose',[['quiet','기본 서기']],()=>'quiet',()=>{});
@@ -156,10 +157,10 @@ group('eyes',[[0,'눈 뜸'],[1,'눈 감음'],[2,'반쯤 감음'],[3,'윙크']],(
 group('mouth',[[0,'입 다묾'],[1,'입 조금'],[2,'입 크게']],()=>S.sx==='B'?S.mouth:-1,v=>{S.mouth=+v;S.sx='B'});
 group('shot',[['full','전신'],['knee','무릎 위'],['waist','허리 위'],['bust','가슴 위'],['face','얼굴']],()=>S.shot,v=>{S.shot=v});
 group('floor',[[true,'그림자 보이기'],[false,'그림자 숨기기']],()=>S.floor,v=>{S.floor=v==='true'||v===true});
-group('preset',[['wear','티셔츠와 반바지'],['base','밑옷 차림']],()=>S.top==='tee'&&S.bot==='shorts'?'wear':S.top===''&&S.bot===''?'base':'',v=>{S.top=v==='wear'?'tee':'';S.bot=v==='wear'?'shorts':''});
-group('top',[['tee','티셔츠'],['','벗기']],()=>S.top,v=>{S.top=v});
+group('preset',[['wear','티셔츠와 반바지']],()=>'wear',()=>{S.top='tee';S.bot='shorts'});
+group('top',[['tee','티셔츠']],()=>S.top,v=>{S.top=v});
 chips('topSoon',[['a','후드티'],['b','블라우스'],['c','원피스'],['d','앞치마 원피스'],['e','민소매'],['f','소매 걷은 셔츠']],null,null,true);
-group('bot',[['shorts','반바지'],['','벗기']],()=>S.bot,v=>{S.bot=v});
+group('bot',[['shorts','반바지']],()=>S.bot,v=>{S.bot=v});
 chips('botSoon',[['a','청바지'],['b','주름치마'],['c','조거 바지'],['d','슬랙스']],null,null,true);
 group('outer',[['foot','맨발']],()=>'foot',()=>{});
 chips('outerSoon',[['a','흰 가운'],['b','코트'],['c','카디건'],['d','목도리'],['e','운동화'],['f','부츠'],['g','로퍼']],null,null,true);
@@ -234,7 +235,7 @@ function frame(ms){
   const now=ms/1000,dt=S.pause?0:Math.min(0.1,now-last);last=now;if(!S.pause)tp+=dt;
   if(S.blinkT>=0){S.blinkT+=dt;if(S.blinkT>0.14)S.blinkT=-1}
   else if(S.auto&&!S.pause){S.nextBlink-=dt;if(S.nextBlink<=0){S.blinkT=0;S.nextBlink=2.2+Math.random()*3}}
-  if(S.talk&&!S.pause){S.mouthT-=dt;if(S.mouthT<=0){const r=Math.random();S.talkMouth=r<0.3?0:r<0.68?1:2;S.mouthT=0.09+Math.random()*0.1}}
+  if(S.talk&&!S.pause){S.mouthT-=dt;if(S.mouthT<=0){const r=Math.random(),wide=[0,0.08,0.3][S.talkSize],was=S.talkMouth;S.talkMouth=r<0.42?0:(r>1-wide&&was!==2)?2:1;if(S.talkMouth===was&&was===1&&Math.random()<0.5)S.talkMouth=0;S.mouthT=0.11+Math.random()*0.1}}
   if(S.fade<1)S.fade=Math.min(1,S.fade+Math.min(0.1,now-(frame.t||now))/0.22);frame.t=now;
   const v=view(),ch=v.self?1024:1536;if(cv.height!==ch){cv.height=ch;cv.style.aspectRatio=v.self?'1/1':'2/3';cv.style.maxWidth=v.self?'min(100%,78vh)':'calc(80vh*2/3)'}
   g.setTransform(1,0,0,1,0,0);g.fillStyle='#fff';g.fillRect(0,0,1024,ch);
