@@ -1,1 +1,1 @@
-{"size": [1024, 1536], "order": ["hair_back", "body", "shorts", "tee", "hair_front"], "source": ["v30_sia_L1", "v30_sia_L2", "v30_sia_L3", "v30_sia_L4"], "arms": {"ok": false}}
+{"size": [1024, 1536], "order": ["hair_back", "body", "shorts", "tee", "hair_front"], "source": ["v30_sia_L1", "v30_sia_L2", "v30_sia_L3", "v30_sia_L4"], "arms": {"ok": false}, "face": {"eyes_closed": {"bbox": [433, 182, 579, 279], "pieces": 3}, "mouth_small": {"bbox": [438, 232, 563, 297], "pieces": 2}, "mouth_wide": {"bbox": [438, 232, 574, 318], "pieces": 2}}}
