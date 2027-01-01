@@ -33,8 +33,10 @@ def run(ldir,fdir,odir,who):
         un=f2&(cls==0);_,idx=ND.distance_transform_edt(cls==0,return_indices=True);cls[un]=cls[idx[0],idx[1]][un];mt=big(cls==2);ms=big(cls==3)
         # 앞머리: 완성 그림(L3)에서 옷 입은 그림(L2)과 달라진 자리 = 머리카락이 보이는 자리. 그림도 L3에서 가져와 팔·옷과 어긋나지 않게 한다
         d32=np.abs(L3.astype(int)-L2.astype(int)).sum(2);vis=ND.binary_opening((d32>45)|(f3&~f2),iterations=3);lab,n=ND.label(vis);sz=np.array(ND.sum(vis,lab,range(1,n+1))) if n else np.array([])
-        vis=np.isin(lab,[i+1 for i,s_ in enumerate(sz) if s_>=1200]);vis=ND.binary_closing(vis,iterations=4);lab,n=ND.label(~vis);sz=ND.sum(~vis,lab,range(1,n+1));vis|=np.isin(lab,[i+1 for i,s_ in enumerate(sz) if s_<2500])
-        hf=ND.binary_dilation(vis,iterations=2)&f3;hfa=np.array(Image.fromarray((hf*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2)))
+        vis=np.isin(lab,[i+1 for i,s_ in enumerate(sz) if s_>=1200])&ND.binary_dilation(f4,iterations=4)   # 머리카락 그림(L4)과 겹치는 자리만: 옷의 잔 차이와 얼굴(눈)은 뺀다
+        vis=ND.binary_closing(vis,iterations=1);lab,n=ND.label(~vis);sz=ND.sum(~vis,lab,range(1,n+1));vis|=np.isin(lab,[i+1 for i,s_ in enumerate(sz) if s_<120])   # 가닥 사이로 보이는 눈은 메우지 않는다
+        ys_=np.where(f1)[0];t_=ys_.min();h_=int((ys_.max()-t_)*.16)+20;eb=np.zeros_like(vis);eb[t_-10+int(h_*.30):t_-10+int(h_*.66)]=True;vis&=~eb|ND.binary_erosion(f4,iterations=1)   # 눈 높이에서는 머리카락 그림(L4)에 실제로 있는 자리만
+        hf=ND.binary_dilation(vis,iterations=1)&f3;hfa=np.array(Image.fromarray((hf*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2)))
         d=f'{odir}/{who}_{a}';os.makedirs(d,exist_ok=True)
         for nm,(img,m) in dict(hair_back=(L4,f4),body=(L1,f1),shorts=(L2,ms),tee=(L2,mt),hair_front=(L3,hfa)).items():save(img,m,f'{d}/{nm}.webp')
         stack=f1|ms|mt|f4;P=dict(size=[1024,1536],order=['hair_back','body','face_*','shorts','tee','hair_front'],restack_overlap=round(float((stack&f3).sum()/(stack|f3).sum()),3),face={})
