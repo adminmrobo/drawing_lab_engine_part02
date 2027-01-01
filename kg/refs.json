@@ -1,0 +1,252 @@
+[
+ {
+  "id": "ahn2026character",
+  "type": "webpage",
+  "title": "캐릭터 엔진 1부 — 자세와 표정, 카메라, 옷",
+  "URL": "https://adminmrobo.github.io/drawing_lab_engine_part01/",
+  "lab": {
+   "work": "lab:work/ahn2026character",
+   "role": "data",
+   "supports": [
+    "lab:claim/doll-reference-overlap",
+    "lab:claim/text-only-overlap"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 바닥글에서 옮김 (외부 대조 안 함)",
+   "checkedSource": "page"
+  },
+  "author": [
+   {
+    "family": "안",
+    "given": "상선"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  }
+ },
+ {
+  "id": "drawinglab18",
+  "type": "webpage",
+  "title": "구조 먼저 그리기 연구실 18편",
+  "URL": "https://adminmrobo.github.io/drawing_lab_18/",
+  "lab": {
+   "work": "lab:work/drawinglab18",
+   "role": "figure",
+   "supports": [],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": false,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 바닥글에서 옮김 (외부 대조 안 함)",
+   "checkedSource": "page"
+  },
+  "author": [
+   {
+    "family": "안",
+    "given": "상선"
+   }
+  ]
+ },
+ {
+  "id": "drawinglab19",
+  "type": "webpage",
+  "title": "구조 먼저 그리기 연구실 19편",
+  "URL": "https://adminmrobo.github.io/drawing_lab_19/",
+  "lab": {
+   "work": "lab:work/drawinglab19",
+   "role": "figure",
+   "supports": [],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": false,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 바닥글에서 옮김 (외부 대조 안 함)",
+   "checkedSource": "page"
+  },
+  "author": [
+   {
+    "family": "안",
+    "given": "상선"
+   }
+  ]
+ },
+ {
+  "id": "drawinglab15",
+  "type": "webpage",
+  "title": "구조 먼저 그리기 연구실 15편: 카메라 앵글 편",
+  "URL": "https://adminmrobo.github.io/drawing_lab_15/",
+  "lab": {
+   "work": "lab:work/drawinglab15",
+   "role": "background",
+   "supports": [],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": false,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 바닥글에서 옮김 (외부 대조 안 함)",
+   "checkedSource": "page"
+  },
+  "author": [
+   {
+    "family": "안",
+    "given": "상선"
+   }
+  ]
+ },
+ {
+  "id": "wardrobe",
+  "type": "webpage",
+  "title": "옷장 편",
+  "URL": "https://adminmrobo.github.io/structure_first_drawing_lab_01/",
+  "lab": {
+   "work": "lab:work/wardrobe",
+   "role": "background",
+   "supports": [],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": false,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 바닥글에서 옮김 (외부 대조 안 함)",
+   "checkedSource": "page"
+  },
+  "author": [
+   {
+    "family": "안",
+    "given": "상선"
+   }
+  ]
+ },
+ {
+  "id": "poselibrary",
+  "type": "webpage",
+  "title": "포즈 프롬프트 라이브러리",
+  "URL": "https://adminmrobo.github.io/fruitfly-lab-pose-female-member/",
+  "lab": {
+   "work": "lab:work/poselibrary",
+   "role": "figure",
+   "supports": [],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": false,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 바닥글에서 옮김 (외부 대조 안 함)",
+   "checkedSource": "page"
+  },
+  "author": [
+   {
+    "family": "안",
+    "given": "상선"
+   }
+  ]
+ },
+ {
+  "id": "expressionlibrary",
+  "type": "webpage",
+  "title": "표정 라이브러리",
+  "URL": "https://adminmrobo.github.io/fruitfly-lab-expressions/",
+  "lab": {
+   "work": "lab:work/expressionlibrary",
+   "role": "background",
+   "supports": [],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": false,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 바닥글에서 옮김 (외부 대조 안 함)",
+   "checkedSource": "page"
+  },
+  "author": [
+   {
+    "family": "안",
+    "given": "상선"
+   }
+  ]
+ },
+ {
+  "id": "qwenmultiangle",
+  "type": "webpage",
+  "title": "qwenmultiangle",
+  "URL": "https://github.com/amrrs/qwenmultiangle",
+  "lab": {
+   "work": "lab:work/qwenmultiangle",
+   "role": "background",
+   "supports": [],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": false,
+    "year": false,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 바닥글에서 옮김 (외부 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "animebody",
+  "type": "webpage",
+  "title": "anime-body",
+  "URL": "https://github.com/aigamedev916/anime-body",
+  "lab": {
+   "work": "lab:work/animebody",
+   "role": "background",
+   "supports": [],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": false,
+    "year": false,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 바닥글에서 옮김 (외부 대조 안 함)",
+   "checkedSource": "page"
+  }
+ }
+]

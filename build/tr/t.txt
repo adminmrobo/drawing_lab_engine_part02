@@ -1,0 +1,41 @@
+콘트라포스토|contrapposto|对立式平衡|コントラポスト|kontrapost|контрапост|contrapposto
+S자|the S-curve|S形曲线|S字|S egriligi|S-линия|đường chữ S
+관절과 근육|joints and muscles|关节与肌肉|関節と筋肉|boʻgʻim va mushaklar|суставы и мышцы|khớp và cơ
+과장 원근|exaggerated perspective|夸张透视|誇張した遠近|boʻrttirilgan perspektiva|утрированная перспектива|phối cảnh cường điệu
+실루엣|silhouette|剪影|シルエット|siluet|силуэт|hình bóng
+무게중심|center of gravity|重心|重心|ogʻirlik markazi|центр тяжести|trọng tâm
+머리와 옷|hair and clothes|头发与衣服|髪と服|soch va kiyim|волосы и одежда|tóc và áo
+감정 포즈|emotion poses|情绪姿势|感情のポーズ|hissiyot pozalari|позы эмоций|tư thế cảm xúc
+액션|action|动作|アクション|harakatli sahna|экшен|hành động
+필살기|finishing moves|绝招|必殺技|hal qiluvchi zarba|коронный удар|tuyệt chiêu
+마법|magic|魔法|魔法|sehr|магия|phép thuật
+눈길|leading the eye|引导视线|視線の導き|nigohni yoʻnaltirish|ведение взгляда|dẫn mắt
+깊이|depth|纵深|奥行き|chuqurlik|глубина|chiều sâu
+큰 모양|big shapes|大形状|大きな形|katta shakllar|крупные формы|hình khối lớn
+담는 범위|framing|取景范围|写す範囲|kadr koʻlami|план|cỡ khung
+카메라|the camera|镜头|カメラ|kamera|камера|máy quay
+공격의 길|the path of the attack|攻击的路线|攻撃の道|hujum yoʻli|путь удара|đường tấn công
+한 동작, 일곱 대의 카메라|one action, seven cameras|一个动作，七台镜头|一つの動き、七台のカメラ|bitta harakat, yettita kamera|одно движение, семь камер|một động tác, bảy máy quay
+겹쳐 보기|overlay view|叠合查看|重ねて見る|ustma-ust koʻrish|наложение|xem chồng
+촬영|filming|拍摄|撮影|suratga olish|съёмка|quay phim
+움직임을 찍는 카메라|filming motion|拍摄动作的镜头|動きを撮るカメラ|harakatni suratga olish|съёмка движения|quay chuyển động
+세기만 바꾸기|changing only the strength|只改变强度|強さだけ変える|faqat kuchini oʻzgartirish|менять только силу|chỉ đổi cường độ
+부위의 조합|combining face parts|部位的组合|部位の組み合わせ|yuz qismlari birikmasi|сочетание частей лица|kết hợp các bộ phận
+앵글이 표정을 바꾼다|angle changes the expression|角度改变表情|アングルが表情を変える|burchak ifodani oʻzgartiradi|ракурс меняет выражение|góc máy đổi biểu cảm
+표정의 기준점|the neutral face|表情的基准|表情の基準点|ifodaning asosi|опорное выражение|biểu cảm chuẩn
+기쁨|joy|喜悦|喜び|quvonch|радость|niềm vui
+슬픔|sadness|悲伤|悲しみ|qaygʻu|грусть|nỗi buồn
+분노|anger|愤怒|怒り|gʻazab|гнев|cơn giận
+놀람|surprise|惊讶|驚き|hayrat|удивление|ngạc nhiên
+두려움|fear|恐惧|恐れ|qoʻrquv|страх|sợ hãi
+싫음|dislike|厌恶|嫌い|yoqtirmaslik|неприязнь|chán ghét
+미소와 웃음|smile and laugh|微笑与大笑|微笑みと笑い|tabassum va kulgi|улыбка и смех|mỉm cười và cười
+믿음·기대·자신감|trust, hope, confidence|信任·期待·自信|信頼・期待・自信|ishonch, umid, dadillik|доверие, ожидание, уверенность|tin tưởng, mong đợi, tự tin
+애정과 소통|affection and contact|爱意与交流|愛情とやり取り|mehr va muloqot|нежность и общение|yêu thương và giao tiếp
+풀죽음|dejection|沮丧|しょんぼり|ruhsizlik|уныние|ủ rũ
+동요|being shaken|动摇|動揺|gangib qolish|смятение|dao động
+몸과 환경|body and surroundings|身体与环境|体と環境|tana va muhit|тело и среда|cơ thể và môi trường
+짜증|irritation|烦躁|いらだち|asabiylashish|раздражение|bực bội
+흔들리는 마음|an unsettled mind|动摇的心|揺れる心|beqaror koʻngil|тревожные чувства|lòng dao động
+울음|crying|哭泣|泣く|yigʻi|плач|khóc
+쇼크|shock|震惊|ショック|shok|шок|sốc

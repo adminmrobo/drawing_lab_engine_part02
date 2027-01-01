@@ -1,0 +1,96 @@
+구조와 옷|Structure and clothes|结构与服装|構造と服|Tuzilish va kiyim|Строение и одежда|Cấu trúc và trang phục
+얼굴과 표정|Face and expression|脸与表情|顔と表情|Yuz va ifoda|Лицо и выражение|Khuôn mặt và biểu cảm
+자세와 움직임|Pose and motion|姿势与动作|ポーズと動き|Poza va harakat|Поза и движение|Tư thế và chuyển động
+카메라와 그림 AI|Camera and image AI|镜头与图像 AI|カメラと画像AI|Kamera va rasm AI|Камера и ИИ для картинок|Máy quay và AI vẽ tranh
+기초|Basics|基础|基礎|Asos|Основы|Cơ bản
+라이브러리|Library|资料库|ライブラリ|Kutubxona|Библиотека|Thư viện
+구조 먼저|Structure first|先画结构|構造を先に|Avval tuzilish|Сначала строение|Cấu trúc trước
+그림을 구조, 빛, 주름 순서로 나누어 잡습니다.|Breaks a drawing into structure, then light, then folds.|把画分为结构、光、褶皱依次把握。|絵を構造・光・しわの順に分けてつかみます。|Rasmni avval tuzilish, keyin yorugʻlik, keyin burmalarga boʻlib oʻrganasiz.|Делим рисунок на строение, свет и складки.|Chia bức vẽ theo thứ tự cấu trúc, ánh sáng, nếp gấp.
+몸을 덩어리로 나눈 구조 보기|The body split into blocks|把身体分成体块的结构图|体をかたまりに分けた構造表示|Tananing boʻlaklarga ajratilgan koʻrinishi|Тело, разбитое на крупные части|Cơ thể chia thành các khối
+옷장 편|Wardrobe|衣橱篇|クローゼット編|Garderob|Гардероб|Tủ đồ
+천이 어디에 걸리고 얼마나 남는지로 주름을 설명합니다.|Explains folds by where the cloth hangs and how much is left over.|用布挂在哪里、余量多少来说明褶皱。|布がどこに掛かり、どれだけ余るかでしわを説明します。|Burmalarni mato qayerga osilib, qancha ortib qolishi bilan tushuntiradi.|Объясняем складки тем, где ткань держится и сколько её остаётся.|Giải thích nếp gấp qua chỗ vải mắc vào và lượng vải dư.
+옷이 몸에 닿는 곳(붉은색)과 뜨는 곳|Where clothes touch the body (red) and where they float|衣服贴身处（红色）与离开处|服が体に触れる所（赤）と浮く所|Kiyim tanaga tegadigan (qizil) va tegmaydigan joylar|Где одежда касается тела (красное), а где отстаёт|Chỗ áo chạm người (đỏ) và chỗ hở
+캐릭터 디자인 편|Character design|角色设计篇|キャラクターデザイン編|Personaj dizayni|Дизайн персонажа|Thiết kế nhân vật
+주문서, 실루엣, 색, 2면도 순서로 캐릭터를 설계합니다.|Designs a character from brief to silhouette, color and front/back views.|按需求单、剪影、颜色、正反两面图的顺序设计角色。|注文書・シルエット・色・二面図の順にキャラクターを設計します。|Personajni buyurtma, siluet, rang va ikki tomonlama chizma tartibida loyihalaydi.|Проектируем персонажа: задание, силуэт, цвет, вид спереди и сзади.|Thiết kế nhân vật theo thứ tự: yêu cầu, hình bóng, màu, hai mặt.
+윤곽만 남겨도 누구인지 알아볼 수 있는지|Whether the outline alone tells who it is|只留轮廓是否仍能认出是谁|輪郭だけでも誰か分かるか|Faqat konturdan kimligi bilinadimi|Узнаётся ли персонаж по одному контуру|Chỉ còn đường viền có nhận ra là ai không
+몸 부품 편|Body parts|身体部件篇|体のパーツ編|Tana qismlari|Части тела|Các bộ phận cơ thể
+손, 발, 팔다리를 부품으로 나누어 만듭니다.|Builds hands, feet and limbs from parts.|把手、脚、四肢拆成部件来画。|手・足・腕・脚をパーツに分けて作ります。|Qoʻl, oyoq va panjalarni qismlardan yasaydi.|Строим кисти, стопы и конечности из частей.|Dựng bàn tay, bàn chân, tay chân từ từng phần.
+앉은 몸을 부품별로 나눈 모습|A crouched body split into parts|蹲姿身体按部件分开的样子|しゃがんだ体をパーツごとに分けた姿|Choʻkkalagan tana qismlarga ajratilgan|Сидящее на корточках тело по частям|Thân ngồi xổm chia theo từng phần
+얼굴 편|The face|脸部篇|顔編|Yuz|Лицо|Khuôn mặt
+원과 기준선에서 정면과 옆얼굴을 세웁니다.|Builds front and side faces from a circle and guide lines.|从圆和基准线搭出正脸与侧脸。|円と基準線から正面と横顔を組み立てます。|Doira va yoʻnaltiruvchi chiziqlardan old va yon yuzni quradi.|Строим лицо спереди и сбоку из круга и направляющих.|Dựng mặt chính diện và nghiêng từ hình tròn và đường chuẩn.
+비스듬한 얼굴과 눈높이|A three-quarter face and its eye line|斜侧脸与眼睛高度|斜めの顔と目の高さ|Yarim burilgan yuz va koʻz chizigʻi|Лицо вполоборота и линия глаз|Mặt chéo và đường ngang mắt
+디테일 편|Details|细节篇|ディテール編|Tafsilotlar|Детали|Chi tiết
+눈은 육각형, 머리카락은 덩어리에서 시작합니다.|Eyes start from a hexagon, hair from big masses.|眼睛从六边形开始，头发从大块开始。|目は六角形、髪はかたまりから始めます。|Koʻz oltiburchakdan, soch katta boʻlaklardan boshlanadi.|Глаза начинаются с шестиугольника, волосы — с крупных масс.|Mắt bắt đầu từ lục giác, tóc bắt đầu từ mảng lớn.
+가까이서 본 눈과 앞머리|Eyes and bangs up close|近看眼睛与刘海|近くで見た目と前髪|Yaqindan koʻz va peshona sochi|Глаза и чёлка вблизи|Mắt và tóc mái nhìn gần
+얼굴 기본편|Face basics|脸部基础篇|顔の基本編|Yuz asoslari|Основы лица|Khuôn mặt cơ bản
+눈과 손의 관점과 숫자의 관점으로 얼굴을 풉니다.|Reads the face by eye and hand, and by numbers.|从眼与手的角度、以及数字的角度解析脸。|目と手の見方、数字の見方の両方で顔を解きます。|Yuzni koʻz-qoʻl nuqtayi nazaridan va raqamlar bilan tahlil qiladi.|Разбираем лицо глазом и рукой, а затем числами.|Phân tích khuôn mặt bằng mắt và tay, rồi bằng con số.
+내려다본 얼굴에서 턱과 이마의 비율|Chin and forehead when seen from above|俯视时下巴与额头的比例|見下ろした顔の顎と額の比率|Yuqoridan qaralganda iyak va peshona nisbati|Подбородок и лоб при взгляде сверху|Tỉ lệ cằm và trán khi nhìn từ trên
+표정 편|Expressions|表情篇|表情編|Ifodalar|Выражения|Biểu cảm
+눈썹, 눈, 입, 기호를 섞어 표정을 만듭니다.|Mixes eyebrows, eyes, mouth and marks into expressions.|用眉、眼、嘴和符号组合出表情。|眉・目・口・記号を混ぜて表情を作ります。|Qosh, koʻz, ogʻiz va belgilarni birlashtirib ifoda yasaydi.|Складываем выражение из бровей, глаз, рта и значков.|Kết hợp lông mày, mắt, miệng và ký hiệu thành biểu cảm.
+생각하는 표정의 눈썹 높이 차이|Uneven eyebrows in a thinking face|思考表情中眉毛的高低差|考える表情の眉の高さの差|Oʻylayotgan yuzda qoshlar balandligi farqi|Разная высота бровей на задумчивом лице|Độ cao lông mày lệch nhau ở mặt suy nghĩ
+감정 세기 편|Emotion strength|情绪强度篇|感情の強さ編|Hissiyot kuchi|Сила эмоций|Cường độ cảm xúc
+기본 감정 여섯을 약, 중, 강으로 그립니다.|Draws six basic emotions weak, medium and strong.|把六种基本情绪画成弱、中、强。|基本の感情六つを弱・中・強で描きます。|Oltita asosiy hissiyotni kuchsiz, oʻrta va kuchli chizadi.|Рисуем шесть базовых эмоций: слабо, средне, сильно.|Vẽ sáu cảm xúc cơ bản ở mức nhẹ, vừa, mạnh.
+분노를 130%로 키운 얼굴|Anger raised to 130%|把愤怒放大到 130% 的脸|怒りを130%に強めた顔|130% gacha kuchaytirilgan gʻazab|Гнев, усиленный до 130%|Cơn giận tăng lên 130%
+감정 지도 편|Emotion map|情绪地图篇|感情の地図編|Hissiyot xaritasi|Карта эмоций|Bản đồ cảm xúc
+여섯 계열 26가지 표정을 지도 위에 놓습니다.|Places 26 expressions in six families on a map.|把六个系列的 26 种表情放在地图上。|六系統26種の表情を地図の上に置きます。|Olti turkumdagi 26 ifodani xaritaga joylaydi.|Раскладываем 26 выражений из шести групп на карте.|Đặt 26 biểu cảm thuộc sáu nhóm lên bản đồ.
+두려움의 눈과 입|Eyes and mouth of fear|恐惧的眼睛与嘴|恐れの目と口|Qoʻrquvdagi koʻz va ogʻiz|Глаза и рот при страхе|Mắt và miệng khi sợ
+머리카락 편|Hair|头发篇|髪編|Soch|Волосы|Mái tóc
+머리 모양의 뼈대, 다발, 윤기, 움직임을 봅니다.|Looks at the frame, strands, shine and motion of hair.|讲解发型的骨架、发束、光泽与动态。|髪型の骨組み・束・つや・動きを見ます。|Soch turmagi asosi, tutamlari, yaltirashi va harakatini koʻradi.|Каркас причёски, пряди, блеск и движение.|Xem khung kiểu tóc, lọn tóc, độ bóng và chuyển động.
+달릴 때 늦게 따라오는 머리|Hair that lags behind a run|奔跑时迟一步跟上的头发|走るとき遅れてついてくる髪|Yugurganda ortda qoladigan soch|Волосы, отстающие при беге|Tóc bay theo sau khi chạy
+헤어 캐스팅 편|Hair casting|发型选角篇|ヘアキャスティング編|Soch kastingi|Кастинг причёсок|Tuyển vai theo kiểu tóc
+머리 모양을 다섯 축의 좌표로 적어 배역을 정합니다.|Writes hairstyles as five coordinates and casts roles by them.|用五个轴的坐标记录发型并决定角色。|髪型を五つの軸の座標で書き、配役を決めます。|Soch turmagini besh oʻqdagi koordinata bilan yozib, rolni belgilaydi.|Записываем причёску пятью координатами и подбираем роль.|Ghi kiểu tóc bằng tọa độ năm trục rồi chọn vai.
+뒤에서 본 머리의 길이와 윤곽|Hair length and outline from behind|从背后看头发的长度与轮廓|後ろから見た髪の長さと輪郭|Orqadan soch uzunligi va konturi|Длина и контур волос сзади|Độ dài và đường viền tóc nhìn từ sau
+기분 편|Mood|心情篇|気分編|Kayfiyat|Настроение|Tâm trạng
+얼굴이 안 보여도 몸에서 먼저 기분이 읽힙니다.|Mood reads from the body first, even with the face hidden.|看不到脸，也能先从身体读出心情。|顔が見えなくても、体から先に気分が読めます。|Yuz koʻrinmasa ham kayfiyat avval tanadan bilinadi.|Настроение читается по телу, даже если лица не видно.|Không thấy mặt vẫn đọc được tâm trạng từ cơ thể.
+풀이 죽은 몸|A dejected body|垂头丧气的身体|しょんぼりした体|Ruhsiz tana|Поникшее тело|Cơ thể ủ rũ
+인체 교실|Anatomy class|人体教室|人体教室|Anatomiya darsi|Класс анатомии|Lớp học cơ thể người
+얼굴, 비율, 손, 몸짓을 작화선생에게 배웁니다.|Learn face, proportion, hands and gesture from the Drawing Teacher.|跟作画老师学习脸、比例、手和动作。|顔・比率・手・しぐさを作画先生に習います。|Yuz, nisbat, qoʻl va imolarni rasm ustozidan oʻrganasiz.|Лицо, пропорции, руки и жесты с учительницей рисования.|Học khuôn mặt, tỉ lệ, bàn tay, cử chỉ với cô giáo vẽ.
+앞에서 본 몸의 비율|Body proportions from the front|正面的身体比例|前から見た体の比率|Tananing old tomondan nisbati|Пропорции тела спереди|Tỉ lệ cơ thể nhìn từ trước
+포즈와 구도|Pose and composition|姿势与构图|ポーズと構図|Poza va kompozitsiya|Поза и композиция|Tư thế và bố cục
+포즈로 몸을, 카메라와 구도로 화면을 배웁니다.|Learn the body through poses and the frame through camera and composition.|用姿势学身体，用镜头与构图学画面。|ポーズで体を、カメラと構図で画面を学びます。|Poza orqali tanani, kamera va kompozitsiya orqali kadrni oʻrganasiz.|Тело изучаем через позы, кадр — через камеру и композицию.|Học cơ thể qua tư thế, học khung hình qua máy quay và bố cục.
+한 다리로 버티는 옆차기의 무게중심|Balance in a one-legged side kick|单腿支撑侧踢的重心|片足で支える横蹴りの重心|Bir oyoqdagi yon tepkida muvozanat|Равновесие в ударе на одной ноге|Trọng tâm khi đá ngang trên một chân
+격투·전투 편|Fighting and battle|格斗·战斗篇|格闘・戦闘編|Jang|Бой и сражение|Đối kháng và chiến đấu
+거리와 힘의 길이 맞아야 때리는 그림이 됩니다.|A hit looks real when distance and the path of force agree.|距离与力的路线吻合，才像真的打中。|距離と力の道が合ってこそ、当たる絵になります。|Masofa va kuch yoʻli mos kelsa, zarba haqiqiy koʻrinadi.|Удар убедителен, когда расстояние и путь силы совпадают.|Khoảng cách và đường lực khớp nhau thì cú đánh mới thật.
+바닥에서 주먹까지 이어지는 올려치기|An uppercut that runs from floor to fist|从地面贯通到拳头的上勾拳|床から拳までつながるアッパー|Poldan mushtgacha davom etuvchi zarba|Апперкот от пола до кулака|Cú móc lên nối từ mặt sàn đến nắm đấm
+포즈 라이브러리|Pose library|姿势库|ポーズライブラリ|Pozalar kutubxonasi|Библиотека поз|Thư viện tư thế
+자세마다 그림과 문장을 골라 복사합니다.|Pick an image and copy the text for each pose.|按姿势挑选图片并复制文字。|ポーズごとに絵と文を選んでコピーします。|Har poza uchun rasm tanlab, matnidan nusxa olasiz.|Выбирайте картинку и копируйте текст для каждой позы.|Chọn tranh và sao chép câu cho từng tư thế.
+걷는 자세|Walking|行走姿势|歩くポーズ|Yurish pozasi|Ходьба|Tư thế đi bộ
+콘티 편|Storyboard|分镜篇|絵コンテ編|Raskadrovka|Раскадровка|Bảng phân cảnh
+이야기를 여덟 컷으로 나누고 컷을 잇습니다.|Splits a story into eight cuts and joins them.|把故事分成八个镜头并连接起来。|物語を八つのカットに分けてつなぎます。|Hikoyani sakkiz kadrga boʻlib, ularni bogʻlaydi.|Делим историю на восемь кадров и связываем их.|Chia câu chuyện thành tám cảnh rồi nối lại.
+돌아보는 허리 위 컷|A waist-up cut of looking back|回头的腰上镜头|振り返る腰上のカット|Ortga qarayotgan, beldan yuqori kadr|Кадр по пояс: взгляд назад|Cảnh trên eo ngoái lại
+카메라 앵글 편|Camera angles|镜头角度篇|カメラアングル編|Kamera burchagi|Ракурсы камеры|Góc máy
+인물은 그대로 두고 카메라 세 숫자만 바꿉니다.|Keeps the figure and changes only three camera numbers.|人物不变，只改镜头的三个数值。|人物はそのままで、カメラの三つの数字だけを変えます。|Personaj oʻzgarmaydi, faqat kameraning uch soni oʻzgaradi.|Персонаж тот же, меняются только три числа камеры.|Giữ nguyên nhân vật, chỉ đổi ba con số của máy quay.
+가까이에서 올려다본 모습|Looking up from close by|近距离仰视|近くから見上げた姿|Yaqindan, pastdan koʻrinish|Взгляд снизу вблизи|Nhìn lên từ gần
+비지도학습 편|Unsupervised learning|无监督学习篇|教師なし学習編|Nazoratsiz oʻrganish|Обучение без учителя|Học không giám sát
+비지도학습의 원리로 캐릭터를 만듭니다.|Makes characters using ideas from unsupervised learning.|用无监督学习的原理制作角色。|教師なし学習の原理でキャラクターを作ります。|Nazoratsiz oʻrganish tamoyillari bilan personaj yaratadi.|Создаём персонажей на идеях обучения без учителя.|Tạo nhân vật theo nguyên lý học không giám sát.
+기본 얼굴에서 기쁨 쪽으로 절반만 옮긴 표정|Halfway from neutral to joy|从基本脸向喜悦移动一半的表情|基本の顔から喜びへ半分だけ移した表情|Oddiy yuzdan quvonchga yarim yoʻl|На полпути от обычного лица к радости|Đi nửa đường từ mặt cơ bản đến vui
+실사에 가까운 애니 특강|Near-realistic anime|接近写实的动画特讲|実写に近いアニメ特講|Realistikka yaqin anime|Почти реалистичное аниме|Anime gần tả thực
+셀 애니와 실사풍 애니의 빛, 윤곽, 질감을 비교합니다.|Compares light, outline and texture in cel and realistic anime.|比较赛璐珞动画与写实动画的光、轮廓、质感。|セルアニメと実写風アニメの光・輪郭・質感を比べます。|Sel-anime va realistik animening yorugʻlik, kontur va teksturasini solishtiradi.|Сравниваем свет, контур и фактуру в обычном и реалистичном аниме.|So sánh ánh sáng, đường viền, chất liệu giữa anime cel và anime tả thực.
+화풍만 바꿔 그려 볼 밑그림(인형은 셀 애니풍만 보여 줍니다)|A base for trying other styles (the doll itself shows only the cel style)|用来换画风的底稿（人偶只有赛璐珞风格）|画風だけ変えて描くための下絵（人形はセルアニメ風だけです）|Boshqa uslublarni sinash uchun asos (qoʻgʻirchoq faqat sel uslubida)|Основа для смены стиля (сама кукла только в стиле cel)|Bản nền để thử đổi phong cách (búp bê chỉ có kiểu cel)
+프롬프트 설계 연구실|Prompt design lab|提示词设计研究室|プロンプト設計研究室|Prompt dizayni laboratoriyasi|Лаборатория промптов|Phòng thiết kế câu lệnh
+그림 한 장을 일곱 갈래로 읽고 문장으로 조립합니다.|Reads one image in seven parts and assembles a prompt.|把一张图分七个方面解读，再组成文字。|一枚の絵を七つに分けて読み、文に組み立てます。|Bitta rasmni yetti qismda oʻqib, matnga yigʻadi.|Читаем картинку по семи пунктам и собираем текст.|Đọc một bức tranh theo bảy phần rồi ghép thành câu.
+인물, 옷, 자세, 표정, 카메라를 나누어 적을 장면|A scene to describe by person, clothes, pose, expression and camera|分别写出人物、服装、姿势、表情、镜头的场景|人物・服・ポーズ・表情・カメラに分けて書く場面|Personaj, kiyim, poza, ifoda va kamera boʻyicha yoziladigan sahna|Сцена, которую описывают по частям: персонаж, одежда, поза, лицо, камера|Cảnh để tả riêng nhân vật, trang phục, tư thế, biểu cảm, máy quay
+표정 라이브러리|Expression library|表情库|表情ライブラリ|Ifodalar kutubxonasi|Библиотека выражений|Thư viện biểu cảm
+캐릭터의 표정 24가지를 모았습니다.|A set of 24 expressions for the characters.|收集了角色的 24 种表情。|キャラクターの表情24種を集めました。|Personajlarning 24 xil ifodasi toʻplangan.|24 выражения персонажей.|Tập hợp 24 biểu cảm của nhân vật.
+윙크|A wink|眨眼|ウインク|Koʻz qisish|Подмигивание|Nháy mắt
+인형으로 볼 것|What the doll shows|人偶看点|人形で見ること|Qoʻgʻirchoqda koʻring|Что видно на кукле|Xem trên búp bê
+이 편 읽기|Read this lesson|阅读本篇|この編を読む|Darsni oʻqish|Читать урок|Đọc bài này
+%s 인형으로 열기|Open with %s|用 %s 人偶打开|%s の人形で開く|%s bilan ochish|Открыть: %s|Mở với %s
+%s 인형, |%s doll: |%s 人偶：|%s の人形：|%s qoʻgʻirchogʻi: |%s, кукла: |Búp bê %s: 
+캐릭터 엔진 총집편|Character Engine Collection|角色引擎 总集篇|キャラクターエンジン 総集編|Personaj dvigateli: toʻplam|Движок персонажей: сборник|Bộ máy nhân vật: tuyển tập
+그림 강의 %d편을 일곱 인형으로|%d drawing lessons with seven dolls|用七个人偶看 %d 篇绘画课程|絵の講義%d編を七体の人形で|Yetti qoʻgʻirchoq bilan %d ta rasm darsi|%d уроков рисования с семью куклами|%d bài học vẽ với bảy búp bê
+구조 먼저 그리기 연구실 %d편의 원리를 입체 인형 일곱 명으로 보고, 같은 장면을 바로 움직여 봅니다|See the ideas of %d drawing lessons on seven 3D dolls, then move the same scene yourself|用七个立体人偶看 %d 篇课程的原理，并亲手转动同一场景|%d編の講義の原理を七体の立体人形で見て、同じ場面をすぐ動かしてみます|%d darsning gʻoyalarini yetti 3D qoʻgʻirchoqda koʻring va oʻsha sahnani oʻzingiz harakatlantiring|Идеи %d уроков на семи 3D-куклах — и ту же сцену можно сразу повернуть самому|Xem nguyên lý của %d bài học trên bảy búp bê 3D rồi tự xoay cảnh đó
+글 안상선 ((주)M-Robo 대표)|By Ahn Sangsun (CEO, M-Robo Inc.)|作者 Ahn Sangsun（M-Robo 公司代表）|文 Ahn Sangsun（株式会社M-Robo 代表）|Muallif: Ahn Sangsun (M-Robo kompaniyasi rahbari)|Автор: Ahn Sangsun (директор M-Robo)|Tác giả: Ahn Sangsun (Giám đốc M-Robo)
+저자 소개|About the author|作者介绍|著者紹介|Muallif haqida|Об авторе|Về tác giả
+캐릭터 엔진 1부로|Back to Character Engine Part 1|返回角色引擎 第1部|キャラクターエンジン 1部へ|Personaj dvigateli, 1-qismga|К движку персонажей, часть 1|Về Bộ máy nhân vật phần 1
+처음 오신 분께|New here?|初次来访|初めての方へ|Birinchi marta kelganlar uchun|Если вы здесь впервые|Dành cho người mới
+무엇을|What|内容|何を|Nima|Что|Làm gì
+「구조 먼저 그리기 연구실」 강의와 자료 %d편을 한자리에 모으고, 편마다 배우는 것을 입체 인형으로 보여 줍니다.|All %d lessons and resources of "Draw the Structure First" in one place, each shown on 3D dolls.|汇集《先画结构》的 %d 篇课程与资料，用立体人偶展示每篇所学。|「構造を先に描く研究室」の講義と資料%d編を一か所に集め、編ごとに学ぶことを立体人形で見せます。|«Avval tuzilishni chizing» turkumining %d ta darsi va materiali bir joyda, har biri 3D qoʻgʻirchoqda koʻrsatilgan.|%d уроков и материалов цикла «Сначала строение» в одном месте, каждый показан на 3D-куклах.|Gom %d bài học và tư liệu của "Vẽ cấu trúc trước" vào một chỗ, mỗi bài minh họa bằng búp bê 3D.
+왜|Why|原因|なぜ|Nega|Зачем|Vì sao
+같은 원리를 일곱 캐릭터로 나란히 보면, 사람마다 달라지는 것과 그대로인 것이 보입니다.|Side by side on seven characters, you see what changes from person to person and what stays the same.|把同一原理并排放在七个角色上，就能看出因人而异和始终不变的部分。|同じ原理を七人のキャラクターで並べて見ると、人によって変わることと変わらないことが見えます。|Bir gʻoyani yetti personajda yonma-yon koʻrsangiz, nima oʻzgarishi va nima oʻzgarmasligi bilinadi.|Когда одна идея стоит рядом на семи персонажах, видно, что меняется, а что остаётся.|Đặt cùng một nguyên lý trên bảy nhân vật cạnh nhau, ta thấy điều gì thay đổi và điều gì giữ nguyên.
+어떻게|How|方法|どうやって|Qanday|Как|Cách dùng
+인형을 누르면 그 장면이 그대로 열립니다. 자세와 카메라를 바꿔 본 다음 그 편을 읽어 보세요.|Click a doll to open that exact scene. Try changing the pose and camera, then read the lesson.|点击人偶即可打开同一场景。改变姿势和镜头试试，再阅读该篇。|人形を押すと、その場面がそのまま開きます。ポーズとカメラを変えてみてから、その編を読んでください。|Qoʻgʻirchoqni bossangiz, aynan shu sahna ochiladi. Poza va kamerani oʻzgartirib koʻring, keyin darsni oʻqing.|Нажмите на куклу — откроется та же сцена. Поменяйте позу и камеру, а потом прочитайте урок.|Bấm vào búp bê để mở đúng cảnh đó. Thử đổi tư thế và máy quay rồi đọc bài.
+인형 그림은 모두 캐릭터 엔진으로 만들었습니다. 각 편의 원자료와 출처는 그 편의 바닥글에 있습니다. 캐릭터 저작권: 안상선. 캐릭터는 모두 성인입니다.|All doll images were made with the Character Engine. Sources for each lesson are in its footer. Character copyright: Ahn Sangsun. All characters are adults.|人偶图均由角色引擎制作。各篇的原始资料与出处见该篇页脚。角色著作权：Ahn Sangsun。所有角色均为成年人。|人形の絵はすべてキャラクターエンジンで作りました。各編の原資料と出典は、その編のフッターにあります。キャラクターの著作権：Ahn Sangsun。キャラクターはすべて成人です。|Qoʻgʻirchoq rasmlarining barchasi personaj dvigatelida yaratilgan. Har dars manbalari oʻsha dars pastida. Personajlar mualliflik huquqi: Ahn Sangsun. Barcha personajlar voyaga yetgan.|Все картинки кукол сделаны в движке персонажей. Источники указаны внизу каждого урока. Права на персонажей: Ahn Sangsun. Все персонажи взрослые.|Mọi ảnh búp bê đều tạo bằng Bộ máy nhân vật. Nguồn của mỗi bài nằm ở cuối bài đó. Bản quyền nhân vật: Ahn Sangsun. Tất cả nhân vật đều là người lớn.
+장면·풍부한 표정 편|Scenes and rich expressions|场景与丰富表情篇|場面と豊かな表情編|Sahna va boy ifodalar|Сцены и богатая мимика|Cảnh và biểu cảm phong phú
+연애, 음식, 휴식 같은 장면에 맞는 표정과 섞인 감정을 그립니다.|Draws mixed feelings and expressions that fit scenes such as romance, food and rest.|绘制适合恋爱、美食、休息等场景的表情与混合情绪。|恋愛、食べ物、休息などの場面に合う表情と、混ざった感情を描きます。|Sevgi, ovqat, dam olish kabi sahnalarga mos ifodalar va aralash hislarni chizamiz.|Рисуем смешанные чувства и выражения для сцен любви, еды и отдыха.|Vẽ biểu cảm hợp với các cảnh như yêu đương, ăn uống, nghỉ ngơi và cảm xúc pha trộn.
+볼을 붉히며 당황한 얼굴|A flustered face with blushing cheeks|脸红慌张的表情|頬を赤らめてうろたえた顔|Yonoqlari qizargan sarosimadagi yuz|Растерянное лицо с румянцем|Khuôn mặt bối rối, má ửng hồng

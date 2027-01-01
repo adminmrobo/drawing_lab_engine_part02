@@ -1,0 +1,185 @@
+0|T-shirt|T恤|Tシャツ|Futbolka|Футболка|Áo thun
+1|Hoodie|连帽衫|パーカー|Kapyushonli kofta|Худи|Áo hoodie
+2|Blouse|衬衫上衣|ブラウス|Bluzka|Блузка|Áo blouse
+3|Sports top|运动背心|スポーツトップ|Sport topi|Спортивный топ|Áo thể thao
+4|Dress|连衣裙|ワンピース|Koʻylak|Платье|Váy liền
+5|Apron dress|围裙连衣裙|エプロンワンピース|Fartukli koʻylak|Платье с фартуком|Váy tạp dề
+6|Bodysuit|连体紧身衣|全身タイツ|Yaxlit triko|Трико|Đồ bó liền thân
+7|Tank top|无袖背心|タンクトップ|Yengsiz mayka|Майка|Áo ba lỗ
+8|Shirt, sleeves rolled|卷袖衬衫|腕まくりシャツ|Yengi shimarilgan koʻylak|Рубашка с закатанными рукавами|Sơ mi xắn tay
+9|Long dress|长连衣裙|ロングワンピース|Uzun koʻylak|Длинное платье|Váy dài
+10|Shorts|短裤|ショートパンツ|Shortik|Шорты|Quần short
+11|Jeans|牛仔裤|ジーンズ|Jinsi|Джинсы|Quần jean
+12|Pleated skirt|百褶裙|プリーツスカート|Taxlama yubka|Плиссированная юбка|Chân váy xếp ly
+13|Joggers|束脚运动裤|ジョガーパンツ|Jogger shim|Джоггеры|Quần jogger
+14|Slacks|西装裤|スラックス|Klassik shim|Брюки|Quần tây
+15|None|无|なし|Yoʻq|Нет|Không
+16|White lab coat|白大褂|白衣|Oq xalat|Белый халат|Áo blouse trắng
+17|Coat|大衣|コート|Palto|Пальто|Áo khoác dài
+18|Cardigan|开衫|カーディガン|Kardigan|Кардиган|Áo cardigan
+19|Barefoot|赤脚|はだし|Yalangoyoq|Босиком|Chân trần
+20|Sneakers|运动鞋|スニーカー|Krossovka|Кеды|Giày thể thao
+21|Boots|靴子|ブーツ|Etik|Сапоги|Ủng
+22|Loafers|乐福鞋|ローファー|Lofer|Лоферы|Giày lười
+23|Top|上衣|上|Ust|Верх|Áo
+24|Bottom|下装|下|Past|Низ|Quần/váy
+25|Outerwear|外套|上着|Ustki kiyim|Верхняя одежда|Áo khoác
+26|Scarf|围巾|マフラー|Sharf|Шарф|Khăn choàng
+27|Shoes|鞋|靴|Oyoq kiyim|Обувь|Giày
+28|Front|正面|正面|Old|Спереди|Chính diện
+29|Three-quarter|斜侧|斜め|Yarim burilgan|Вполоборота|Chéo
+30|Side|侧面|横|Yon|Сбоку|Bên
+31|Over the shoulder|越肩|肩越し|Yelka ustidan|Через плечо|Qua vai
+32|Back|背面|後ろ|Orqa|Сзади|Sau
+33|Looking up|仰视|見上げる|Pastdan yuqoriga|Снизу вверх|Nhìn từ dưới
+34|Looking down|俯视|見下ろす|Yuqoridan pastga|Сверху вниз|Nhìn từ trên
+35|Straight above|正上方|真上|Tik tepadan|Прямо сверху|Ngay trên đầu
+36|Very close|贴近|目の前|Juda yaqindan|Вплотную|Rất gần
+37|Tilted frame|倾斜画面|傾けた画面|Qiyshaytirilgan kadr|Наклонный кадр|Khung nghiêng
+38|Full body|全身|全身|Toʻliq boʻy|В полный рост|Toàn thân
+39|Above the knees|膝上|ひざ上|Tizzadan yuqori|Выше колен|Trên gối
+40|Above the waist|腰上|腰上|Beldan yuqori|По пояс|Trên eo
+41|Bust|胸上|胸上|Koʻkrakdan yuqori|По грудь|Trên ngực
+42|Face|脸|顔|Yuz|Лицо|Khuôn mặt
+43|Original pixel image|原像素图|元のドット絵|Asl piksel rasm|Исходный пиксель-арт|Tranh pixel gốc
+44|Rendered from the doll|用人偶拍的图|人形を写した絵|Qoʻgʻirchoqdan olingan rasm|Снимок куклы|Ảnh chụp từ búp bê
+45|Expression library|表情库|表情ライブラリ|Ifodalar kutubxonasi|Библиотека выражений|Thư viện biểu cảm
+46|Reference images|参考图|参考画像|Namuna rasmlar|Референсы|Ảnh tham khảo
+47|Character|人物|人物|Personaj|Персонаж|Nhân vật
+48|Clothes|服装|服|Kiyim|Одежда|Trang phục
+49|Pose|姿势|ポーズ|Poza|Поза|Tư thế
+50|Expression|表情|表情|Ifoda|Выражение|Biểu cảm
+51|Camera: side direction|镜头水平方向|カメラの横方向|Kamera: yon yoʻnalishi|Камера: вбок|Máy quay: hướng ngang
+52|Camera: up/down|镜头上下|カメラの上下|Kamera: yuqori/past|Камера: вверх/вниз|Máy quay: lên/xuống
+53|Framing|取景范围|写す範囲|Kadr koʻlami|План|Cỡ khung
+54|Style and background|画风与背景|画風・背景|Uslub va fon|Стиль и фон|Phong cách và nền
+55|Rating and exclusions|分级与禁止项|区分と禁止事項|Yosh chegarasi va taqiqlar|Рейтинг и запреты|Phân loại và điều cấm
+56|Go to this part of the control panel|前往控制面板的这一部分|操作パネルのこの部分へ|Boshqaruv panelining shu qismiga oʻtish|К этой части панели|Đến phần này của bảng điều khiển
+57|This LoRA has no label for looking up. For a low camera, the 2511 version below fits better.|这个 LoRA 没有仰视标签。低机位更适合用下面的 2511 版。|このLoRAには見上げるラベルがありません。低いカメラには下の2511用が合います。|Bu LoRAda pastdan yuqoriga qarash yorligʻi yoʻq. Past kamera uchun quyidagi 2511 varianti mosroq.|У этой LoRA нет метки для взгляда снизу. Для низкой камеры лучше подходит вариант 2511 ниже.|LoRA này không có nhãn nhìn từ dưới lên. Với máy đặt thấp, bản 2511 bên dưới hợp hơn.
+58|There is one side label every 30 degrees. The model card does not say whose left and right it means, so check the direction in your first result.|水平方向每 30 度一个标签。说明里没有写明左右以谁为准，请在第一张结果里确认方向。|横方向は30度ごとにラベルが一つです。左右の基準は説明に書かれていないので、最初の結果で向きを確かめてください。|Yon yoʻnalishda har 30 darajada bitta yorliq bor. Chap va oʻng kimga nisbatan ekani tavsifda yozilmagan, shuning uchun birinchi natijada yoʻnalishni tekshiring.|Вбок — одна метка на каждые 30 градусов. В описании не сказано, чьи это лево и право, поэтому проверьте направление по первому результату.|Mỗi 30 độ theo hướng ngang có một nhãn. Phần mô tả không ghi trái phải tính theo ai, nên hãy kiểm tra hướng ở kết quả đầu tiên.
+59|This LoRA has labels only up to 60 degrees looking down.|这个 LoRA 的俯视标签最多到 60 度。|このLoRAのラベルは60度の見下ろしまでです。|Bu LoRAda yuqoridan qarash yorliqlari faqat 60 darajagacha.|У этой LoRA метки взгляда сверху есть только до 60 градусов.|LoRA này chỉ có nhãn nhìn từ trên xuống đến 60 độ.
+60|There is one side label every 45 degrees.|水平方向每 45 度一个标签。|横方向は45度ごとにラベルが一つです。|Yon yoʻnalishda har 45 darajada bitta yorliq bor.|Вбок — одна метка на каждые 45 градусов.|Mỗi 45 độ theo hướng ngang có một nhãn.
+61|Seen from above|从上方看|上から見た位置|Yuqoridan koʻrinish|Вид сверху|Nhìn từ trên
+62|Front|前|前|Old|Перед|Trước
+63|Seen from the side|从侧面看|横から見た高さ|Yondan koʻrinish|Вид сбоку|Nhìn từ bên
+64|Original|原长|元の長さ|Asl|Исходная|Gốc
+65|°|°|度|°|°|°
+66| · side | · 水平 | · 横 | · yon | · вбок | · ngang 
+67|° · up/down |° · 上下 |度 · 上下 |° · yuqori/past |° · вверх/вниз |° · lên/xuống 
+68|° · distance |° · 距离 |度 · 距離 |° · masofa |° · расстояние |° · khoảng cách 
+69|Pink is where the cloth touches the body, yellow is slightly loose, and blue is where a lot of cloth is left over. Folds start at pink and spread toward yellow and blue.|粉色是衣服贴身的接触点，黄色稍微离开，蓝色是余量很多的地方。褶皱从粉色开始，向黄色和蓝色扩散。|ピンクは服が体に触れる接点、黄色は少し浮いた所、青は布がたくさん余る所です。しわはピンクから始まり、黄色と青の方へ広がります。|Pushti — kiyim tanaga tegadigan joy, sariq — biroz boʻsh joy, koʻk — mato koʻp ortib qolgan joy. Burmalar pushti joydan boshlanib, sariq va koʻk tomonga yoyiladi.|Розовым показано, где ткань касается тела, жёлтым — где она чуть отстаёт, синим — где ткани много. Складки начинаются от розового и расходятся к жёлтому и синему.|Màu hồng là chỗ vải chạm vào người, màu vàng là chỗ hơi hở, màu xanh là chỗ dư nhiều vải. Nếp gấp bắt đầu từ chỗ hồng rồi lan sang vàng và xanh.
+70|Each block of the body has its own color, and the pink line is the middle of the body.|每个体块颜色不同，粉色线是身体的中线。|かたまりごとに色が違い、ピンクの線が体の真ん中です。|Tananing har bir boʻlagi oʻz rangida, pushti chiziq esa tananing oʻrtasi.|Каждая часть тела своего цвета, а розовая линия — середина тела.|Mỗi khối cơ thể có một màu riêng, đường màu hồng là đường giữa cơ thể.
+71|Can you tell who it is from the outline alone?|只看轮廓能认出是谁吗？|輪郭だけで誰か分かりますか？|Faqat konturidan kimligini taniy olasizmi?|Узнаёте, кто это, по одному силуэту?|Chỉ nhìn đường viền, bạn có nhận ra là ai không?
+72|Compare only the expression here. The original image has no camera values.|请只比较表情。原图没有镜头数值。|ここでは表情だけを見比べてください。元の絵にカメラの値はありません。|Bu yerda faqat ifodani solishtiring. Asl rasmda kamera qiymatlari yoʻq.|Сравнивайте здесь только выражение. У исходной картинки нет значений камеры.|Hãy chỉ so sánh biểu cảm. Tranh gốc không có thông số máy quay.
+73|You moved the camera, so the view now differs from the original image.|镜头已移动，现在的视角与原图不同。|カメラを動かしたので、元の絵とは見る向きが変わりました。|Kamera siljitildi, endi koʻrinish asl rasmdan farq qiladi.|Камера сдвинута, и ракурс теперь отличается от исходной картинки.|Bạn đã di chuyển máy quay nên góc nhìn khác với tranh gốc.
+74|Drag the doll to turn it.|拖动人偶即可旋转。|人形をドラッグすると回ります。|Aylantirish uchun qoʻgʻirchoqni torting.|Тяните куклу, чтобы повернуть её.|Kéo búp bê để xoay.
+75|Copied|已复制|コピーしました|Nusxalandi|Скопировано|Đã sao chép
+76|Text selected|已选中文字|文を選択しました|Matn belgilandi|Текст выделен|Đã chọn văn bản
+77|Copy text|复制文字|文をコピー|Matndan nusxa olish|Скопировать текст|Sao chép câu
+78|Play|播放|再生|Ijro|Пуск|Phát
+79|Stop|停止|停止|Toʻxtatish|Стоп|Dừng
+80|Choose a motion to see the body move from pose to pose.|选择动作，可以看到身体从一个姿势过渡到下一个姿势。|動きを選ぶと、ポーズからポーズへつながる体を見られます。|Tananing pozadan pozaga oʻtishini koʻrish uchun harakatni tanlang.|Выберите движение, чтобы увидеть, как тело переходит из позы в позу.|Chọn một chuyển động để xem cơ thể đi từ tư thế này sang tư thế khác.
+81|Now: |当前瞬间：|今の瞬間：|Hozirgi lahza: |Сейчас: |Lúc này: 
+82| (on the way there)|（正在过渡）|（へ向かう途中）| (oʻtish jarayonida)| (переход к позе)| (đang chuyển tới)
+83|Right foot lands in front|右脚在前着地|右足が前に着く|Oʻng oyoq oldinga tegdi|Правая нога ставится вперёд|Chân phải chạm đất phía trước
+84|Left foot passes|左脚经过|左足が通り過ぎる|Chap oyoq oʻtmoqda|Левая нога проходит мимо|Chân trái đi qua
+85|Left foot lands in front|左脚在前着地|左足が前に着く|Chap oyoq oldinga tegdi|Левая нога ставится вперёд|Chân trái chạm đất phía trước
+86|Right foot passes|右脚经过|右足が通り過ぎる|Oʻng oyoq oʻtmoqda|Правая нога проходит мимо|Chân phải đi qua
+87| original image: | 原图：| 元の絵：| asl rasmi: | исходная картинка: | tranh gốc: 
+88| · made with a local model| · 本地模型生成| · ローカルモデル生成| · mahalliy modelda yaratilgan| · создано локальной моделью| · tạo bằng mô hình cục bộ
+89| · 3D image drawn with code| · 用代码绘制的立体图| · コードで描いた立体の絵| · kod bilan chizilgan 3D rasm| · 3D-рисунок, сделанный кодом| · hình 3D vẽ bằng mã
+90| · made with GPT| · GPT 生成| · GPT生成| · GPT yaratgan| · создано в GPT| · tạo bằng GPT
+91|A motion is showing. Choose a pose to bring back its original image.|正在查看动作。选择姿势后会显示原图。|動きを見ています。ポーズを選ぶと元の絵が出ます。|Harakat koʻrsatilmoqda. Poza tanlansa, uning asl rasmi chiqadi.|Идёт просмотр движения. Выберите позу, и появится исходная картинка.|Đang xem chuyển động. Chọn một tư thế để hiện tranh gốc.
+92|Click an image to move to its camera.|点击图片即可移动到该图的镜头。|絵を押すと、その絵のカメラへ移ります。|Rasmni bossangiz, uning kamerasiga oʻtadi.|Нажмите на картинку, чтобы перейти к её камере.|Bấm vào tranh để chuyển tới máy quay của tranh đó.
+93|No image of |尚未链接 |このポーズで描いた |Hozircha |Пока не добавлена картинка: |Chưa liên kết tranh của 
+94| in this pose is linked yet. The lesson about the pose is listed below.| 摆这个姿势的图。讲解该姿势的文章在下方。| の絵は、まだつないでいません。ポーズを学んだ記事は下にあります。| shu pozada chizilgan rasm ulanmagan. Poza haqidagi dars quyida.| в этой позе. Урок об этой позе указан ниже.| ở tư thế này. Bài học về tư thế ở bên dưới.
+95|Eyes|眼睛|目|Koʻzlar|Глаза|Mắt
+96|Left eye open|左眼睁开|左目の開き|Chap koʻz ochiqligi|Левый глаз открыт|Độ mở mắt trái
+97|Right eye open|右眼睁开|右目の開き|Oʻng koʻz ochiqligi|Правый глаз открыт|Độ mở mắt phải
+98|Curve of closed eyes|闭眼弧度|閉じた目の反り|Yumuq koʻz egriligi|Изгиб закрытых глаз|Độ cong mắt nhắm
+99|Iris size|瞳孔大小|瞳の大きさ|Qorachiq kattaligi|Размер радужки|Cỡ tròng mắt
+100|Gaze left/right|视线左右|視線 左右|Nigoh chap/oʻng|Взгляд влево/вправо|Nhìn trái/phải
+101|Gaze up/down|视线上下|視線 上下|Nigoh yuqori/past|Взгляд вверх/вниз|Nhìn lên/xuống
+102|Eyebrows|眉毛|眉|Qoshlar|Брови|Lông mày
+103|Height|高度|高さ|Balandlik|Высота|Độ cao
+104|Tilt|倾斜|傾き|Qiyalik|Наклон|Độ nghiêng
+105|Left/right difference|左右差|左右の差|Chap/oʻng farqi|Разница сторон|Chênh lệch hai bên
+106|Mouth|嘴|口|Ogʻiz|Рот|Miệng
+107|Open|张开|開き|Ochilishi|Открытие|Độ mở
+108|Width|宽度|幅|Kengligi|Ширина|Độ rộng
+109|Corners|嘴角|口角|Burchaklari|Уголки|Khóe miệng
+110|Off-center|偏移|片寄り|Siljishi|Смещение|Lệch
+111|Tremble|颤抖|震え|Titrashi|Дрожание|Run
+112|Cheeks and tears|脸颊与眼泪|頬と涙|Yonoq va koʻz yoshi|Щёки и слёзы|Má và nước mắt
+113|Blush|红晕|赤らみ|Qizarish|Румянец|Ửng hồng
+114|Tears|眼泪|涙|Koʻz yoshi|Слёзы|Nước mắt
+115|Shadow on face|脸部阴影|顔の影|Yuzdagi soya|Тень на лице|Bóng trên mặt
+116|Head|头部|首|Bosh|Голова|Đầu
+117|Turn|转动|回す|Burish|Поворот|Xoay
+118|Nod|低头|うつむき|Egish|Наклон вперёд|Cúi
+119|Tilt|歪头|かしげ|Yonga qiyshaytirish|Наклон вбок|Nghiêng
+120|To the bust|到胸上|胸上まで|Koʻkrakkacha|До груди|Đến ngực
+121|To full body|到全身|全身へ|Toʻliq boʻyga|В полный рост|Toàn thân
+122|Motion|动作|動き|Harakat|Движение|Chuyển động
+123|How to film a motion|拍摄动作的方法|動きの撮り方|Harakatni suratga olish|Как снимать движение|Cách quay chuyển động
+125|Expression strength|表情强度|表情の強さ|Ifoda kuchi|Сила выражения|Cường độ biểu cảm
+128|Expression and angle|表情与角度|表情と角度|Ifoda va burchak|Выражение и ракурс|Biểu cảm và góc
+130|Original image|原图|元の絵|Asl rasm|Исходная картинка|Tranh gốc
+131|Side turn|水平旋转|横回転|Yonga aylanish|Поворот вбок|Xoay ngang
+133|the front and the turn angle|正面与旋转角|正面と回した角度|old koʻrinish va burilish burchagi|анфас и угол поворота|chính diện và góc xoay
+134|why 3/4 is used so often|为什么常用 3/4|3/4がよく使われるわけ|nega 3/4 koʻp ishlatiladi|почему так часто берут 3/4|vì sao hay dùng góc 3/4
+135|the clear line of the profile|轮廓线清晰的侧面|横顔の線がはっきりする横向き|aniq profil chizigʻi|чёткая линия профиля|đường nét rõ của góc nghiêng
+136|a camera circling the figure|绕人物旋转的镜头|人物の周りを回るカメラ|personaj atrofida aylanuvchi kamera|камера вокруг персонажа|máy quay vòng quanh nhân vật
+137|Up/down|上下|上下|Yuqori/past|Вверх/вниз|Lên/xuống
+139|worm's-eye view|虫视角|ワームズアイ|eng pastdan koʻrinish|взгляд с земли|góc nhìn sát đất
+140|low angle|低角度|ローアングル|past burchak|нижний ракурс|góc thấp
+141|high angle|高角度|ハイアングル|yuqori burchak|верхний ракурс|góc cao
+142|eye level|视平线高度|目の高さ|koʻz balandligi|уровень глаз|ngang tầm mắt
+143|Distance and framing|距离与范围|距離と範囲|Masofa va kadr|Расстояние и план|Khoảng cách và cỡ khung
+145|Dutch angle|倾斜构图|ダッチアングル|qiyshiq kadr|голландский угол|góc nghiêng Hà Lan
+146|full and long shots|全景与远景|フルショットとロングショット|toʻliq va uzoq kadr|общий и дальний план|toàn cảnh và viễn cảnh
+147|a shot is distance and field of view|景别由距离和视角决定|ショットは距離と画角|kadr — masofa va qamrov burchagi|план — это расстояние и угол обзора|cỡ cảnh là khoảng cách và góc nhìn
+148|medium shot|中景|ミディアムショット|oʻrta kadr|средний план|trung cảnh
+149|Garment ease and contact points|衣服松量与接触点|服のゆとりと接点|Kiyim kengligi va tegish nuqtalari|Свобода одежды и точки касания|Độ rộng áo và điểm chạm
+150|Wardrobe lab, part 2: tight and loose clothes|衣橱篇第2部 贴身与宽松的衣服|クローゼット編 2部 ぴったりした服とゆったりした服|Garderob, 2-qism: tor va keng kiyim|Гардероб, часть 2: узкая и свободная одежда|Phần tủ đồ 2: đồ bó và đồ rộng
+151|Character design hall 1: staging|角色设计1馆 演出|キャラクターデザイン1館 演出|Personaj dizayni, 1-zal: sahnalashtirish|Дизайн персонажей, зал 1: постановка|Thiết kế nhân vật, gian 1: dàn dựng
+152|Production tools: character design|制作工具 角色设计|制作ツール キャラクターデザイン|Ish vositalari: personaj dizayni|Инструменты: дизайн персонажей|Công cụ: thiết kế nhân vật
+153|Character design hall 1: clothes|角色设计1馆 服装|キャラクターデザイン1館 服|Personaj dizayni, 1-zal: kiyim|Дизайн персонажей, зал 1: одежда|Thiết kế nhân vật, gian 1: trang phục
+154|Character design hall 1: expressions|角色设计1馆 表情|キャラクターデザイン1館 表情|Personaj dizayni, 1-zal: ifodalar|Дизайн персонажей, зал 1: выражения|Thiết kế nhân vật, gian 1: biểu cảm
+155|Address copied|已复制地址|アドレスをコピーしました|Manzil nusxalandi|Адрес скопирован|Đã sao chép địa chỉ
+156|Copy the address from the address bar|请从地址栏复制地址|アドレスバーのアドレスをコピーしてください|Manzilni manzil satridan nusxalang|Скопируйте адрес из адресной строки|Hãy sao chép địa chỉ trên thanh địa chỉ
+157|Copy a link to this view|复制当前画面的地址|今の画面のアドレスをコピー|Shu koʻrinish havolasini nusxalash|Скопировать ссылку на этот вид|Sao chép liên kết màn hình này
+158|Could not read the address|无法读取地址|アドレスを読めませんでした|Manzilni oʻqib boʻlmadi|Не удалось прочитать адрес|Không đọc được địa chỉ
+159|Unpin|取消固定|固定を外す|Yechish|Открепить|Bỏ ghim
+160|Pin the doll to the top|将人偶固定在上方|人形を上に固定|Qoʻgʻirchoqni tepaga mahkamlash|Закрепить куклу сверху|Ghim búp bê lên trên
+161| is loading.| 的人偶正在加载。| の人形を読み込んでいます。| yuklanmoqda.| загружается.| đang được tải.
+162|The doll could not be loaded. Please press again.|人偶加载失败，请再按一次。|人形を読み込めませんでした。もう一度押してください。|Qoʻgʻirchoq yuklanmadi. Yana bosing.|Не удалось загрузить куклу. Нажмите ещё раз.|Không tải được búp bê. Hãy bấm lại.
+163| face image| 脸部图| の顔の絵| yuz rasmi| — изображение лица| – ảnh khuôn mặt
+164|Character 1 (Haru)|角色1（Haru）|キャラクター1（ハル）|1-personaj (Haru)|Персонаж 1 (Хару)|Nhân vật 1 (Haru)
+165|Everyday|日常|ふだん着|Kundalik|Повседневный|Thường ngày
+166|Signature outfit|代表服装|代表の服|Asosiy kiyim|Фирменный наряд|Trang phục tiêu biểu
+167|Blouse and skirt|衬衫与裙子|ブラウスとスカート|Bluzka va yubka|Блузка и юбка|Áo blouse và chân váy
+168|White dress|白色连衣裙|白いワンピース|Oq koʻylak|Белое платье|Váy trắng
+169|Sportswear|运动服|運動着|Sport kiyimi|Спортивный|Đồ thể thao
+170|Winter outing|冬季外出|冬のおでかけ|Qishki kiyim|Зимний|Dạo phố mùa đông
+171|Character 2 (Moa)|角色2（茉雅）|キャラクター2（モア）|2-personaj (Moa)|Персонаж 2 (Моа)|Nhân vật 2 (Moa)
+172|Frilled headband|荷叶边发箍|フリルのヘアバンド|Burmali soch tasmasi|Ободок с оборкой|Băng đô bèo nhún
+173|White ribbon|白色丝带|白いリボン|Oq lenta|Белая лента|Nơ trắng
+174|Bow tie|蝴蝶领结|蝶ネクタイ|Kapalak galstuk|Галстук-бабочка|Nơ cổ
+175|Cardigan and jeans|开衫与牛仔裤|カーディガンとジーンズ|Kardigan va jinsi|Кардиган и джинсы|Áo cardigan và quần jean
+176|Character 3 (Sia)|角色3（西娅）|キャラクター3（シア）|3-personaj (Sia)|Персонаж 3 (Сиа)|Nhân vật 3 (Sia)
+177|Silver earrings|银色耳环|銀のイヤリング|Kumush sirgʻalar|Серебряные серьги|Bông tai bạc
+178|Gray ribbon|灰色丝带|灰色のリボン|Kulrang lenta|Серая лента|Nơ xám
+179|White apron|白色围裙|白いエプロン|Oq fartuk|Белый фартук|Tạp dề trắng
+180|Black outing outfit|黑色外出服|黒いおでかけ着|Qora koʻcha kiyimi|Чёрный выходной|Đồ đen đi chơi
+181|Character 4 (Drawing Teacher)|角色4（作画老师）|キャラクター4（作画先生）|4-personaj (rasm ustozi)|Персонаж 4 (учительница рисования)|Nhân vật 4 (cô giáo vẽ)
+182|Yellow pencil|黄色铅笔|黄色い鉛筆|Sariq qalam|Жёлтый карандаш|Bút chì vàng
+183|Studio|工作室|作業室|Ustaxona|Мастерская|Phòng vẽ
+184|White shirt|白衬衫|白いシャツ|Oq koʻylak (rubashka)|Белая рубашка|Sơ mi trắng
+185|Character 5 (X1)|角色5（X1）|キャラクター5（X1）|5-personaj (X1)|Персонаж 5 (X1)|Nhân vật 5 (X1)
+186|Pink ribbon|粉色丝带|ピンクのリボン|Pushti lenta|Розовая лента|Nơ hồng
+187|Lab|研究室|研究室|Laboratoriya|Лаборатория|Phòng thí nghiệm
+188|Character 6 (X2)|角色6（X2）|キャラクター6（X2）|6-personaj (X2)|Персонаж 6 (X2)|Nhân vật 6 (X2)
+189|Beret|贝雷帽|ベレー帽|Beret|Берет|Mũ beret
+190|Round glasses|圆框眼镜|丸眼鏡|Dumaloq koʻzoynak|Круглые очки|Kính tròn
+191|Character 7 (X3)|角色7（X3）|キャラクター7（X3）|7-personaj (X3)|Персонаж 7 (X3)|Nhân vật 7 (X3)

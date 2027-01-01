@@ -1,0 +1,165 @@
+192|Guard stance|戒备|構え|Himoya holati|Стойка|Thế thủ
+194|Jumping up|跃起|跳び上がる|Yuqoriga sakrash|Прыжок вверх|Nhảy lên
+195|S-curve dodge|S形闪避|S字によける|S shaklida qochish|Уклон S-линией|Né theo chữ S
+197|Spin on one foot|单脚旋转|片足で回る|Bir oyoqda aylanish|Поворот на одной ноге|Xoay một chân
+198|Block|格挡|受け|Toʻsish|Блок|Đỡ
+200|Side kick, ready|侧踢准备|横蹴りの準備|Yon tepki tayyorgarligi|Подготовка к боковому удару|Chuẩn bị đá ngang
+201|Side kick|侧踢|横蹴り|Yon tepki|Боковой удар ногой|Đá ngang
+202|Punch at the screen|冲向画面的拳|画面へ向けた拳|Ekranga qarab musht|Удар в камеру|Đấm về phía màn hình
+204|Open palm forward|伸出手掌|手のひらを出す|Kaftni oldinga choʻzish|Ладонь вперёд|Đưa lòng bàn tay ra
+205|Triangle stance|三角站姿|三角に立つ|Uchburchak turish|Стойка треугольником|Đứng thế tam giác
+207|Y-shaped cheer|Y形欢呼|Y字で喜ぶ|Y shaklida quvonish|Ликование буквой Y|Reo hò chữ Y
+208|Low stance|低位站稳|低く構える|Past turish|Низкая стойка|Thế đứng thấp
+210|Climbing with a load|背负重物上行|荷物を背負って登る|Yuk bilan koʻtarilish|Подъём с грузом|Vác đồ leo lên
+211|Dash|冲刺|突進|Shiddatli yugurish|Рывок|Lao tới
+212|Lunge|扑上前|飛びかかる|Tashlanish|Выпад|Xông tới
+214|Arms crossed|抱臂|腕組み|Qoʻl qovushtirish|Руки скрещены|Khoanh tay
+215|Joy|喜悦|喜び|Quvonch|Радость|Vui
+217|Sadness|悲伤|悲しみ|Qaygʻu|Грусть|Buồn
+218|Winding up|蓄力后拉|引きしぼる|Orqaga tortish|Замах|Lấy đà
+220|Mid-punch|出拳途中|打つ途中|Zarba yoʻlida|В середине удара|Đang đấm
+221|Fully extended punch|完全伸出的拳|伸びきった拳|Toʻliq choʻzilgan musht|Полностью вытянутый удар|Đấm duỗi hết
+222|Hit and falling|中招倒下|打たれて崩れる|Zarba yeb yiqilish|Удар получен, падение|Trúng đòn ngã
+223|Before the finishing move|绝招之前|必殺技の直前|Hal qiluvchi zarba oldidan|Перед коронным ударом|Ngay trước tuyệt chiêu
+225|After the finishing move|绝招之后|必殺技の直後|Hal qiluvchi zarbadan keyin|После коронного удара|Ngay sau tuyệt chiêu
+226|Quiet standing|静静站立|静かに立つ|Sokin turish|Спокойная стойка|Đứng lặng
+227|Casting magic|施放魔法|魔法を放つ|Sehr qilish|Заклинание|Phóng phép
+229|One foot, with a staff|持杖单脚|杖を持って片足|Hassa bilan bir oyoqda|На одной ноге с посохом|Một chân, cầm gậy phép
+230|Sitting on the floor|坐在地上|床に座る|Yerda oʻtirish|Сидя на полу|Ngồi trên sàn
+232|Starting position|起跑姿势|スタートの姿勢|Start holati|Низкий старт|Tư thế xuất phát
+234|Stretching|伸懒腰|伸び|Kerishish|Потягивание|Vươn vai
+236|Looking back|回头|振り返る|Ortga qarash|Взгляд назад|Ngoái lại
+238|Deep squat|深蹲|深くしゃがむ|Chuqur choʻkkalash|Глубокий присед|Ngồi xổm sâu
+240|Waving|挥手|手を振る|Qoʻl silkish|Машет рукой|Vẫy tay
+241|Standing at ease|放松站立|楽に立つ|Erkin turish|Свободная стойка|Đứng thoải mái
+242|Pose prompt library|姿势提示词库|ポーズ・プロンプト・ライブラリ|Poza promptlari kutubxonasi|Библиотека промптов поз|Thư viện câu lệnh tư thế
+243|Walking|行走|歩く|Yurish|Ходьба|Đi bộ
+244|Sitting on a chair|坐在椅子上|椅子に座る|Stulda oʻtirish|Сидя на стуле|Ngồi ghế
+245|Little hop|轻跳|ぴょんと跳ぶ|Yengil sakrash|Подскок|Nhảy nhẹ
+246|Leaning|倚靠|寄りかかる|Suyanish|Опираясь|Tựa
+247|Crouching|蹲下|しゃがむ|Choʻkkalash|На корточках|Ngồi xổm
+248|Straight punch|直拳|まっすぐな拳|Toʻgʻri musht|Прямой удар|Đấm thẳng
+250|Flying kick|飞踢|跳び蹴り|Sakrab tepish|Удар ногой в прыжке|Đá bay
+252|Swinging a hammer|挥锤|ハンマーを振る|Bolgʻa siltash|Замах молотом|Vung búa
+253|Extended side kick|伸直的侧踢|伸ばした横蹴り|Choʻzilgan yon tepki|Вытянутый боковой удар|Đá ngang duỗi thẳng
+254|Two-arm block|双臂格挡|両腕で受ける|Ikki qoʻl bilan toʻsish|Блок двумя руками|Đỡ bằng hai tay
+255|Uppercut|上勾拳|アッパー|Pastdan zarba|Апперкот|Đấm móc lên
+256|Daily life|日常|日常|Kundalik|Повседневность|Đời thường
+257|Jumping and turning|跳跃与旋转|跳ぶ・回る|Sakrash va aylanish|Прыжки и повороты|Nhảy và xoay
+258|Emotion|情绪|感情|Hissiyot|Эмоции|Cảm xúc
+259|Fighting|格斗|格闘|Jang|Бой|Đối kháng
+260|Finishing moves and magic|绝招与魔法|必殺技と魔法|Hal qiluvchi zarba va sehr|Коронные удары и магия|Tuyệt chiêu và phép thuật
+262|Eye level · three-quarter front|视平线 · 斜前方|目の高さ · 斜め前|Koʻz balandligi · yarim old|Уровень глаз · вполоборота|Ngang tầm mắt · chéo trước
+263|This is the reference view. It shows the tilt of the shoulders and hips most honestly.|这是基准画面，肩线与骨盆线的倾斜看得最真实。|基準になる画面です。肩の線と骨盤の線の傾きがいちばん正直に見えます。|Bu asosiy koʻrinish. Yelka va tos chizigʻining qiyaligi eng toʻgʻri koʻrinadi.|Это опорный вид: наклон плеч и таза виден честнее всего.|Đây là góc chuẩn, độ nghiêng của vai và hông hiện ra trung thực nhất.
+264|Low angle · close|低角度 · 近|ローアングル · 近く|Past burchak · yaqin|Нижний ракурс · близко|Góc thấp · gần
+265|Seen from below, the floor drops away and the jump looks higher.|从下往上看，脚下的地面变远，显得跳得更高。|下から見上げると足元の床が遠ざかり、もっと高く跳んだように見えます。|Pastdan qaralganda pol uzoqlashadi va sakrash balandroq koʻrinadi.|Снизу пол уходит дальше, и прыжок кажется выше.|Nhìn từ dưới, mặt sàn lùi xa nên cú nhảy trông cao hơn.
+266|High angle · three-quarter front|高角度 · 斜前方|ハイアングル · 斜め前|Yuqori burchak · yarim old|Верхний ракурс · вполоборота|Góc cao · chéo trước
+267|From above you see both the S-curve of the body and where the feet stand.|从上方看，S 形的身体和双脚的位置同时可见。|上から見ると、S字に曲がった体と両足の位置が一緒に見えます。|Yuqoridan tananing S egriligi va oyoqlar oʻrni birga koʻrinadi.|Сверху видны и S-изгиб тела, и положение ступней.|Nhìn từ trên thấy cả thân cong chữ S lẫn vị trí hai chân.
+268|Low eye level · front|低视平线 · 正面|低い目の高さ · 正面|Past koʻz balandligi · old|Низкий уровень глаз · спереди|Tầm mắt thấp · chính diện
+269|Lowering the camera makes the kicking foot look higher.|降低镜头，踢出的脚显得更高。|カメラを下げると、伸ばした足がもっと高く見えます。|Kamera pasaysa, choʻzilgan oyoq balandroq koʻrinadi.|Если опустить камеру, нога в ударе кажется выше.|Hạ máy quay xuống, bàn chân đá trông cao hơn.
+270|Eye level · very close|视平线 · 很近|目の高さ · とても近く|Koʻz balandligi · juda yaqin|Уровень глаз · очень близко|Ngang tầm mắt · rất gần
+271|The camera is right in front of the fist, so the fist grows as large as the face.|镜头就在拳头前，拳头看起来和脸一样大。|カメラが拳のすぐ前にあり、拳が顔ほど大きくなります。|Kamera musht oldida, shuning uchun musht yuzdek katta koʻrinadi.|Камера прямо перед кулаком, и он становится размером с лицо.|Máy quay ở ngay trước nắm đấm nên nắm đấm to bằng khuôn mặt.
+272|High angle · steep|高角度 · 大幅俯视|ハイアングル · 大きく見下ろす|Yuqori burchak · juda tik|Верхний ракурс · круто|Góc cao · dốc
+273|The wide footing shows plainly on the floor.|双脚站开的宽度在地面上一目了然。|広く踏んだ両足の位置が床にそのまま表れます。|Oyoqlarning keng qoʻyilishi polda aniq koʻrinadi.|Широкая постановка ног ясно видна на полу.|Thế chân rộng hiện rõ trên mặt sàn.
+274|Low angle · running at you|低角度 · 迎面跑来|ローアングル · 走ってくる前|Past burchak · sizga yugurmoqda|Нижний ракурс · бег на камеру|Góc thấp · chạy về phía bạn
+275|Turned toward the camera, the front leg and head grow and the back leg shrinks.|朝向镜头时，前腿和头变大，后腿变小。|カメラの方へ向けると、前の足と頭が大きく、後ろの足が小さくなります。|Kameraga burilsa, oldingi oyoq va bosh kattalashadi, orqa oyoq kichrayadi.|При повороте к камере передняя нога и голова растут, а задняя уменьшается.|Quay về phía máy, chân trước và đầu to lên, chân sau nhỏ lại.
+276|From behind · three-quarter|从背后 · 斜侧|後ろから · 斜め|Orqadan · yarim burilgan|Сзади · вполоборота|Từ phía sau · chéo
+277|The face is almost hidden, yet the shoulders and hands still show joy.|几乎看不到脸，但肩膀和手仍传达出喜悦。|顔はほとんど見えなくても、肩と手から喜びが読み取れます。|Yuz deyarli koʻrinmasa ham, yelka va qoʻllardan quvonch bilinadi.|Лица почти не видно, но радость читается по плечам и рукам.|Gần như không thấy mặt nhưng vai và tay vẫn cho thấy niềm vui.
+278|Strong low angle · close|强低角度 · 近|強いローアングル · 近く|Kuchli past burchak · yaqin|Сильный нижний ракурс · близко|Góc rất thấp · gần
+279|This view makes the figure look heroic: long legs and a small head.|像英雄一样高大的画面：腿长，头小。|英雄のように大きく見える画面です。足が長く、頭が小さくなります。|Bu koʻrinishda personaj qahramondek ulkan: oyoqlar uzun, bosh kichik.|Герой кажется огромным: ноги длинные, голова маленькая.|Khung hình trông oai như anh hùng: chân dài, đầu nhỏ.
+280|High angle · from above|高角度 · 从上方|ハイアングル · 上から|Yuqori burchak · tepadan|Верхний ракурс · сверху|Góc cao · từ trên
+281|Looking down shows the calm after the move and the three points touching the floor.|俯视能看清结束后的寂静和触地的三个点。|見下ろすと、終わった後の静けさと床に着いた三つの点がよく見えます。|Yuqoridan yakundagi sokinlik va polga tekkan uch nuqta yaxshi koʻrinadi.|Сверху видны тишина после удара и три точки опоры на полу.|Nhìn xuống thấy rõ sự tĩnh lặng sau đòn và ba điểm chạm sàn.
+282|In front of the hand · close|手的正前方 · 近|手の前から · 近く|Qoʻl oldidan · yaqin|Перед ладонью · близко|Trước bàn tay · gần
+283|Moving the camera in front of the palm turns a side pose into one that comes at you.|把镜头移到手掌前，侧面姿势就变成迎面而来的姿势。|手のひらの前へカメラを移すと、横向きのポーズが迫ってくるポーズに変わります。|Kamera kaft oldiga oʻtsa, yon poza sizga yaqinlashayotgan pozaga aylanadi.|Если поставить камеру перед ладонью, поза в профиль станет движением на зрителя.|Đưa máy quay ra trước lòng bàn tay, tư thế nhìn ngang thành tư thế tiến về phía bạn.
+284|Slightly above · three-quarter front|稍高 · 斜前方|少し上から · 斜め前|Biroz tepadan · yarim old|Чуть сверху · вполоборота|Hơi cao · chéo trước
+285|The raised hand and the lifted foot both fit in one frame.|抬起的手和离地的脚同在一个画面里。|上げた手と浮いた足が一つの画面に入ります。|Koʻtarilgan qoʻl va oyoq bitta kadrga sigʻadi.|Поднятая рука и оторванная от пола нога помещаются в один кадр.|Bàn tay giơ lên và bàn chân nhấc lên nằm trong cùng một khung.
+287|Eye level · front|视平线 · 正面|目の高さ · 正面|Koʻz balandligi · old|Уровень глаз · спереди|Ngang tầm mắt · chính diện
+288|Camera and figure both face front, so left and right are even. It looks calm and strong.|镜头和人物都是正面，左右均衡，显得沉稳有力。|カメラも人物も正面なので左右が均等です。落ち着いて力強く見えます。|Kamera ham, personaj ham old tomondan, chap va oʻng teng. Xotirjam va kuchli koʻrinadi.|Камера и персонаж смотрят прямо, стороны равны: спокойно и сильно.|Cả máy quay lẫn nhân vật đều chính diện, hai bên cân nhau, trông điềm tĩnh và mạnh mẽ.
+289|Seen from near the floor. The spread feet become the base, like a mountain.|从贴近地面处仰视。分开的双脚成为底边，像一座矗立的山。|床の近くから見上げます。開いた両足が底辺になり、そびえる山のように見えます。|Pol yaqinidan yuqoriga qaralgan. Ochilgan oyoqlar asos boʻlib, togʻdek koʻrinadi.|Взгляд почти от пола. Расставленные ноги — основание, как у горы.|Nhìn lên từ sát sàn. Hai chân dang rộng thành đáy, vững như ngọn núi.
+290|From above, the legs shorten and the floor opens out. The crouched body gathers into a round mass.|从上往下看，腿变短，地面展开，蜷缩的身体聚成圆团。|上から見下ろすと足は短く、床が広がります。丸めた体が丸いかたまりに集まります。|Yuqoridan oyoqlar qisqaradi, pol yoyiladi. Bukilgan tana dumaloq boʻlib yigʻiladi.|Сверху ноги короче, а пол шире. Сжатое тело собирается в круглый ком.|Nhìn từ trên, chân ngắn lại và sàn mở rộng. Thân co lại thành một khối tròn.
+291|Eye level · side|视平线 · 侧面|目の高さ · 横|Koʻz balandligi · yon|Уровень глаз · сбоку|Ngang tầm mắt · bên
+292|The body sits on the left third and runs right. The empty space ahead suggests more movement.|身体重心在左侧三分线上，向右奔跑。前方留白，像还会继续前进。|体の中心を左の三分割線に置き、右へ走ります。前が空いているので、さらに進みそうに見えます。|Tana chap uchdan bir chizigʻida, oʻngga yuguradi. Oldindagi boʻshliq davom etishini bildiradi.|Тело стоит на левой линии третей и бежит вправо. Пустота впереди обещает движение дальше.|Thân nằm ở đường một phần ba bên trái và chạy sang phải. Khoảng trống phía trước cho cảm giác còn tiến tiếp.
+293|Low camera · tilted frame|低镜头 · 倾斜画面|低いカメラ · 傾いた画面|Past kamera · qiyshiq kadr|Низкая камера · наклонный кадр|Máy thấp · khung nghiêng
+294|The frame is tilted and the leg follows the diagonal. A still image, yet it feels like motion.|画面倾斜，伸出的腿与对角线对齐。虽是静止的图，却有动感。|画面を傾け、伸ばした足を対角線に合わせました。止まった絵なのに動きを感じます。|Kadr qiyshaytirilgan, oyoq diagonal boʻylab. Rasm qotib tursa ham harakat seziladi.|Кадр наклонён, нога идёт по диагонали. Картинка неподвижна, но движение чувствуется.|Khung hình nghiêng, chân duỗi theo đường chéo. Tranh tĩnh mà vẫn thấy chuyển động.
+295|Slightly above · very close|稍高 · 很近|少し上から · とても近く|Biroz tepadan · juda yaqin|Чуть сверху · очень близко|Hơi cao · rất gần
+296|With the palm right at the camera, the hand is big and the body small. Depth shows at a glance.|手掌紧贴镜头前，手大身体小，前后距离一目了然。|手のひらをカメラのすぐ前に置くと、手は大きく体は小さくなります。前後の距離が一目で分かります。|Kaft kamera oldida boʻlsa, qoʻl katta, tana kichik. Oldi-orqa masofa darhol bilinadi.|Ладонь у самой камеры: рука большая, тело маленькое. Глубина видна сразу.|Lòng bàn tay ở sát máy quay thì tay to, thân nhỏ. Khoảng cách trước sau thấy ngay.
+297|Low angle · above the knees|低角度 · 膝上|ローアングル · ひざ上|Past burchak · tizzadan yuqori|Нижний ракурс · выше колен|Góc thấp · trên gối
+298|The crop avoids the knee joint and cuts at the thigh. Both expression and action are visible.|避开膝关节，在大腿处裁切，表情和动作都能看到。|ひざの関節を避けて太ももで切りました。表情と動きが一緒に見える範囲です。|Kesim tizza boʻgʻimidan emas, sondan oʻtgan. Ifoda ham, harakat ham koʻrinadi.|Кадр обрезан не по колену, а по бедру. Видны и лицо, и действие.|Khung cắt ở đùi, tránh khớp gối. Thấy cả biểu cảm lẫn động tác.
+299|Slightly above · above the waist · from behind|稍高 · 腰上 · 从背后|少し上から · 腰上 · 後ろから|Biroz tepadan · beldan yuqori · orqadan|Чуть сверху · по пояс · сзади|Hơi cao · trên eo · từ phía sau
+300|Walking away, only the head turns. The face sits near a third line, so the eye goes there first.|背身行走时只回过头。脸靠近三分线，视线立刻被吸引。|背を見せて歩きながら、首だけ振り返りました。顔が三分割線の近くにあり、視線がすぐ向かいます。|Orqasi bilan ketayotib faqat boshini burgan. Yuz uchdan bir chizigʻi yaqinida, koʻz darhol oʻsha yerga tushadi.|Уходит и лишь оборачивается. Лицо у линии третей, и взгляд сразу падает на него.|Đang quay lưng bước đi, chỉ ngoái đầu lại. Khuôn mặt gần đường một phần ba nên mắt nhìn vào ngay.
+301|High angle · far · from behind|高角度 · 远 · 从背后|ハイアングル · 遠く · 後ろから|Yuqori burchak · uzoq · orqadan|Верхний ракурс · далеко · сзади|Góc cao · xa · từ phía sau
+302|The figure is small, seen from far above. The wide floor speaks for the loneliness.|从远处俯视，人物很小。宽阔的地面替她诉说孤单。|遠くから見下ろし、人物を小さく置きました。広い床が寂しさを代わりに語ります。|Personaj uzoqdan, tepadan kichik koʻrinadi. Keng pol yolgʻizlikni bildiradi.|Персонаж мал, вид издалека сверху. Об одиночестве говорит широкий пол.|Nhìn từ xa trên cao, nhân vật nhỏ bé. Mặt sàn rộng nói thay nỗi cô đơn.
+303|Almost straight above|几乎正上方|ほぼ真上から|Deyarli tik tepadan|Почти прямо сверху|Gần như ngay trên đầu
+304|From overhead, the arms and lifted leg spread like clock hands in a circle.|从头顶看，双臂和抬起的腿像圆盘里的指针一样展开。|頭の上から見ると、両腕と浮いた足が円の中の針のように広がります。|Tepadan qaralganda qoʻllar va oyoq doira ichidagi soat millaridek yoyiladi.|Сверху руки и поднятая нога раскрываются, как стрелки в круге.|Nhìn từ trên đầu, hai tay và chân nhấc xòe ra như kim đồng hồ trong vòng tròn.
+305|Strong low angle|强低角度|強いローアングル|Kuchli past burchak|Сильный нижний ракурс|Góc rất thấp
+306|From the feet, the legs lengthen and the two raised arms point to the sky.|从脚下仰视，腿变长，并举的双臂指向天空。|足元から見上げると足が長くなり、そろえて上げた両腕が空へ向かいます。|Oyoq ostidan qaralganda oyoqlar uzayadi, koʻtarilgan qoʻllar osmonga yoʻnaladi.|От ступней ноги вытягиваются, а поднятые руки указывают в небо.|Nhìn từ dưới chân, chân dài ra và hai tay giơ cao chỉ lên trời.
+307|Eye level near the floor · side|贴地视平线 · 侧面|床に近い目の高さ · 横|Polga yaqin · yon|Почти от пола · сбоку|Sát sàn · bên
+308|The camera is on the floor. The back lies on the upper third, hands and feet near the lower one. The long, flat body shows the tension before the start.|镜头降到地面。背部在上方三分线，手脚靠近下方线。身体压得又平又长，看得出出发前的紧张。|カメラを床まで下げました。背は上の三分割線、手足は下の線の近くです。体が横に長くつぶれ、出発直前の緊張が見えます。|Kamera polda. Orqa yuqori chiziqda, qoʻl-oyoqlar pastki chiziq yaqinida. Yassi choʻzilgan tana start oldidagi taranglikni koʻrsatadi.|Камера на полу. Спина на верхней линии третей, руки и ноги у нижней. Вытянутое тело передаёт напряжение перед стартом.|Máy quay đặt sát sàn. Lưng nằm ở đường một phần ba trên, tay chân gần đường dưới. Thân dẹt dài cho thấy sự căng trước khi xuất phát.
+310|Slightly below · front|稍低 · 正面|少し下から · 正面|Biroz pastdan · old|Чуть снизу · спереди|Hơi thấp · chính diện
+311|The two hands are the ends of the top edge, and the joined feet are the bottom corner.|双手是上边的两端，并拢的双脚是下方顶点。|両手が上の辺の両端、そろえた足が下の頂点になります。|Ikki qoʻl yuqori tomon uchlari, juftlangan oyoqlar pastki uch boʻladi.|Руки — концы верхней стороны, сведённые ступни — нижняя вершина.|Hai tay là hai đầu cạnh trên, hai chân chụm là đỉnh dưới.
+313|Eye level · low horizon|视平线 · 低地平线|目の高さ · 低い地平線|Koʻz balandligi · past ufq|Уровень глаз · низкий горизонт|Ngang tầm mắt · đường chân trời thấp
+314|Check that the horizon sits on the lower third and the figure on the left third.|看看视平线是否在下方三分线、人物是否在左侧三分线。|目の高さの線が下の三分割線に、人物が左の三分割線にあるかを見ます。|Ufq pastki uchdan birda, personaj chap uchdan birda ekanini tekshiring.|Проверьте: горизонт на нижней линии третей, персонаж на левой.|Xem đường tầm mắt có ở một phần ba dưới và nhân vật ở một phần ba trái không.
+316|Eye level · through a window|视平线 · 透过窗户|目の高さ · 窓ごし|Koʻz balandligi · deraza orqali|Уровень глаз · через окно|Ngang tầm mắt · qua cửa sổ
+317|Check that the window frame is dark and a little soft, and the figure inside bright and sharp.|看看窗框是否偏暗略虚，里面的人物是否明亮清晰。|窓枠は暗く少しぼかし、中の人物は明るくはっきりしているかを見ます。|Deraza romi qorongʻi va biroz xira, ichkaridagi personaj yorugʻ va aniq ekanini tekshiring.|Проверьте: рама тёмная и чуть размытая, а фигура внутри светлая и чёткая.|Xem khung cửa có tối và hơi mờ, còn nhân vật bên trong có sáng rõ không.
+318|Slightly above · side front|稍高 · 侧前方|少し上から · 横前|Biroz tepadan · yon-old|Чуть сверху · сбоку спереди|Hơi cao · bên trước
+319|Check whether the spiral coming in from outside stops at the face. It need not be exact.|看看从外侧旋入的螺旋是否停在脸上。不必完全吻合。|外から回り込むらせんが顔で止まるかを見ます。ぴったり合わなくてもかまいません。|Tashqaridan kirgan spiral yuzda toʻxtashini koʻring. Aniq mos kelishi shart emas.|Проверьте, заканчивается ли спираль на лице. Точного совпадения не нужно.|Xem đường xoắn từ ngoài vào có dừng ở khuôn mặt không. Không cần khớp hẳn.
+321|Eye level · full body|视平线 · 全身|目の高さ · 全身|Koʻz balandligi · toʻliq boʻy|Уровень глаз · в полный рост|Ngang tầm mắt · toàn thân
+322|See whether feeling or action remains, depending on where the same image is cropped.|看同一张图在不同位置裁切时，留下的是心情还是动作。|同じ絵をどこで切るかによって、気持ちと動きのどちらが残るかを見ます。|Bir xil rasm qayerdan kesilishiga qarab hissiyotmi yoki harakat qolishini koʻring.|Посмотрите, что остаётся при разной обрезке: чувство или действие.|Xem khi cắt cùng một bức tranh ở chỗ khác nhau thì còn lại cảm xúc hay động tác.
+324|Slightly below · three-quarter|稍低 · 斜侧|少し下から · 斜め|Biroz pastdan · yarim burilgan|Чуть снизу · вполоборота|Hơi thấp · chéo
+325|Divide the image into four parts and look for one you forgot to describe.|把图分成四块，找找有没有没写到的部分。|絵を四つのかたまりに分け、書いていないかたまりがないか探します。|Rasmni toʻrt qismga boʻlib, yozilmagan qism bor-yoʻqligini toping.|Разделите картинку на четыре части и найдите ту, что не описана.|Chia tranh thành bốn phần và tìm phần chưa được viết ra.
+326|Eye level · three-quarter|视平线 · 斜侧|目の高さ · 斜め|Koʻz balandligi · yarim burilgan|Уровень глаз · вполоборота|Ngang tầm mắt · chéo
+327|The four share the same pose and composition. See whether only the lines, shadows and colors differ.|四人的姿势和构图相同。看看是否只有线条、阴影和颜色不同。|四人のポーズと構図は同じです。線と影、色だけが違うかを見ます。|Toʻrttasida poza va kompozitsiya bir xil. Faqat chiziq, soya va rang farq qilishini koʻring.|У всех четырёх одна поза и композиция. Проверьте, что отличаются лишь линии, тени и цвет.|Bốn người có cùng tư thế và bố cục. Xem có phải chỉ khác nét, bóng và màu không.
+328|Check that the hair and the trouser strings all flow to the left.|看看头发和裤绳是否都飘向左边。|髪とズボンのひもがすべて左へ流れているかを見ます。|Soch va shim bogʻichlari hammasi chapga oqishini tekshiring.|Проверьте, что волосы и шнурки брюк летят влево.|Xem tóc và dây quần có cùng bay sang trái không.
+330|Full body from the side|侧面全身|横から全身|Yondan toʻliq boʻy|В полный рост сбоку|Toàn thân từ bên
+331|This is the reference image. The pose and the line of force are clearest here.|这是基准图，姿势和力的路线看得最清楚。|基準になる絵です。ポーズと力の道がいちばんよく見えます。|Bu asosiy rasm. Poza va kuch yoʻli eng aniq koʻrinadi.|Это опорная картинка: поза и путь силы видны лучше всего.|Đây là tranh chuẩn, tư thế và đường đi của lực rõ nhất.
+332|Looking up from the feet|从脚下仰视|足元から見上げる|Oyoq ostidan yuqoriga|Снизу, от ступней|Nhìn lên từ dưới chân
+333|Looks big and strong.|显得高大有力。|大きく強そうに見えます。|Ulkan va kuchli koʻrinadi.|Кажется большим и сильным.|Trông to lớn và mạnh mẽ.
+334|Looking down from overhead|从头顶俯视|頭の上から見下ろす|Bosh ustidan pastga|Сверху, над головой|Nhìn xuống từ trên đầu
+335|Shows where the feet are and how the body twists.|能看到脚的位置和身体的扭转。|足の位置と体のひねりが見えます。|Oyoqlar oʻrni va tananing buralishi koʻrinadi.|Видны положение ступней и скручивание тела.|Thấy vị trí chân và độ vặn của thân.
+336|Three-quarter from behind|斜后方|後ろから斜め|Orqadan yarim burilgan|Сзади вполоборота|Chéo từ phía sau
+337|You see the back and legs, and wonder what is ahead.|能看到背和腿，让人好奇前面有什么。|背と足が見え、前に何があるのか気になります。|Orqa va oyoqlar koʻrinadi, oldinda nima borligi qiziq.|Видны спина и ноги, и хочется узнать, что впереди.|Thấy lưng và chân, khiến ta tò mò phía trước có gì.
+338|Pose library|姿势库|ポーズライブラリ|Pozalar kutubxonasi|Библиотека поз|Thư viện tư thế
+339|This height shows things most as they are.|这个高度看起来最真实。|いちばんありのままに見える高さです。|Bu balandlikda hammasi eng tabiiy koʻrinadi.|С этой высоты всё видно как есть.|Độ cao này cho thấy mọi thứ đúng như thật nhất.
+340|The head grows and the legs shorten.|头变大，腿变短。|頭が大きく、足が短くなります。|Bosh kattalashadi, oyoqlar qisqaradi.|Голова больше, ноги короче.|Đầu to ra, chân ngắn lại.
+341|The legs lengthen and the feet grow.|腿变长，脚变大。|足が長く、足先が大きくなります。|Oyoqlar uzayadi, panjalar kattalashadi.|Ноги длиннее, ступни больше.|Chân dài ra, bàn chân to lên.
+343|Straight punch|正拳|正拳突き|Toʻgʻri musht zarbasi|Прямой удар кулаком|Đấm thẳng
+344|Dodge|闪避|よける|Qochish|Уклонение|Né
+345|Three moments of a finishing move|绝招的三个瞬间|必殺技の三つの瞬間|Hal qiluvchi zarbaning uch lahzasi|Три момента коронного удара|Ba khoảnh khắc của tuyệt chiêu
+348|Anger|愤怒|怒り|Gʻazab|Гнев|Giận
+350|Surprise|惊讶|驚き|Hayrat|Удивление|Ngạc nhiên
+352|Fear|恐惧|恐れ|Qoʻrquv|Страх|Sợ
+354|Disgust|厌恶|嫌悪|Jirkanish|Отвращение|Ghê tởm
+356|Explaining|讲解|説明|Tushuntirish|Объяснение|Giải thích
+358|Guiding|引导|案内|Yoʻl koʻrsatish|Приглашение|Hướng dẫn
+359|Thinking|思考|考え中|Oʻylash|Раздумье|Suy nghĩ
+361|OK (wink)|确认（眨眼）|確認（ウインク）|Tasdiq (koʻz qisish)|Подтверждение (подмигивание)|Đồng ý (nháy mắt)
+363|Apology|道歉|謝る|Uzr|Извинение|Xin lỗi
+365|Cheering on|加油|応援|Dalda|Поддержка|Cổ vũ
+366|Neutral|基本|基本|Oddiy|Обычное|Cơ bản
+368|Awkward|尴尬|気まずい|Xijolat|Неловкость|Ngượng
+369|Flustered|慌张|うろたえ|Sarosima|Растерянность|Bối rối
+371|Proud|得意|誇らしい|Gʻurur|Гордость|Tự hào
+372|Sleepy|困倦|眠い|Uyquli|Сонливость|Buồn ngủ
+374|Pouting|赌气|すねる|Arazlash|Надутость|Dỗi
+376|Sparkling eyes|闪亮的眼睛|きらきらの目|Chaqnoq koʻzlar|Сияющие глаза|Mắt long lanh
+377|Cold sweat|冷汗|冷や汗|Sovuq ter|Холодный пот|Toát mồ hôi
+379|Tearful|泪汪汪|涙ぐむ|Yigʻloqi|На грани слёз|Rưng rưng
+381|Fuming|气鼓鼓|ぷんぷん|Jahli chiqqan|Рассержен|Phồng má giận
+382|Blank|发呆|ぼんやり|Hayolga choʻmgan|Отрешённость|Ngẩn ngơ
+383|Shock|震惊|ショック|Shok|Шок|Sốc
+385|Video frame |视频画面 |映像の場面 |Video kadri |Кадр видео |Khung video 
+386|This browser cannot make video. Download the 120 frames and combine them in a video tool.|此浏览器无法制作视频。请下载 120 张画面，在视频工具中合成。|このブラウザでは映像を作れません。場面の絵120枚を受け取り、映像ツールでまとめてください。|Bu brauzer video yarata olmaydi. 120 ta kadrni yuklab, video vositasida birlashtiring.|Этот браузер не умеет делать видео. Скачайте 120 кадров и соберите их в видеоредакторе.|Trình duyệt này không tạo được video. Hãy tải 120 khung hình và ghép trong công cụ video.
+387|Making the video: |正在制作视频：|映像を作っています。|Video tayyorlanmoqda: |Создаётся видео: |Đang tạo video: 
+388| s so far. Keep this tab open.| 秒。请保持此标签页打开。|秒目です。このタブを開いたままにしてください。| soniya. Bu varaqni yopmang.| с. Не закрывайте вкладку.| giây. Hãy để mở thẻ này.
+389|Frame |画面 |場面 |Kadr |Кадр |Khung 
+390|First choose a motion in the Pose panel above. |请先在上方的姿势面板中选择动作。|先に上のポーズの操作パネルで動きを選んでください。|Avval yuqoridagi Poza panelida harakatni tanlang. |Сначала выберите движение на панели «Поза» выше. |Trước hết hãy chọn chuyển động ở bảng Tư thế phía trên. 
+391|This browser saves MP4.|此浏览器保存为 MP4。|このブラウザではMP4で保存されます。|Bu brauzerda MP4 saqlanadi.|Этот браузер сохраняет MP4.|Trình duyệt này lưu dạng MP4.
+392|This browser saves WebM. Seedance accepts only MP4 and MOV, so open the page in a current Chrome or Safari, or combine the 120 frames at 24 per second.|此浏览器保存为 WebM。Seedance 只接受 MP4 和 MOV，请用最新版 Chrome 或 Safari 打开，或把 120 张画面按每秒 24 张合成。|このブラウザではWebMで保存されます。SeedanceはMP4とMOVだけを受け付けるので、最新のChromeかSafariで開くか、場面の絵120枚を1秒24枚でまとめてください。|Bu brauzerda WebM saqlanadi. Seedance faqat MP4 va MOV qabul qiladi, shuning uchun yangi Chrome yoki Safarida oching yoki 120 kadrni soniyasiga 24 tadan birlashtiring.|Этот браузер сохраняет WebM. Seedance принимает только MP4 и MOV: откройте страницу в новом Chrome или Safari либо соберите 120 кадров по 24 в секунду.|Trình duyệt này lưu dạng WebM. Seedance chỉ nhận MP4 và MOV, nên hãy mở bằng Chrome hoặc Safari bản mới, hoặc ghép 120 khung với 24 khung mỗi giây.
+393|This browser cannot save video. Please download the 120 frames.|此浏览器不支持保存视频，请下载 120 张画面。|このブラウザは映像の保存に対応していません。場面の絵120枚を受け取ってください。|Bu brauzer videoni saqlay olmaydi. 120 ta kadrni yuklab oling.|Этот браузер не сохраняет видео. Скачайте 120 кадров.|Trình duyệt này không lưu được video. Hãy tải 120 khung hình.
+394|First choose a motion in the Pose panel above.|请先在上方的姿势面板中选择动作。|先に上のポーズの操作パネルで動きを選んでください。|Avval yuqoridagi Poza panelida harakatni tanlang.|Сначала выберите движение на панели «Поза» выше.|Trước hết hãy chọn chuyển động ở bảng Tư thế phía trên.
+395|) saved.|）已保存。|）を保存しました。|) saqlandi.|) сохранено.|) đã lưu.
+396| Triangles: | 三角形：| 三角形：| Uchburchaklar: | Треугольников: | Tam giác: 
+397|k, parts: | 千，部件：|千、パーツ：| ming, boʻlaklar: | тыс., частей: | nghìn, mảnh: 
+398|.|。|個です。|.|.|.
+399|Making the file.|正在生成。|作っています。|Tayyorlanmoqda.|Создаётся.|Đang tạo.
+400|The file could not be made. Please press again.|文件生成失败，请再按一次。|ファイルを作れませんでした。もう一度押してください。|Fayl yaratilmadi. Yana bosing.|Не удалось создать файл. Нажмите ещё раз.|Không tạo được tệp. Hãy bấm lại.

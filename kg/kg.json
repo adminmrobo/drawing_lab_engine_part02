@@ -1,0 +1,1787 @@
+{
+ "version": "1.0",
+ "page": "drawing_lab_engine_part01",
+ "nodes": [
+  {
+   "id": "lab:method/reference-doll",
+   "type": "Method",
+   "label": {
+    "ko": "참고용 입체 인형",
+    "en": "3D reference doll"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#fig",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "structure",
+   "match": [],
+   "domain": [
+    "art",
+    "ai"
+   ],
+   "definition": {
+    "ko": "자세와 카메라를 눈으로 정해 그림 AI에 참고 그림으로 건네는 입체 인형"
+   }
+  },
+  {
+   "id": "lab:concept/pose-as-bone-angles",
+   "type": "Concept",
+   "label": {
+    "ko": "뼈로 정하는 자세",
+    "en": "Pose set by bones"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#t_pose",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "structure",
+   "match": [],
+   "domain": [
+    "art"
+   ],
+   "definition": {
+    "ko": "인형 속의 뼈를 돌리면 둘레의 몸과 옷이 따라가 자세가 된다"
+   }
+  },
+  {
+   "id": "lab:concept/skeleton-bone",
+   "type": "Concept",
+   "label": {
+    "ko": "뼈(본)",
+    "en": "Bone"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#save",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "structure",
+   "match": [],
+   "domain": [
+    "art"
+   ],
+   "definition": {
+    "ko": "인형 속의 움직이는 축"
+   }
+  },
+  {
+   "id": "lab:concept/camera-placement",
+   "type": "Concept",
+   "label": {
+    "ko": "카메라 자리",
+    "en": "Camera placement"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#t_camera",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "structure",
+   "match": [],
+   "domain": [
+    "art"
+   ],
+   "definition": {
+    "ko": "옆 회전, 위아래, 거리로 정하는 보는 자리"
+   }
+  },
+  {
+   "id": "lab:concept/yaw",
+   "type": "Concept",
+   "label": {
+    "ko": "옆 회전(요)",
+    "en": "Camera yaw"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#yaw",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "structure",
+   "match": [],
+   "domain": [
+    "art"
+   ],
+   "definition": {
+    "ko": "인물 둘레를 옆으로 도는 각도. 왼쪽과 오른쪽은 캐릭터 기준이다"
+   }
+  },
+  {
+   "id": "lab:concept/camera-pitch",
+   "type": "Concept",
+   "label": {
+    "ko": "위아래 각도(피치)",
+    "en": "Camera pitch"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#pitch",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "structure",
+   "match": [],
+   "domain": [
+    "art"
+   ],
+   "definition": {
+    "ko": "내려다보거나 올려다보는 각도"
+   }
+  },
+  {
+   "id": "lab:concept/camera-distance",
+   "type": "Concept",
+   "label": {
+    "ko": "카메라 거리",
+    "en": "Camera distance"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#dist",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "structure",
+   "match": [],
+   "domain": [
+    "art"
+   ],
+   "definition": {
+    "ko": "가까이 설수록 앞에 있는 손발이 커지고, 멀리 서면 크기 차이가 줄어든다"
+   }
+  },
+  {
+   "id": "lab:concept/camera-roll",
+   "type": "Concept",
+   "label": {
+    "ko": "카메라 기울기(롤)",
+    "en": "Camera roll"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#roll",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "structure",
+   "match": [],
+   "domain": [
+    "art"
+   ],
+   "definition": {
+    "ko": "화면을 옆으로 기울이는 각도"
+   }
+  },
+  {
+   "id": "lab:concept/shot-size",
+   "type": "Concept",
+   "label": {
+    "ko": "담는 범위",
+    "en": "Shot size"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#shot",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "structure",
+   "match": [],
+   "domain": [
+    "art"
+   ],
+   "definition": {
+    "ko": "얼굴부터 온몸까지 화면에 담는 넓이"
+   }
+  },
+  {
+   "id": "lab:method/structure-view",
+   "type": "Method",
+   "label": {
+    "ko": "구조 보기",
+    "en": "Structure view"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#mode",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "structure",
+   "match": [],
+   "domain": [
+    "art"
+   ],
+   "definition": {
+    "ko": "옷과 색을 빼고 몸을 덩어리로 나누어 보는 방식"
+   }
+  },
+  {
+   "id": "lab:method/silhouette-view",
+   "type": "Method",
+   "label": {
+    "ko": "윤곽 보기",
+    "en": "Silhouette view"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#mode",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "structure",
+   "match": [],
+   "domain": [
+    "art"
+   ],
+   "definition": {
+    "ko": "색과 선을 빼고 바깥 모양만 남겨 보는 방식"
+   }
+  },
+  {
+   "id": "lab:concept/cloth-contact",
+   "type": "Concept",
+   "label": {
+    "ko": "접점",
+    "en": "Contact point"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#t_wear",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "surface",
+   "match": [],
+   "domain": [
+    "art"
+   ],
+   "definition": {
+    "ko": "옷이 몸에 닿는 곳"
+   }
+  },
+  {
+   "id": "lab:concept/garment-ease",
+   "type": "Concept",
+   "label": {
+    "ko": "품",
+    "en": "Garment ease"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#fit",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "surface",
+   "match": [],
+   "domain": [
+    "art"
+   ],
+   "definition": {
+    "ko": "옷이 몸보다 남는 정도"
+   }
+  },
+  {
+   "id": "lab:concept/garment-length",
+   "type": "Concept",
+   "label": {
+    "ko": "하의 길이",
+    "en": "Garment length"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#len",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "surface",
+   "match": [],
+   "domain": [
+    "art"
+   ]
+  },
+  {
+   "id": "lab:method/expression-parameters",
+   "type": "Method",
+   "label": {
+    "ko": "하나씩 조절하는 표정",
+    "en": "Expression parameters"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#fsl",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "expression",
+   "match": [],
+   "domain": [
+    "art"
+   ],
+   "definition": {
+    "ko": "눈, 눈썹, 입을 따로 움직여 표정을 만든다"
+   }
+  },
+  {
+   "id": "lab:method/expression-intensity",
+   "type": "Method",
+   "label": {
+    "ko": "표정 세기",
+    "en": "Expression intensity"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#pw",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "expression",
+   "match": [],
+   "domain": [
+    "art"
+   ],
+   "definition": {
+    "ko": "0%는 기본 얼굴이고, 감정은 그대로 두고 크기만 바꾼다"
+   }
+  },
+  {
+   "id": "lab:concept/motion-clip",
+   "type": "Concept",
+   "label": {
+    "ko": "동작",
+    "en": "Motion clip"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#moves",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "structure",
+   "match": [],
+   "domain": [
+    "art"
+   ],
+   "definition": {
+    "ko": "자세가 시간에 따라 이어지는 움직임"
+   }
+  },
+  {
+   "id": "lab:method/original-image-link",
+   "type": "Method",
+   "label": {
+    "ko": "원래 그림과 나란히 보기",
+    "en": "Side by side with the original image"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#orig",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "structure",
+   "match": [],
+   "domain": [
+    "art"
+   ],
+   "definition": {
+    "ko": "같은 자세의 원래 그림을 같은 카메라의 인형 옆에 두고 견준다"
+   }
+  },
+  {
+   "id": "lab:method/sheet-overlay",
+   "type": "Method",
+   "label": {
+    "ko": "기준 시트와 겹쳐 보기",
+    "en": "Overlay on the reference sheet"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#ovl",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "structure",
+   "match": [],
+   "domain": [
+    "art"
+   ],
+   "definition": {
+    "ko": "인형 윤곽을 전신 시트 위에 겹쳐 어긋난 곳을 찾는다"
+   }
+  },
+  {
+   "id": "lab:method/color-coded-prompt",
+   "type": "Method",
+   "label": {
+    "ko": "색으로 나눈 문장",
+    "en": "Colour-coded prompt"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#legend",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "language",
+   "match": [],
+   "domain": [
+    "art",
+    "ai"
+   ],
+   "definition": {
+    "ko": "그림 문장을 옷, 자세, 표정, 카메라로 나누어 색으로 표시한다"
+   }
+  },
+  {
+   "id": "lab:method/image-plus-text-reference",
+   "type": "Method",
+   "label": {
+    "ko": "인형 그림과 문장 함께 주기",
+    "en": "Reference image plus text"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#p1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "language",
+   "match": [],
+   "domain": [
+    "art",
+    "ai"
+   ],
+   "definition": {
+    "ko": "인형 그림을 첫 번째, 얼굴 그림을 두 번째 참고로 붙이고 문장을 함께 준다"
+   }
+  },
+  {
+   "id": "lab:concept/lora",
+   "type": "Concept",
+   "label": {
+    "ko": "LoRA",
+    "en": "LoRA"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#p2",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "language",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "그림 모델에 덧붙이는 작은 추가 학습 파일"
+   }
+  },
+  {
+   "id": "lab:method/multi-angle-lora",
+   "type": "Method",
+   "label": {
+    "ko": "다각도 LoRA",
+    "en": "Multi-angle LoRA"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#p2",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "language",
+   "match": [],
+   "domain": [
+    "art",
+    "ai"
+   ],
+   "definition": {
+    "ko": "완성된 그림 한 장을 넣고 각도 문장만 적어 카메라를 바꾼다"
+   }
+  },
+  {
+   "id": "lab:method/controlnet",
+   "type": "Method",
+   "label": {
+    "ko": "ControlNet",
+    "en": "ControlNet"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#save",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "generative",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "깊이나 선 그림을 받아 그 모양을 따라 그리게 하는 그림 AI의 보조 장치"
+   }
+  },
+  {
+   "id": "lab:concept/depth-map",
+   "type": "Concept",
+   "label": {
+    "ko": "깊이 그림",
+    "en": "Depth map"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#save",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "structure",
+   "match": [],
+   "domain": [
+    "art",
+    "ai"
+   ],
+   "definition": {
+    "ko": "카메라에서 가까운 곳은 밝게, 먼 곳은 어둡게 칠한 그림"
+   }
+  },
+  {
+   "id": "lab:concept/texture-map",
+   "type": "Concept",
+   "label": {
+    "ko": "텍스처",
+    "en": "Texture"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#save",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "structure",
+   "match": [],
+   "domain": [
+    "art"
+   ],
+   "definition": {
+    "ko": "입체의 겉면에 입히는 색 그림"
+   }
+  },
+  {
+   "id": "lab:concept/glb-format",
+   "type": "Concept",
+   "label": {
+    "ko": "GLB",
+    "en": "GLB"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#save",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "tools",
+   "match": [],
+   "domain": [
+    "art"
+   ],
+   "definition": {
+    "ko": "모양, 색, 뼈, 동작을 한 파일에 담는 3D 파일"
+   }
+  },
+  {
+   "id": "lab:concept/obj-format",
+   "type": "Concept",
+   "label": {
+    "ko": "OBJ",
+    "en": "OBJ"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#save",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "tools",
+   "match": [],
+   "domain": [
+    "art"
+   ],
+   "definition": {
+    "ko": "멈춘 모양만 담는 3D 파일"
+   }
+  },
+  {
+   "id": "lab:concept/usdz-format",
+   "type": "Concept",
+   "label": {
+    "ko": "USDZ",
+    "en": "USDZ"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#save",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "tools",
+   "match": [],
+   "domain": [
+    "art"
+   ],
+   "definition": {
+    "ko": "모양과 카메라를 담는 3D 파일"
+   }
+  },
+  {
+   "id": "lab:concept/bvh-format",
+   "type": "Concept",
+   "label": {
+    "ko": "BVH",
+    "en": "BVH"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#save",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "tools",
+   "match": [],
+   "domain": [
+    "art"
+   ],
+   "definition": {
+    "ko": "뼈의 움직임만 담는 파일"
+   }
+  },
+  {
+   "id": "lab:method/render-passes",
+   "type": "Method",
+   "label": {
+    "ko": "합성용 그림 묶음",
+    "en": "Render passes"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#save",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "tools",
+   "match": [],
+   "domain": [
+    "art"
+   ],
+   "definition": {
+    "ko": "색, 배경 없는 그림, 깊이, 인물 영역, 선 그림을 따로 뽑은 묶음"
+   }
+  },
+  {
+   "id": "lab:method/video-reference",
+   "type": "Method",
+   "label": {
+    "ko": "영상 AI에 줄 참고 영상",
+    "en": "Reference clip for video AI"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#vk",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "language",
+   "match": [],
+   "domain": [
+    "art",
+    "ai"
+   ],
+   "definition": {
+    "ko": "인형이 움직이는 영상으로 동작과 카메라를, 얼굴 그림으로 생김새를 알려 준다"
+   }
+  },
+  {
+   "id": "lab:method/first-last-frame",
+   "type": "Method",
+   "label": {
+    "ko": "첫 장면과 끝 장면 그림",
+    "en": "First and last frames"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#vk",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "tools",
+   "match": [],
+   "domain": [
+    "art",
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:metric/silhouette-overlap",
+   "type": "Metric",
+   "label": {
+    "ko": "윤곽 겹침",
+    "en": "Silhouette overlap"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#result",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "evaluation",
+   "match": [],
+   "domain": [
+    "art",
+    "ai"
+   ],
+   "definition": {
+    "ko": "겹친 넓이 ÷ 둘을 합친 넓이. 자세와 방향이 같을수록 커진다"
+   }
+  },
+  {
+   "id": "lab:limitation/text-only-angle",
+   "type": "Limitation",
+   "label": {
+    "ko": "글로만 전하기 어려운 각도",
+    "en": "Angles are hard to convey in text"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#top",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "language",
+   "match": [],
+   "domain": [
+    "art",
+    "ai"
+   ],
+   "definition": {
+    "ko": "\"살짝 왼쪽에서 올려다본 모습\"은 글로만 전하기 어렵다"
+   }
+  },
+  {
+   "id": "lab:limitation/long-skirt-tear",
+   "type": "Limitation",
+   "label": {
+    "ko": "긴 치마의 큰 동작",
+    "en": "Long skirts in large motions"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#kickn",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "surface",
+   "match": [],
+   "domain": [
+    "art"
+   ],
+   "definition": {
+    "ko": "긴 치마로 큰 동작을 하면 치마가 찢어지거나 겹쳐 보일 수 있다"
+   }
+  },
+  {
+   "id": "lab:limitation/one-image-per-method",
+   "type": "Limitation",
+   "label": {
+    "ko": "한 장씩만 해 본 비교",
+    "en": "One image per condition"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#result",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "evaluation",
+   "match": [],
+   "domain": [
+    "art",
+    "ai"
+   ],
+   "definition": {
+    "ko": "방법마다 한 장씩 여덟 장만 만들어 다시 하면 숫자가 달라질 수 있다"
+   }
+  },
+  {
+   "id": "lab:limitation/cel-shading-not-exported",
+   "type": "Limitation",
+   "label": {
+    "ko": "파일에 담기지 않는 외곽선과 그늘",
+    "en": "Screen-only outline and shading"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#save",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "tools",
+   "match": [],
+   "domain": [
+    "art"
+   ],
+   "definition": {
+    "ko": "만화풍 외곽선과 그늘은 화면에서 그려 파일에는 들어가지 않는다"
+   }
+  },
+  {
+   "id": "lab:simulation/character-engine-viewer",
+   "type": "Simulation",
+   "label": {
+    "ko": "캐릭터 엔진 화면",
+    "en": "Character engine viewer"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#fig",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "structure",
+   "match": [],
+   "domain": [
+    "art",
+    "ai"
+   ],
+   "definition": {
+    "ko": "일곱 인형의 자세, 표정, 카메라, 옷을 직접 바꾸는 화면"
+   }
+  },
+  {
+   "id": "lab:claim/doll-reference-overlap",
+   "type": "Claim",
+   "label": {
+    "ko": "인형을 함께 준 네 장의 겹침은 83, 88, 84, 85%였다",
+    "en": "Overlap with doll reference: 83, 88, 84, 85%"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#result",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "evaluation",
+   "match": [],
+   "domain": [
+    "art",
+    "ai"
+   ],
+   "source": [
+    {
+     "ref": "ahn2026character",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/text-only-overlap",
+   "type": "Claim",
+   "label": {
+    "ko": "문장만 준 네 장의 겹침은 48, 48, 48, 57%였고 두 장은 좌우가 반대였다",
+    "en": "Text only: 48, 48, 48, 57%, two images mirrored"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#result",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "evaluation",
+   "match": [],
+   "domain": [
+    "art",
+    "ai"
+   ],
+   "source": [
+    {
+     "ref": "ahn2026character",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:question/roblox-import-check",
+   "type": "Question",
+   "label": {
+    "ko": "로블록스 스튜디오에 넣으면 그대로 움직일까",
+    "en": "Does it import cleanly into Roblox Studio?"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#save",
+   "level": 3,
+   "status": "known",
+   "confidence": "low",
+   "coverage": "explained",
+   "family": "tools",
+   "match": [],
+   "domain": [
+    "art",
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:question/lora-sentence-check",
+   "type": "Question",
+   "label": {
+    "ko": "다각도 LoRA 문장은 원하는 각도를 낼까",
+    "en": "Do the multi-angle LoRA sentences give the intended angle?"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#p2",
+   "level": 3,
+   "status": "known",
+   "confidence": "low",
+   "coverage": "explained",
+   "family": "language",
+   "match": [],
+   "domain": [
+    "art",
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/ahn2026character",
+   "type": "Work",
+   "label": {
+    "ko": "캐릭터 엔진 1부 — 자세와 표정, 카메라, 옷",
+    "en": "캐릭터 엔진 1부 — 자세와 표정, 카메라, 옷"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "works",
+   "match": [],
+   "domain": [
+    "art",
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/drawinglab18",
+   "type": "Work",
+   "label": {
+    "ko": "구조 먼저 그리기 연구실 18편",
+    "en": "구조 먼저 그리기 연구실 18편"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "works",
+   "match": [],
+   "domain": [
+    "art",
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/drawinglab19",
+   "type": "Work",
+   "label": {
+    "ko": "구조 먼저 그리기 연구실 19편",
+    "en": "구조 먼저 그리기 연구실 19편"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "works",
+   "match": [],
+   "domain": [
+    "art",
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/drawinglab15",
+   "type": "Work",
+   "label": {
+    "ko": "구조 먼저 그리기 연구실 15편: 카메라 앵글 편",
+    "en": "구조 먼저 그리기 연구실 15편: 카메라 앵글 편"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "works",
+   "match": [],
+   "domain": [
+    "art",
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/wardrobe",
+   "type": "Work",
+   "label": {
+    "ko": "옷장 편",
+    "en": "옷장 편"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "works",
+   "match": [],
+   "domain": [
+    "art",
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/poselibrary",
+   "type": "Work",
+   "label": {
+    "ko": "포즈 프롬프트 라이브러리",
+    "en": "포즈 프롬프트 라이브러리"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "works",
+   "match": [],
+   "domain": [
+    "art",
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/expressionlibrary",
+   "type": "Work",
+   "label": {
+    "ko": "표정 라이브러리",
+    "en": "표정 라이브러리"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "works",
+   "match": [],
+   "domain": [
+    "art",
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/qwenmultiangle",
+   "type": "Work",
+   "label": {
+    "ko": "qwenmultiangle",
+    "en": "qwenmultiangle"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "works",
+   "match": [],
+   "domain": [
+    "art",
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/animebody",
+   "type": "Work",
+   "label": {
+    "ko": "anime-body",
+    "en": "anime-body"
+   },
+   "page": "drawing_lab_engine_part01",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "works",
+   "match": [],
+   "domain": [
+    "art",
+    "ai"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:method/reference-doll",
+   "p": "lab:broader",
+   "o": "lab:topic/character-sheet",
+   "anchor": "#fig",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/reference-doll",
+   "p": "lab:broader",
+   "o": "lab:topic/simplify-forms",
+   "anchor": "#fig",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/pose-as-bone-angles",
+   "p": "lab:broader",
+   "o": "lab:topic/gesture",
+   "anchor": "#t_pose",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/skeleton-bone",
+   "p": "lab:broader",
+   "o": "lab:topic/simplify-forms",
+   "anchor": "#save",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/camera-placement",
+   "p": "lab:broader",
+   "o": "lab:topic/perspective",
+   "anchor": "#t_camera",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/yaw",
+   "p": "lab:broader",
+   "o": "lab:topic/perspective",
+   "anchor": "#yaw",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/camera-pitch",
+   "p": "lab:broader",
+   "o": "lab:topic/perspective",
+   "anchor": "#pitch",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/camera-distance",
+   "p": "lab:broader",
+   "o": "lab:topic/perspective",
+   "anchor": "#dist",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/camera-roll",
+   "p": "lab:broader",
+   "o": "lab:topic/perspective",
+   "anchor": "#roll",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/shot-size",
+   "p": "lab:broader",
+   "o": "lab:topic/perspective",
+   "anchor": "#shot",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/structure-view",
+   "p": "lab:broader",
+   "o": "lab:topic/simplify-forms",
+   "anchor": "#mode",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/structure-view",
+   "p": "lab:broader",
+   "o": "lab:topic/proportion",
+   "anchor": "#mode",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/silhouette-view",
+   "p": "lab:broader",
+   "o": "lab:topic/character-sheet",
+   "anchor": "#mode",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/cloth-contact",
+   "p": "lab:broader",
+   "o": "lab:topic/clothing-folds",
+   "anchor": "#t_wear",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/garment-ease",
+   "p": "lab:broader",
+   "o": "lab:topic/clothing-folds",
+   "anchor": "#fit",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/garment-length",
+   "p": "lab:broader",
+   "o": "lab:topic/clothing-folds",
+   "anchor": "#len",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/expression-parameters",
+   "p": "lab:broader",
+   "o": "lab:topic/facial-expression",
+   "anchor": "#fsl",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/expression-intensity",
+   "p": "lab:broader",
+   "o": "lab:topic/facial-expression",
+   "anchor": "#pw",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/motion-clip",
+   "p": "lab:broader",
+   "o": "lab:topic/gesture",
+   "anchor": "#moves",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/original-image-link",
+   "p": "lab:broader",
+   "o": "lab:topic/character-sheet",
+   "anchor": "#orig",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/sheet-overlay",
+   "p": "lab:broader",
+   "o": "lab:topic/proportion",
+   "anchor": "#ovl",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/sheet-overlay",
+   "p": "lab:broader",
+   "o": "lab:topic/character-sheet",
+   "anchor": "#ovl",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/color-coded-prompt",
+   "p": "lab:broader",
+   "o": "lab:topic/prompting",
+   "anchor": "#legend",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/image-plus-text-reference",
+   "p": "lab:broader",
+   "o": "lab:topic/prompting",
+   "anchor": "#p1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/image-plus-text-reference",
+   "p": "lab:broader",
+   "o": "lab:topic/character-sheet",
+   "anchor": "#p1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/lora",
+   "p": "lab:broader",
+   "o": "lab:topic/lora",
+   "anchor": "#p2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/multi-angle-lora",
+   "p": "lab:broader",
+   "o": "lab:topic/lora",
+   "anchor": "#p2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/controlnet",
+   "p": "lab:broader",
+   "o": "lab:topic/diffusion",
+   "anchor": "#save",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/depth-map",
+   "p": "lab:broader",
+   "o": "lab:topic/volume-planes",
+   "anchor": "#save",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/texture-map",
+   "p": "lab:broader",
+   "o": "lab:topic/volume-planes",
+   "anchor": "#save",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/render-passes",
+   "p": "lab:broader",
+   "o": "lab:topic/light-shadow",
+   "anchor": "#save",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/video-reference",
+   "p": "lab:broader",
+   "o": "lab:topic/prompting",
+   "anchor": "#vk",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:metric/silhouette-overlap",
+   "p": "lab:broader",
+   "o": "lab:topic/accuracy-metrics",
+   "anchor": "#result",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/text-only-angle",
+   "p": "lab:broader",
+   "o": "lab:topic/prompting",
+   "anchor": "#top",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/long-skirt-tear",
+   "p": "lab:broader",
+   "o": "lab:topic/clothing-folds",
+   "anchor": "#kickn",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/one-image-per-method",
+   "p": "lab:broader",
+   "o": "lab:topic/accuracy-metrics",
+   "anchor": "#result",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/cel-shading-not-exported",
+   "p": "lab:broader",
+   "o": "lab:topic/light-shadow",
+   "anchor": "#save",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/skeleton-bone",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/pose-as-bone-angles",
+   "anchor": "#t_pose",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/pose-as-bone-angles",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/motion-clip",
+   "anchor": "#moves",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/pose-as-bone-angles",
+   "p": "lab:partOf",
+   "o": "lab:method/reference-doll",
+   "anchor": "#t_pose",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/yaw",
+   "p": "lab:partOf",
+   "o": "lab:concept/camera-placement",
+   "anchor": "#yaw",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/camera-pitch",
+   "p": "lab:partOf",
+   "o": "lab:concept/camera-placement",
+   "anchor": "#pitch",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/camera-distance",
+   "p": "lab:partOf",
+   "o": "lab:concept/camera-placement",
+   "anchor": "#dist",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/camera-roll",
+   "p": "lab:partOf",
+   "o": "lab:concept/camera-placement",
+   "anchor": "#roll",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/shot-size",
+   "p": "lab:partOf",
+   "o": "lab:concept/camera-placement",
+   "anchor": "#shot",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/cloth-contact",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/garment-ease",
+   "anchor": "#t_wear",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/garment-length",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/garment-ease",
+   "anchor": "#len",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/expression-parameters",
+   "p": "lab:partOf",
+   "o": "lab:method/reference-doll",
+   "anchor": "#fsl",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/expression-intensity",
+   "p": "lab:relatedTo",
+   "o": "lab:method/expression-parameters",
+   "anchor": "#pw",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/structure-view",
+   "p": "lab:contrastsWith",
+   "o": "lab:method/silhouette-view",
+   "anchor": "#mode",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/silhouette-view",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:metric/silhouette-overlap",
+   "anchor": "#result",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/text-only-angle",
+   "p": "lab:addressedBy",
+   "o": "lab:method/image-plus-text-reference",
+   "anchor": "#p1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/reference-doll",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/image-plus-text-reference",
+   "anchor": "#p1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/color-coded-prompt",
+   "p": "lab:partOf",
+   "o": "lab:method/image-plus-text-reference",
+   "anchor": "#legend",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/camera-placement",
+   "p": "lab:partOf",
+   "o": "lab:method/color-coded-prompt",
+   "anchor": "#legend",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/image-plus-text-reference",
+   "p": "lab:evaluatedBy",
+   "o": "lab:metric/silhouette-overlap",
+   "anchor": "#result",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/doll-reference-overlap",
+   "p": "lab:supports",
+   "o": "lab:method/image-plus-text-reference",
+   "anchor": "#result",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/text-only-overlap",
+   "p": "lab:supports",
+   "o": "lab:limitation/text-only-angle",
+   "anchor": "#result",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/doll-reference-overlap",
+   "p": "lab:assertedIn",
+   "o": "lab:work/ahn2026character",
+   "anchor": "#result",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/text-only-overlap",
+   "p": "lab:assertedIn",
+   "o": "lab:work/ahn2026character",
+   "anchor": "#result",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:metric/silhouette-overlap",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/one-image-per-method",
+   "anchor": "#result",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/lora",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/multi-angle-lora",
+   "anchor": "#p2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/multi-angle-lora",
+   "p": "lab:raises",
+   "o": "lab:question/lora-sentence-check",
+   "anchor": "#p2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/multi-angle-lora",
+   "p": "lab:contrastsWith",
+   "o": "lab:method/image-plus-text-reference",
+   "anchor": "#p2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/multi-angle-lora",
+   "p": "lab:inspiredBy",
+   "o": "lab:work/qwenmultiangle",
+   "anchor": "#top",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/reference-doll",
+   "p": "lab:inspiredBy",
+   "o": "lab:work/animebody",
+   "anchor": "#top",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/reference-doll",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/long-skirt-tear",
+   "anchor": "#kickn",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/reference-doll",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/cel-shading-not-exported",
+   "anchor": "#save",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/texture-map",
+   "p": "lab:partOf",
+   "o": "lab:concept/glb-format",
+   "anchor": "#save",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/skeleton-bone",
+   "p": "lab:partOf",
+   "o": "lab:concept/glb-format",
+   "anchor": "#save",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/motion-clip",
+   "p": "lab:partOf",
+   "o": "lab:concept/bvh-format",
+   "anchor": "#save",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/texture-map",
+   "p": "lab:partOf",
+   "o": "lab:concept/obj-format",
+   "anchor": "#save",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/camera-placement",
+   "p": "lab:partOf",
+   "o": "lab:concept/usdz-format",
+   "anchor": "#save",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/glb-format",
+   "p": "lab:contrastsWith",
+   "o": "lab:concept/obj-format",
+   "anchor": "#save",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/glb-format",
+   "p": "lab:contrastsWith",
+   "o": "lab:concept/bvh-format",
+   "anchor": "#save",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/glb-format",
+   "p": "lab:raises",
+   "o": "lab:question/roblox-import-check",
+   "anchor": "#save",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/depth-map",
+   "p": "lab:partOf",
+   "o": "lab:method/render-passes",
+   "anchor": "#save",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/depth-map",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/controlnet",
+   "anchor": "#save",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/render-passes",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/controlnet",
+   "anchor": "#save",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/motion-clip",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/video-reference",
+   "anchor": "#vk",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/first-last-frame",
+   "p": "lab:partOf",
+   "o": "lab:method/video-reference",
+   "anchor": "#vk",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/reference-doll",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/character-engine-viewer",
+   "anchor": "#fig",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/camera-placement",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/character-engine-viewer",
+   "anchor": "#t_camera",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/expression-parameters",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/character-engine-viewer",
+   "anchor": "#t_face",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/garment-ease",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/character-engine-viewer",
+   "anchor": "#t_wear",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/sheet-overlay",
+   "p": "lab:relatedTo",
+   "o": "lab:method/silhouette-view",
+   "anchor": "#ovl",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/original-image-link",
+   "p": "lab:explainedIn",
+   "o": "lab:work/drawinglab18",
+   "anchor": "#orig",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/original-image-link",
+   "p": "lab:explainedIn",
+   "o": "lab:work/drawinglab19",
+   "anchor": "#orig",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/camera-placement",
+   "p": "lab:explainedIn",
+   "o": "lab:work/drawinglab15",
+   "anchor": "#t_camera",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/cloth-contact",
+   "p": "lab:explainedIn",
+   "o": "lab:work/wardrobe",
+   "anchor": "#t_wear",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/pose-as-bone-angles",
+   "p": "lab:explainedIn",
+   "o": "lab:work/poselibrary",
+   "anchor": "#t_pose",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/expression-parameters",
+   "p": "lab:explainedIn",
+   "o": "lab:work/expressionlibrary",
+   "anchor": "#t_face",
+   "confidence": "high"
+  }
+ ]
+}

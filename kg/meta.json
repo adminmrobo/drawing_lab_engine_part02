@@ -1,0 +1,46 @@
+{
+ "title": "캐릭터 엔진 1부 — 자세와 표정, 카메라, 옷",
+ "number": "1부",
+ "series": "캐릭터 엔진",
+ "about": [
+  "lab:method/reference-doll",
+  "lab:concept/camera-placement",
+  "lab:concept/pose-as-bone-angles",
+  "lab:concept/garment-ease",
+  "lab:method/image-plus-text-reference",
+  "lab:metric/silhouette-overlap"
+ ],
+ "basedOn": [
+  "drawinglab18",
+  "drawinglab15",
+  "wardrobe"
+ ],
+ "educationalLevel": "입문",
+ "creator": [
+  {
+   "name": "안상선",
+   "role": "author"
+  }
+ ],
+ "contributor": [
+  {
+   "name": "AI 보조 제작",
+   "role": "assistant"
+  }
+ ],
+ "date": "2026-12-31",
+ "version": "1.1",
+ "language": [
+  "ko"
+ ],
+ "license": "",
+ "url": "https://adminmrobo.github.io/drawing_lab_engine_part01/",
+ "registry": "KG_00_registry",
+ "learningResourceType": "interactive explainer",
+ "seeAlso": "",
+ "suggestedCitation": "안상선 (2026). 캐릭터 엔진 1부 — 자세와 표정, 카메라, 옷. 캐릭터 엔진 1부, v1.1.",
+ "domain": [
+  "art",
+  "ai"
+ ]
+}
