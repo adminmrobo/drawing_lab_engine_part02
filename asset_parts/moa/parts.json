@@ -392,7 +392,7 @@
     19.7,
     7.2
    ],
-   "triangles": 2736,
+   "triangles": 2998,
    "closed": true,
    "status": "앞 그림 · 뒤 그림 · 3D"
   },
@@ -632,7 +632,7 @@
     19.7,
     7.2
    ],
-   "triangles": 2734,
+   "triangles": 3022,
    "closed": true,
    "status": "앞 그림 · 뒤 그림 · 3D"
   },
@@ -850,7 +850,7 @@
     62.9,
     21.1
    ],
-   "triangles": 20776,
+   "triangles": 57716,
    "closed": true,
    "status": "3D"
   },
@@ -875,8 +875,7 @@
   }
  },
  "tee_filled_ratio": {
-  "front": 0.12,
-  "back": 0.41
+  "front": 0.12
  },
  "joints": {
   "Pelvis": {

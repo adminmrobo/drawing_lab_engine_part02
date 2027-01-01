@@ -352,7 +352,7 @@
     41.5,
     20.8
    ],
-   "triangles": 25424,
+   "triangles": 25422,
    "closed": true,
    "status": "앞 그림 · 뒤 그림 · 3D"
   },
@@ -432,7 +432,7 @@
     19.8,
     7.0
    ],
-   "triangles": 2718,
+   "triangles": 2954,
    "closed": true,
    "status": "앞 그림 · 뒤 그림 · 3D"
   },
@@ -592,7 +592,7 @@
     40.4,
     11.5
    ],
-   "triangles": 5402,
+   "triangles": 5400,
    "closed": true,
    "status": "앞 그림 · 뒤 그림 · 3D"
   },
@@ -672,7 +672,7 @@
     19.8,
     7.1
    ],
-   "triangles": 2714,
+   "triangles": 2988,
    "closed": true,
    "status": "앞 그림 · 뒤 그림 · 3D"
   },
@@ -792,7 +792,7 @@
     29.1,
     15.8
    ],
-   "triangles": 6256,
+   "triangles": 6258,
    "closed": true,
    "status": "앞 그림 · 뒤 그림 · 3D"
   },
@@ -905,7 +905,7 @@
     62.1,
     21.1
    ],
-   "triangles": 20176,
+   "triangles": 56590,
    "closed": true,
    "status": "3D"
   },
@@ -966,8 +966,7 @@
   }
  },
  "tee_filled_ratio": {
-  "front": 0.06,
-  "back": 0.51
+  "front": 0.06
  },
  "joints": {
   "Pelvis": {

@@ -1,6 +1,6 @@
 # 3D asset part 구성 — 캐릭터1~4
 
-기준 전신 그림(티셔츠·반바지 차림, 앞·뒤)과 캐릭터 엔진 2부의 인형(커밋 f577582)을 **같은 이름의 파츠**로 나눈 자료입니다.
+기준 전신 그림(티셔츠·반바지 차림, 앞·뒤)과 캐릭터 엔진 2부의 인형(커밋 bd51f0d)을 **같은 이름의 파츠**로 나눈 자료입니다.
 
 ## 폴더
 ```
@@ -19,7 +19,7 @@
 | 머리카락 | hair_front, hair_side_L/R, hair_back, hair_base(3D만), 하루는 hair_bun_L/R · hair_ahoge |
 | 장식 | 모아 ribbon_L, 시아 earring_L/R |
 | 몸 | torso(3D만), upperarm, forearm, hand, thigh, shin, foot 각각 _L/R |
-| 옷 | tee, shorts. `tee_filled.png`는 머리카락에 가린 곳을 주변 색으로 메운 것 |
+| 옷 | tee, shorts. `tee_filled.png`는 앞에서 머리카락에 가린 곳을 주변 색으로 메운 것(뒤는 가린 넓이가 41~73%라 메우지 않음) |
 
 ## 3D 규격
 - 단위 m, Y 위, +Z 앞, +X 캐릭터 왼쪽. 팔을 약 40도 내린 쉬는 자세

@@ -52,7 +52,7 @@ for n in KO:
         P=Q
         for k,m in P.items():
             al=m.copy();rgb=A.copy();note=''
-            if k=='tee' and n!='teacher': # 머리카락에 가린 곳을 주변 색으로 메움
+            if k=='tee' and n!='teacher' and view=='front': # 머리카락에 가린 곳을 주변 색으로 메움
                 h=np.zeros_like(m)
                 for q,z in P.items():
                     if q.startswith('hair') and (view=='back' or 'side' in q):h|=z
@@ -61,7 +61,7 @@ for n in KO:
                     xs=np.where(m[y])[0]
                     if len(xs):body[y,xs.min():xs.max()+1]=1
                 fill=(body>0)&h;fp=float(fill.sum()/(m.sum()+fill.sum()))
-                good=nd.binary_erosion(m,iterations=2);hole=((body>0)&~good&nd.binary_dilation(fill,iterations=5)).astype(np.uint8);z=cv2.inpaint(rgb,hole,5,cv2.INPAINT_TELEA)
+                good=nd.binary_erosion(m,iterations=2);gg=rgb.copy();gg[~good]=np.median(A[good],axis=0).astype(np.uint8);hole=((body>0)&nd.binary_dilation(fill,iterations=5)&~good).astype(np.uint8);z=cv2.inpaint(gg,hole,5,cv2.INPAINT_TELEA)
                 fr=rgb.copy();fr[hole>0]=z[hole>0];am=m|fill;yy,xx=np.where(am)
                 Image.fromarray(np.dstack([fr,am.astype(np.uint8)*255])[yy.min():yy.max()+1,xx.min():xx.max()+1]).save(f'{base}/2d_{view}/tee_filled.png');man.setdefault('tee_filled_ratio',{})[view]=round(fp,2)
             yy,xx=np.where(al);b=[int(xx.min()),int(yy.min()),int(xx.max())+1,int(yy.max())+1]
