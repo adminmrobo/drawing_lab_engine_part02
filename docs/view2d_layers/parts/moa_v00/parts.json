@@ -1,1 +1,1 @@
-{"size": [1024, 1536], "order": ["hair_back", "body", "shorts", "tee", "hair_front"], "source": ["v00_moa_L1", "v00_moa_L2", "v00_moa_L3", "v00_moa_L4"]}
+{"size": [1024, 1536], "order": ["hair_back", "body", "shorts", "tee", "hair_front"], "source": ["v00_moa_L1", "v00_moa_L2", "v00_moa_L3", "v00_moa_L4"], "arms": {"ok": true, "armpit_y": 490, "hand_y": 774}}
