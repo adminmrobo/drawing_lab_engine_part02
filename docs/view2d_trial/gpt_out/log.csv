@@ -1,0 +1,8 @@
+﻿time,key,status,seconds,tries,model,quality,size,refs,message
+2027-01-01T21:34:46+09:00,v30_haru_full_a,ok,,1,ChatGPT ImageGen,,1024x1536,refs/guide_haru_q30_col.png;refs/haru_tee_shorts_front.png;refs/haru_face.png,actual size: 1024x1536; requested size: 1024x1536
+2027-01-01T21:35:13+09:00,v30_haru_full_b,ok,,1,ChatGPT ImageGen,,1024x1536,refs/guide_haru_q30_clay.png;refs/haru_tee_shorts_front.png;refs/haru_face.png,actual size: 1024x1536; requested size: 1024x1536
+2027-01-01T21:35:43+09:00,v00_haru_full_a,ok,,1,ChatGPT ImageGen,,1024x1536,refs/guide_haru_f0_col.png;refs/haru_tee_shorts_front.png;refs/haru_face.png,actual size: 1024x1536; requested size: 1024x1536
+2027-01-01T21:38:42+09:00,v00_haru_bust,ok,,2,ChatGPT ImageGen,,1024x1024,out:v00_haru_full_a;refs/haru_face.png,actual size: 1254x1254; requested size: 1024x1024; crown margin corrected
+2027-01-01T21:36:32+09:00,v00_haru_bust_chibi,ok,,1,ChatGPT ImageGen,,1024x1024,out:v00_haru_bust,actual size: 1254x1254; requested size: 1024x1024
+2027-01-01T21:36:53+09:00,v30_haru_bust,ok,,1,ChatGPT ImageGen,,1024x1024,out:v30_haru_full_a;refs/haru_face.png,actual size: 1254x1254; requested size: 1024x1024
+2027-01-01T21:37:16+09:00,v30_haru_bust_chibi,ok,,1,ChatGPT ImageGen,,1024x1024,out:v30_haru_bust,actual size: 1254x1254; requested size: 1024x1024
