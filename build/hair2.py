@@ -74,12 +74,12 @@ def haru_locks(long=True):
         rng=np.random.RandomState(4);n=19
         for lay in(0,1):   # 0 안쪽(남색), 1 바깥(분홍)
             for i in range(n if lay else 10):
-                u=(i/((n if lay else 10)-1)-.5)*2;w=abs(u);x0=8.2*u;x1=(15.5+3.5*w)*u;e=78+13*w**1.5+rng.uniform(-3,3);z0=-9.6*np.sqrt(max(.05,1-(u*.92)**2))-.6;zb=-11.6+3.4*w*w;j=rng.uniform(-1.1,1.1);zb+=.6*(-1)**i;z0+=.35*(-1)**i
-                k=1. if lay else .84;dz=0 if lay else 1.5;ee=e if lay else e+rng.uniform(2,9)
+                u=(i/((n if lay else 10)-1)-.5)*2;w=abs(u);x0=8.2*u;x1=(15.5+3.5*w)*u;e=79+7*w**1.5+rng.uniform(-.7,.7);z0=-9.6*np.sqrt(max(.05,1-(u*.92)**2))-.6;zb=-11.6+3.4*w*w;j=rng.uniform(-1.1,1.1);zb+=.6*(-1)**i;z0+=.35*(-1)**i
+                k=1. if lay else .84;dz=0 if lay else 1.5;ee=e if lay else e+rng.uniform(4,7)
                 lf=.3+.24*(i%2);top=[tuple(shell(np.pi-1.45*u*q2,yy,lf)) for yy,q2 in((158.6,.55),(154.5,.85),(148.5,1.))] if lay else [(x0*.88*k,149,z0*.9*k)]   # 안쪽 겹은 바깥 겹 밑에서 시작한다
                 pts=top+[(x0*1.08*k,141,(z0-.4)*k+dz*.3),(x0*1.15*k+j*.3,130,((z0+zb)/2-.8)*k+dz),((x1*.86+j)*k,115,(zb-.4)*k+dz),((x1+j*.4)*k,100,(zb-.6)*k+dz),((x1*1.02-j)*k,ee+7,(zb-.2)*k+dz),((x1*.97-1.6*u)*k,ee,(zb+.8)*k+dz)]
                 C,_=dense(pts,[],34);t=np.linspace(0,1,34);wd=4.6 if lay else 5.4
-                nv=1 if (not lay or i in(0,7,8,13,18)) else 0   # 참고 시트의 뒷모습: 가운데 왼쪽의 넓은 남색 줄과 가는 줄
+                nv=1 if (lay and i==n//2) else 0   # asset_parts 2d_back/hair_back.png 기준: 분홍 바탕에 가운데 남색 한 줄
                 L.append((C,lock_w(t,wd,.8,.55,1.6),nv,dict(ridge=.35*(-1)**i,arch=.1,thick=.4)))
     return L
 def front_locks(who):
