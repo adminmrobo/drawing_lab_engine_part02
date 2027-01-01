@@ -22,9 +22,9 @@
    "image_back": "2d_back/ribbon_L.png",
    "bbox_back": [
     171,
-    86,
+    102,
     206,
-    163
+    179
    ],
    "size_cm_back": [
     5.8,
@@ -67,11 +67,11 @@
     -0.018
    ],
    "size_cm_3d": [
-    17.7,
+    16.0,
     28.2,
     19.0
    ],
-   "triangles": 55396,
+   "triangles": 51314,
    "closed": false,
    "status": "앞 그림 · 3D"
   },
@@ -252,9 +252,9 @@
    "image_back": "2d_back/hair_back.png",
    "bbox_back": [
     165,
-    6,
+    22,
     356,
-    375
+    391
    ],
    "size_cm_back": [
     31.8,
@@ -292,9 +292,9 @@
    "image_back": "2d_back/tee.png",
    "bbox_back": [
     138,
-    201,
+    217,
     368,
-    450
+    466
    ],
    "size_cm_back": [
     38.3,
@@ -310,9 +310,9 @@
    "size_cm_3d": [
     43.8,
     42.2,
-    20.8
+    21.1
    ],
-   "triangles": 25552,
+   "triangles": 78566,
    "closed": true,
    "status": "앞 그림 · 뒤 그림 · 3D"
   },
@@ -332,9 +332,9 @@
    "image_back": "2d_back/shorts.png",
    "bbox_back": [
     158,
-    438,
+    454,
     346,
-    520
+    536
    ],
    "size_cm_back": [
     31.3,
@@ -348,11 +348,11 @@
     0.0
    ],
    "size_cm_3d": [
-    31.4,
+    31.6,
     21.1,
-    19.1
+    19.4
    ],
-   "triangles": 12728,
+   "triangles": 61464,
    "closed": true,
    "status": "앞 그림 · 뒤 그림 · 3D"
   },
@@ -372,9 +372,9 @@
    "image_back": "2d_back/upperarm_R.png",
    "bbox_back": [
     321,
-    301,
+    317,
     359,
-    347
+    363
    ],
    "size_cm_back": [
     6.3,
@@ -412,9 +412,9 @@
    "image_back": "2d_back/forearm_R.png",
    "bbox_back": [
     326,
-    347,
+    363,
     383,
-    470
+    486
    ],
    "size_cm_back": [
     9.5,
@@ -452,9 +452,9 @@
    "image_back": "2d_back/hand_R.png",
    "bbox_back": [
     358,
-    470,
+    486,
     391,
-    557
+    573
    ],
    "size_cm_back": [
     5.5,
@@ -492,9 +492,9 @@
    "image_back": "2d_back/thigh_R.png",
    "bbox_back": [
     254,
-    506,
+    522,
     342,
-    684
+    700
    ],
    "size_cm_back": [
     14.6,
@@ -532,9 +532,9 @@
    "image_back": "2d_back/shin_R.png",
    "bbox_back": [
     263,
-    684,
+    700,
     326,
-    922
+    938
    ],
    "size_cm_back": [
     10.5,
@@ -572,9 +572,9 @@
    "image_back": "2d_back/foot_R.png",
    "bbox_back": [
     265,
-    922,
+    938,
     324,
-    976
+    992
    ],
    "size_cm_back": [
     9.8,
@@ -612,9 +612,9 @@
    "image_back": "2d_back/upperarm_L.png",
    "bbox_back": [
     146,
-    301,
+    317,
     185,
-    347
+    363
    ],
    "size_cm_back": [
     6.5,
@@ -652,9 +652,9 @@
    "image_back": "2d_back/forearm_L.png",
    "bbox_back": [
     119,
-    347,
+    363,
     179,
-    470
+    486
    ],
    "size_cm_back": [
     10.0,
@@ -692,9 +692,9 @@
    "image_back": "2d_back/hand_L.png",
    "bbox_back": [
     112,
-    470,
+    486,
     144,
-    557
+    573
    ],
    "size_cm_back": [
     5.3,
@@ -732,9 +732,9 @@
    "image_back": "2d_back/thigh_L.png",
    "bbox_back": [
     162,
-    506,
+    522,
     249,
-    684
+    700
    ],
    "size_cm_back": [
     14.5,
@@ -772,9 +772,9 @@
    "image_back": "2d_back/shin_L.png",
    "bbox_back": [
     174,
-    684,
+    700,
     240,
-    922
+    938
    ],
    "size_cm_back": [
     11.0,
@@ -812,9 +812,9 @@
    "image_back": "2d_back/foot_L.png",
    "bbox_back": [
     180,
-    922,
+    938,
     237,
-    977
+    993
    ],
    "size_cm_back": [
     9.5,
@@ -834,6 +834,47 @@
    ],
    "triangles": 8366,
    "closed": false,
+   "status": "앞 그림 · 뒤 그림 · 3D"
+  },
+  "headband": {
+   "name_ko": "프릴 머리띠",
+   "image_front": "2d_front/headband.png",
+   "bbox_front": [
+    97,
+    0,
+    243,
+    98
+   ],
+   "size_cm_front": [
+    24.3,
+    16.3
+   ],
+   "source_2d": "fruitfly-lab-expressions-for-lacal-LLM L3346",
+   "image_back": "2d_back/headband.png",
+   "bbox_back": [
+    178,
+    1,
+    324,
+    98
+   ],
+   "size_cm_back": [
+    24.3,
+    16.1
+   ],
+   "mesh": "headband",
+   "joint": "Head",
+   "pivot_m": [
+    0.0,
+    1.31,
+    -0.018
+   ],
+   "size_cm_3d": [
+    25.9,
+    15.6,
+    4.2
+   ],
+   "triangles": 13296,
+   "closed": true,
    "status": "앞 그림 · 뒤 그림 · 3D"
   },
   "torso": {
@@ -872,8 +913,45 @@
    "closed": true,
    "status": "3D",
    "note": "다발 밑을 덮는 받침. 그림에는 따로 없음"
+  },
+  "ear_L": {
+   "name_ko": "귀 왼쪽",
+   "mesh": "ear_L",
+   "joint": "Head",
+   "pivot_m": [
+    0.0,
+    1.31,
+    -0.018
+   ],
+   "size_cm_3d": [
+    1.8,
+    5.2,
+    3.2
+   ],
+   "triangles": 2040,
+   "closed": true,
+   "status": "3D"
+  },
+  "ear_R": {
+   "name_ko": "귀 오른쪽",
+   "mesh": "ear_R",
+   "joint": "Head",
+   "pivot_m": [
+    0.0,
+    1.31,
+    -0.018
+   ],
+   "size_cm_3d": [
+    1.8,
+    5.2,
+    3.2
+   ],
+   "triangles": 2042,
+   "closed": true,
+   "status": "3D"
   }
  },
+ "back_pad_top_px": 16,
  "tee_filled_ratio": {
   "front": 0.12
  },

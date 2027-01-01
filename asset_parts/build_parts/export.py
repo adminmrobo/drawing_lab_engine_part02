@@ -3,13 +3,13 @@ from PIL import Image,ImageDraw
 from scipy import ndimage as nd
 from trimesh.visual.material import PBRMaterial
 from trimesh.visual import TextureVisuals
-import seg,part3d
+import seg,part3d,extra
 E2='/home/claude/drawing_lab_engine_part02/'
 K={'haru':5.69,'moa':6.01,'sia':6.12,'teacher':6.14}
 ER={'haru':[2.069,142.846,6.242,146.889],'moa':[1.535,143.141,6.191,146.983],'sia':[1.646,143.2,5.87,146.592],'teacher':[1.486,144.511,5.908,146.887]}
 MY={'haru':139.6,'moa':141.03,'sia':140.53,'teacher':139.3}
 KO={'haru':'캐릭터1(하루)','moa':'캐릭터2(모아)','sia':'캐릭터3(시아)','teacher':'캐릭터4(작화선생)'}
-NM={'face':'얼굴·머리 바탕','eye':'눈','neck':'목','hair_front':'앞머리','hair_side':'옆머리','hair_back':'뒷머리','hair_base':'머리카락 받침','hair_bun':'번','hair_ahoge':'더듬이 머리','ribbon':'흰 리본','earring':'귀걸이','ear':'귀','torso':'몸통(목 포함)','tee':'티셔츠','shorts':'반바지','upperarm':'위팔','forearm':'아래팔','hand':'손','thigh':'허벅지','shin':'종아리','foot':'발'}
+NM={'face':'얼굴·머리 바탕','eye':'눈','neck':'목','hair_front':'앞머리','hair_side':'옆머리','hair_back':'뒷머리','hair_base':'머리카락 받침','hair_bun':'번','hair_ahoge':'더듬이 머리','ribbon':'흰 리본','earring':'귀걸이','ear':'귀','headband':'프릴 머리띠','pencil':'연필','torso':'몸통(목 포함)','tee':'티셔츠','shorts':'반바지','upperarm':'위팔','forearm':'아래팔','hand':'손','thigh':'허벅지','shin':'종아리','foot':'발'}
 def ko(k):
     b,s=(k[:-2],{'L':' 왼쪽','R':' 오른쪽'}[k[-1]]) if k[-2:] in('_L','_R') else (k,'');return NM[b]+s
 def joint(k):
@@ -34,7 +34,7 @@ def clean_dir(p):shutil.rmtree(p,ignore_errors=True);os.makedirs(p)
 OUT='/home/claude/out/asset_parts';clean_dir(OUT);allm=[]
 for n in KO:
     base=f'{OUT}/{n}';os.makedirs(base+'/2d_front');os.makedirs(base+'/2d_back');man=dict(character=KO[n],key=n,px_per_cm=K[n],unit_3d='m',axes='Y 위 · +Z 앞 · +X 캐릭터 왼쪽',rest_pose='팔을 약 40도 내린 쉬는 자세',parts={})
-    fA,fP=seg.front(n);bA,bP,dy,cx=seg.back(n);C={};src={}
+    fA,fP=seg.front(n);bA,bP,dy,cx=seg.back(n);bA,bP,dy,pad=extra.crown(n,bA,bP,dy) if n in('sia','teacher') else extra.pad_top(bA,bP,dy,16) if n=='moa' else (bA,bP,dy,0);man['back_pad_top_px']=pad;C={};src={}
     for view,A,P in(('front',fA,fP),('back',bA,bP)):
         Q={}
         for k,m in P.items():
@@ -68,6 +68,9 @@ for n in KO:
             Image.fromarray(np.dstack([A,al.astype(np.uint8)*255])[b[1]:b[3],b[0]:b[2]]).save(f'{base}/2d_{view}/{k}.png')
             e=man['parts'].setdefault(k,dict(name_ko=ko(k)));e['image_'+view]=f'2d_{view}/{k}.png';e['bbox_'+view]=b;e[f'size_cm_{view}']=[round((b[2]-b[0])/K[n],1),round((b[3]-b[1])/K[n],1)]
             if view=='front':C[k]=col(A,m)
+        r=extra.add(n,view,A)
+        if r:
+            k,im,b,sr=r;Image.fromarray(im).save(f'{base}/2d_{view}/{k}.png');e=man['parts'].setdefault(k,dict(name_ko=ko(k)));e['image_'+view]=f'2d_{view}/{k}.png';e['bbox_'+view]=b;e[f'size_cm_{view}']=[round((b[2]-b[0])/K[n],1),round((b[3]-b[1])/K[n],1)];e['source_2d']=sr
     skin=C['forearm_L'];hc=C['hair_front']
     if n=='haru':hc=np.array((246,122,138.));navy=np.array((40,58,116.))
     parts,J=part3d.make(n);c=part3d.WHO[n];jp=jpos(J,c);sc=trimesh.Scene();ft=facetex(n,skin);ft.save(f'{base}/face_color.png')
@@ -88,7 +91,7 @@ for n in KO:
             vis=TextureVisuals(uv=np.c_[np.where(w>=.5,.8,.2),np.full(len(V),.5)],material=PBRMaterial(name='hair',baseColorTexture=pal,roughnessFactor=1.,metallicFactor=0.))
         else:
             b=k[:-2] if k[-2:]in('_L','_R') else k
-            q=skin if b in('torso','upperarm','forearm','hand','thigh','shin','foot','ear') else C['tee'] if k=='tee' else C['shorts'] if k=='shorts' else np.array((246,246,248.)) if b in('ribbon','earring') else hc
+            q=skin if b in('torso','upperarm','forearm','hand','thigh','shin','foot','ear') else C['tee'] if k=='tee' else C['shorts'] if k=='shorts' else np.array((246,246,248.)) if b in('ribbon','earring','headband') else np.array((240,178,48.)) if b=='pencil' else hc
             vis=TextureVisuals(material=PBRMaterial(name=b,baseColorFactor=np.r_[(q/255)**2.2,1.],roughnessFactor=1.,metallicFactor=0.))
         g=trimesh.Trimesh((V-jp[j])/100,F,vertex_normals=N,visual=vis,process=False);sc.add_geometry(g,node_name=k,geom_name=k,parent_node_name='J_'+j)
         e=man['parts'].setdefault(k,dict(name_ko=ko(k)));e.update(mesh=k,joint=j,pivot_m=[round(float(v)/100,4) for v in jp[j]],size_cm_3d=[round(float(v),1) for v in np.ptp(V,axis=0)],triangles=len(F),closed=bool(m.metadata.get('closed',m.is_watertight)))
@@ -96,6 +99,9 @@ for n in KO:
         f,b,d=('image_front' in e),('image_back' in e),('mesh' in e);e['status']=' · '.join([x for x,y in(('앞 그림',f),('뒤 그림',b),('3D',d)) if y])
         if k=='neck':e['note']='3D에서는 torso에 들어 있음'
         if k=='hair_base':e['note']='다발 밑을 덮는 받침. 그림에는 따로 없음'
+    if pad and n!='moa':man['parts']['hair_back']['note']=f'뒤 그림의 정수리 {pad}줄은 로컬 라이브러리 {dict(sia="L3345",teacher="L3347")[n]}의 뒷모습으로 메움'
+    if n in('sia','teacher'):
+        for q in'LR':man['parts']['ear_'+q]['note']='3D는 옆모습 시트에 맞춰 %.1fcm 뒤로 옮김'%-part3d.EARZ[n]
     open(f'{base}/{n}_parts.glb','wb').write(sc.export(file_type='glb'));man['joints']={j:dict(parent=PA[j],pos_m=[round(float(v)/100,4) for v in p]) for j,p in jp.items()}
     json.dump(man,open(f'{base}/parts.json','w'),ensure_ascii=False,indent=1);allm.append(man);print(n,len(man['parts']),os.path.getsize(f'{base}/{n}_parts.glb')//1024,'KB',sum(e.get('triangles',0) for e in man['parts'].values()),man.get('tee_filled_ratio'))
 json.dump(allm,open('/tmp/all.json','w'),ensure_ascii=False)

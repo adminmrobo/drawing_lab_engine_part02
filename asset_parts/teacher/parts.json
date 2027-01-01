@@ -27,11 +27,11 @@
     -0.018
    ],
    "size_cm_3d": [
-    17.7,
+    16.0,
     28.2,
     19.0
    ],
-   "triangles": 55378,
+   "triangles": 51296,
    "closed": false,
    "status": "앞 그림 · 3D"
   },
@@ -51,9 +51,9 @@
    "image_back": "2d_back/neck.png",
    "bbox_back": [
     221,
-    140,
+    154,
     290,
-    173
+    187
    ],
    "size_cm_back": [
     11.2,
@@ -223,9 +223,9 @@
    "image_back": "2d_back/tee.png",
    "bbox_back": [
     137,
-    164,
+    178,
     372,
-    427
+    441
    ],
    "size_cm_back": [
     38.3,
@@ -241,9 +241,9 @@
    "size_cm_3d": [
     43.8,
     41.5,
-    20.8
+    21.1
    ],
-   "triangles": 25556,
+   "triangles": 78566,
    "closed": true,
    "status": "앞 그림 · 뒤 그림 · 3D"
   },
@@ -263,9 +263,9 @@
    "image_back": "2d_back/shorts.png",
    "bbox_back": [
     157,
-    414,
+    428,
     345,
-    510
+    524
    ],
    "size_cm_back": [
     30.6,
@@ -279,11 +279,11 @@
     0.0
    ],
    "size_cm_3d": [
-    30.3,
+    30.5,
     21.2,
-    18.9
+    19.2
    ],
-   "triangles": 12588,
+   "triangles": 61248,
    "closed": true,
    "status": "앞 그림 · 뒤 그림 · 3D"
   },
@@ -303,9 +303,9 @@
    "image_back": "2d_back/upperarm_R.png",
    "bbox_back": [
     319,
-    280,
+    294,
     366,
-    345
+    359
    ],
    "size_cm_back": [
     7.7,
@@ -343,9 +343,9 @@
    "image_back": "2d_back/forearm_R.png",
    "bbox_back": [
     329,
-    345,
+    359,
     379,
-    465
+    479
    ],
    "size_cm_back": [
     8.1,
@@ -383,9 +383,9 @@
    "image_back": "2d_back/hand_R.png",
    "bbox_back": [
     350,
-    465,
+    479,
     385,
-    561
+    575
    ],
    "size_cm_back": [
     5.7,
@@ -423,9 +423,9 @@
    "image_back": "2d_back/thigh_R.png",
    "bbox_back": [
     253,
-    498,
+    512,
     340,
-    685
+    699
    ],
    "size_cm_back": [
     14.2,
@@ -463,9 +463,9 @@
    "image_back": "2d_back/shin_R.png",
    "bbox_back": [
     268,
-    685,
+    699,
     328,
-    919
+    933
    ],
    "size_cm_back": [
     9.8,
@@ -503,9 +503,9 @@
    "image_back": "2d_back/foot_R.png",
    "bbox_back": [
     273,
-    919,
+    933,
     331,
-    974
+    988
    ],
    "size_cm_back": [
     9.4,
@@ -543,9 +543,9 @@
    "image_back": "2d_back/upperarm_L.png",
    "bbox_back": [
     141,
-    280,
+    294,
     188,
-    345
+    359
    ],
    "size_cm_back": [
     7.7,
@@ -583,9 +583,9 @@
    "image_back": "2d_back/forearm_L.png",
    "bbox_back": [
     124,
-    345,
+    359,
     177,
-    465
+    479
    ],
    "size_cm_back": [
     8.6,
@@ -623,9 +623,9 @@
    "image_back": "2d_back/hand_L.png",
    "bbox_back": [
     117,
-    465,
+    479,
     152,
-    562
+    576
    ],
    "size_cm_back": [
     5.7,
@@ -663,9 +663,9 @@
    "image_back": "2d_back/thigh_L.png",
    "bbox_back": [
     161,
-    498,
+    512,
     248,
-    685
+    699
    ],
    "size_cm_back": [
     14.2,
@@ -703,9 +703,9 @@
    "image_back": "2d_back/shin_L.png",
    "bbox_back": [
     172,
-    685,
+    699,
     233,
-    919
+    933
    ],
    "size_cm_back": [
     9.9,
@@ -743,9 +743,9 @@
    "image_back": "2d_back/foot_L.png",
    "bbox_back": [
     171,
-    919,
+    933,
     225,
-    973
+    987
    ],
    "size_cm_back": [
     8.8,
@@ -767,6 +767,36 @@
    "closed": false,
    "status": "앞 그림 · 뒤 그림 · 3D"
   },
+  "pencil_L": {
+   "name_ko": "연필 왼쪽",
+   "image_front": "2d_front/pencil_L.png",
+   "bbox_front": [
+    212,
+    81,
+    225,
+    99
+   ],
+   "size_cm_front": [
+    2.1,
+    2.9
+   ],
+   "source_2d": "fruitfly-lab-expressions refs/original/teacher_sheet.png",
+   "mesh": "pencil_L",
+   "joint": "Head",
+   "pivot_m": [
+    0.0,
+    1.31,
+    -0.018
+   ],
+   "size_cm_3d": [
+    3.9,
+    5.9,
+    4.6
+   ],
+   "triangles": 4588,
+   "closed": true,
+   "status": "앞 그림 · 3D"
+  },
   "hair_back": {
    "name_ko": "뒷머리",
    "image_back": "2d_back/hair_back.png",
@@ -774,11 +804,11 @@
     185,
     0,
     328,
-    152
+    166
    ],
    "size_cm_back": [
     23.3,
-    24.8
+    27.0
    ],
    "mesh": "hair_back",
    "joint": "HairBack",
@@ -794,7 +824,8 @@
    ],
    "triangles": 19360,
    "closed": true,
-   "status": "뒤 그림 · 3D"
+   "status": "뒤 그림 · 3D",
+   "note": "뒤 그림의 정수리 14줄은 로컬 라이브러리 L3347의 뒷모습으로 메움"
   },
   "torso": {
    "name_ko": "몸통(목 포함)",
@@ -826,7 +857,7 @@
    "size_cm_3d": [
     24.4,
     26.6,
-    23.0
+    23.5
    ],
    "triangles": 45320,
    "closed": true,
@@ -849,7 +880,8 @@
    ],
    "triangles": 2760,
    "closed": true,
-   "status": "3D"
+   "status": "3D",
+   "note": "3D는 옆모습 시트에 맞춰 3.2cm 뒤로 옮김"
   },
   "ear_R": {
    "name_ko": "귀 오른쪽",
@@ -867,9 +899,11 @@
    ],
    "triangles": 2762,
    "closed": true,
-   "status": "3D"
+   "status": "3D",
+   "note": "3D는 옆모습 시트에 맞춰 3.2cm 뒤로 옮김"
   }
  },
+ "back_pad_top_px": 14,
  "joints": {
   "Pelvis": {
    "parent": null,
