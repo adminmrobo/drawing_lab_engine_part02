@@ -1,0 +1,184 @@
+{
+ "size": [
+  1024,
+  1024
+ ],
+ "top": 92,
+ "neck": 552,
+ "cx": 509,
+ "head_w": 367,
+ "order": [
+  "hair back",
+  "body or expression",
+  "eye/mouth patch",
+  "hair front",
+  "fx"
+ ],
+ "patch": {
+  "eyes_closed": {
+   "pieces": 6,
+   "outline_overlap": 0.999
+  },
+  "eyes_half": {
+   "pieces": 8,
+   "outline_overlap": 0.998
+  },
+  "wink": {
+   "pieces": 9,
+   "outline_overlap": 0.999
+  },
+  "mouth_small": {
+   "pieces": 6,
+   "outline_overlap": 0.999
+  },
+  "mouth_wide": {
+   "pieces": 18,
+   "outline_overlap": 0.998
+  }
+ },
+ "expr": {
+  "E01": {
+   "slug": "joy",
+   "head_overlap": 0.992,
+   "fx": true
+  },
+  "E02": {
+   "slug": "sadness",
+   "head_overlap": 0.989,
+   "fx": false
+  },
+  "E03": {
+   "slug": "anger",
+   "head_overlap": 0.997,
+   "fx": false
+  },
+  "E04": {
+   "slug": "surprise",
+   "head_overlap": 0.995,
+   "fx": true
+  },
+  "E05": {
+   "slug": "fear",
+   "head_overlap": 0.996,
+   "fx": true
+  },
+  "E06": {
+   "slug": "disgust",
+   "head_overlap": 0.996,
+   "fx": true
+  },
+  "E07": {
+   "slug": "explaining",
+   "head_overlap": 0.997,
+   "fx": true
+  },
+  "E08": {
+   "slug": "guiding",
+   "head_overlap": 0.994,
+   "fx": true
+  },
+  "E09": {
+   "slug": "thinking",
+   "head_overlap": 0.995,
+   "fx": true
+  },
+  "E10": {
+   "slug": "confirming",
+   "head_overlap": 0.998,
+   "fx": true
+  },
+  "E11": {
+   "slug": "apologizing",
+   "head_overlap": 0.996,
+   "fx": false
+  },
+  "E12": {
+   "slug": "cheering",
+   "head_overlap": 0.997,
+   "fx": true
+  },
+  "E13": {
+   "slug": "neutral",
+   "head_overlap": 0.999,
+   "fx": false
+  },
+  "E14": {
+   "slug": "sheepish",
+   "head_overlap": 0.998,
+   "fx": true
+  },
+  "E15": {
+   "slug": "flustered",
+   "head_overlap": 0.997,
+   "fx": true
+  },
+  "E16": {
+   "slug": "proud",
+   "head_overlap": 0.994,
+   "fx": true
+  },
+  "E17": {
+   "slug": "sleepy",
+   "head_overlap": 0.997,
+   "fx": false
+  },
+  "E18": {
+   "slug": "sulking",
+   "head_overlap": 0.998,
+   "fx": false
+  },
+  "E19": {
+   "slug": "sparkling_eyes",
+   "head_overlap": 0.993,
+   "fx": true
+  },
+  "E20": {
+   "slug": "big_sweat_drop",
+   "head_overlap": 0.997,
+   "fx": false
+  },
+  "E21": {
+   "slug": "waterfall_tears",
+   "head_overlap": 0.988,
+   "fx": true
+  },
+  "E22": {
+   "slug": "puffed_cheek_anger",
+   "head_overlap": 0.99,
+   "fx": true
+  },
+  "E23": {
+   "slug": "blank_dot_eyes",
+   "head_overlap": 0.997,
+   "fx": true
+  },
+  "E24": {
+   "slug": "shock",
+   "head_overlap": 0.996,
+   "fx": true
+  }
+ },
+ "hair": {
+  "H00": {
+   "restack_overlap": 0.994
+  },
+  "H01": {
+   "restack_overlap": 0.995
+  },
+  "H08": {
+   "restack_overlap": 0.94
+  },
+  "H12": {
+   "restack_overlap": 0.977
+  },
+  "H17": {
+   "restack_overlap": 0.954
+  },
+  "H21": {
+   "restack_overlap": 0.989
+  },
+  "H29": {
+   "restack_overlap": 0.959
+  }
+ }
+}

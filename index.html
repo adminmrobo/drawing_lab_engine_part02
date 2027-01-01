@@ -46,8 +46,8 @@ main{max-width:1240px;margin:0 auto;padding:28px 20px 64px}h1{font-size:clamp(26
 </div>
 <div class="panel">
 <div class="row"><h3>인물</h3><div class="chips" id="who"></div></div>
-<div class="row"><h3>표정 고르기</h3><div class="chips" id="expr"></div>
-<details class="soon"><summary>그림 준비 중인 표정 24종 (<a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">표정 라이브러리</a> E01~E24)</summary><div class="chips" id="exprSoon"></div></details></div>
+<div class="row"><h3>표정 고르기</h3><p class="hint" id="selfNote"></p><div class="chips" id="expr"></div>
+<details class="soon" open><summary>표정 24종 (<a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">표정 라이브러리</a> E01~E24)</summary><div class="chips" id="exprSoon"></div></details></div>
 <div class="row"><h3>하나씩 조절하기</h3>
 <p class="hint">눈과 입은 따로 자른 조각이라 서로 다른 조합으로 얹을 수 있습니다.</p>
 <div class="chips" id="eyes"></div><div class="chips" id="mouth" style="margin-top:6px"></div></div>
@@ -55,7 +55,7 @@ main{max-width:1240px;margin:0 auto;padding:28px 20px 64px}h1{font-size:clamp(26
 <button id="talk" aria-pressed="false">말하기</button><button id="blink">지금 깜빡이기</button><button id="auto" aria-pressed="true">저절로 깜빡임</button><button id="sway" aria-pressed="true">숨쉬기와 머리 흔들림</button><button id="pause" aria-pressed="false">모두 멈춤</button></div>
 <p class="hint">말하기는 소리 없이 입 모양을 바꿉니다.</p></div>
 <div class="row"><h3>머리 모양</h3><div class="chips" id="hairStyle"></div>
-<details class="soon"><summary>그림 준비 중인 머리 모양 (<a href="https://adminmrobo.github.io/fruitfly-lab-expressions/hair.html">헤어스타일 가이드</a>에서 고름)</summary><div class="chips" id="hairSoon"></div></details>
+<p class="hint">머리 모양은 <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/hair.html">헤어스타일 가이드</a>에서 묶음마다 하나씩 골랐습니다.</p>
 <div class="chips" id="hair" style="margin-top:6px"></div></div>
 <div class="row"><h3>장식</h3><p class="hint">리본과 귀걸이는 머리카락 그림에 함께 들어 있어 따로 끄고 켤 수 없습니다. 그림 준비 중입니다.</p></div>
 <div class="row"><h3>셀카 카메라</h3>
@@ -95,7 +95,8 @@ main{max-width:1240px;margin:0 auto;padding:28px 20px 64px}h1{font-size:clamp(26
 <ul>
 <li>옆 회전은 정면과 30도 그림 두 장을 겹쳐 넘깁니다. 사이 각도, 옆모습, 뒷모습, 위아래 각도는 그림이 없습니다.</li>
 <li>거리는 그림을 키우는 것이라, 입체 인형처럼 가까이 서면 앞에 있는 손발이 커지는 변화는 없습니다.</li>
-<li>지금 표정과 머리 모양은 전신 그림에서 잘라 얼굴이 작습니다. 얼굴을 가까이 잡으면 선이 흐립니다. 셀카 크기로 새로 그린 그림으로 바꿀 예정입니다.</li>
+<li>셀카 크기 그림(표정 24종, 머리 모양 일곱 가지)은 캐릭터1(하루)만 들어왔습니다. 정면의 가슴 위·얼굴 화면에서 쓰이고, 옆 회전이나 전신 화면에서는 전신 그림으로 바뀝니다.</li>
+<li>표정 24종은 얼굴 전체를 바꿔 끼우는 그림이라, 그 표정에서는 깜빡임과 말하기가 쉽니다. 기본 얼굴에서만 눈·입 조각이 움직입니다.</li>
 <li>자세는 팔을 조금 벌리고 선 자세 하나입니다. 팔과 눈썹은 따로 움직이지 않습니다.</li>
 <li>옷은 티셔츠와 반바지 한 벌입니다. 색은 화면에서 덧입힌 것이고 어두운 옷은 밝은 색으로 잘 바뀌지 않습니다.</li>
 <li>옷을 벗기면 보이는 회색 운동복은 옷을 갈아입히려고 몸 그림에 함께 그린 밑옷입니다.</li>
@@ -106,27 +107,31 @@ main{max-width:1240px;margin:0 auto;padding:28px 20px 64px}h1{font-size:clamp(26
 const WHO=[['haru','캐릭터1(하루)'],['moa','캐릭터2(모아)'],['sia','캐릭터3(시아)'],['teacher','캐릭터4(작화선생)']];
 const PARTS=['hair_back','body','face_eyes_closed','face_mouth_small','face_mouth_wide','shorts','tee','hair_front'];
 const BASE='docs/view2d_layers/parts/';
-const S={who:'haru',ang:'v00',yaw:0,dist:1,roll:0,shot:'bust',floor:true,talk:false,auto:true,sway:true,pause:false,top:'tee',bot:'shorts',hair:true,eyes:0,mouth:0,blinkT:-1,nextBlink:1.5,talkMouth:0,mouthT:0,fade:1,prev:null,col:{tee:null,shorts:null}};
+const S={who:'haru',ang:'v00',yaw:0,dist:1,roll:0,shot:'bust',floor:true,talk:false,auto:true,sway:true,pause:false,top:'tee',bot:'shorts',hair:true,eyes:0,mouth:0,sx:'B',hs:'H00',blinkT:-1,nextBlink:1.5,talkMouth:0,mouthT:0,fade:1,prev:null,col:{tee:null,shorts:null}};
 const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(RM){S.auto=false;S.sway=false}
 const IMG={},TINT={},cv=document.getElementById('cv'),g=cv.getContext('2d'),st=document.getElementById('state');
 let LM={},want=0,done=0,failed=0;
+const SF={},SIMG={},SBASE='docs/view2d_selfie/parts/';
+function simg(w,n){const k=w+'/'+n;if(!SIMG[k]){const im=new Image();im.src=SBASE+k+'.webp';SIMG[k]=im}return SIMG[k]}
+function loadSelfie(w){fetch(SBASE+w+'/meta.json').then(r=>r.ok?r.json():null).then(j=>{if(!j)return;SF[w]=j;for(const n of['B','hair_H00_back','hair_H00_front','p_eyes_closed','p_mouth_small','p_mouth_wide'])simg(w,n);sync()}).catch(()=>{})}
 const $=id=>document.getElementById(id),key=(w,a,p)=>w+'_'+a+'/'+p;
 function fetchSet(w,a){for(const p of PARTS){const k=key(w,a,p);if(IMG[k])continue;const im=new Image();want++;im.onload=()=>{done++};im.onerror=()=>{done++;failed++};im.src=BASE+w+'_'+a+'/'+p+'.webp';IMG[k]=im}}
 fetch(BASE+'landmarks.json').then(r=>r.json()).then(j=>{LM=j}).catch(()=>{});
+for(const [w] of WHO)loadSelfie(w);
 fetchSet(S.who,S.ang);setTimeout(()=>{for(const [w] of WHO)for(const a of['v00','v30'])fetchSet(w,a)},600);
 function chips(id,list,get,set,soon){const el=$(id);el.textContent='';for(const [v,label] of list){const b=document.createElement('button');b.textContent=label;if(soon){b.disabled=true;b.title='그림 준비 중'}else{b.setAttribute('aria-pressed',get()===v);b.onclick=()=>{set(v);sync()}}b.dataset.v=String(v);el.appendChild(b)}el._get=get}
 const GROUPS=[];
 function group(id,list,get,set){chips(id,list,get,set);GROUPS.push(id)}
-function sync(){for(const id of GROUPS){const el=$(id);[...el.children].forEach(c=>c.setAttribute('aria-pressed',String(el._get())===c.dataset.v))}for(const id of['talk','auto','sway','pause'])$(id).setAttribute('aria-pressed',S[id]);$('yawO').textContent=S.yaw+'도';$('distO').textContent=S.dist.toFixed(1)+'배';$('rollO').textContent=S.roll+'도'}
-function turn(w,a){if(w===S.who&&a===S.ang)return;S.prev={who:S.who,ang:S.ang};S.fade=0;S.who=w;S.ang=a;fetchSet(w,a)}
+function sync(){for(const id of GROUPS){const el=$(id);[...el.children].forEach(c=>c.setAttribute('aria-pressed',String(el._get())===c.dataset.v))}for(const id of['talk','auto','sway','pause'])$(id).setAttribute('aria-pressed',S[id]);$('yawO').textContent=S.yaw+'도';$('distO').textContent=S.dist.toFixed(1)+'배';$('rollO').textContent=S.roll+'도';const has=!!SF[S.who];[...$('exprSoon').children].forEach(c=>{c.disabled=!has});[...$('hairStyle').children].forEach(c=>{c.disabled=!has&&c.dataset.v!=='H00'});$('selfNote').textContent=has?'':'이 인물의 셀카 크기 그림(표정 24종·머리 모양)은 준비 중입니다. 지금은 전신 그림에서 자른 얼굴을 보여 줍니다.'}
+function turn(w,a){if(w===S.who&&a===S.ang)return;if(w!==S.who&&!SF[w]){S.sx='B';S.hs='H00'}S.prev={who:S.who,ang:S.ang};S.fade=0;S.who=w;S.ang=a;fetchSet(w,a)}
 group('who',WHO,()=>S.who,v=>turn(v,S.ang));
 group('pose',[['quiet','기본 서기']],()=>'quiet',()=>{});
 chips('poseSoon',[['a','차렷'],['b','앉기'],['c','손 흔들기'],['d','팔짱'],['e','걷기'],['f','옆차기']],null,null,true);
-const EXPR=[['base','기본 얼굴',0,0],['closed','눈 감음',1,0],['small','입 조금 벌림',0,1],['wide','입 크게 벌림',0,2],['laugh','눈 감고 크게 웃음',1,2],['hum','눈 감고 입 조금',1,1]];
-group('expr',EXPR.map(e=>[e[0],e[1]]),()=>{const e=EXPR.find(e=>e[2]===S.eyes&&e[3]===S.mouth);return e?e[0]:''},v=>{const e=EXPR.find(e=>e[0]===v);S.eyes=e[2];S.mouth=e[3]});
-chips('exprSoon',[["E01", "E01 기쁨"], ["E02", "E02 슬픔"], ["E03", "E03 분노"], ["E04", "E04 놀람"], ["E05", "E05 두려움"], ["E06", "E06 혐오"], ["E07", "E07 설명"], ["E08", "E08 안내"], ["E09", "E09 생각"], ["E10", "E10 확인"], ["E11", "E11 사과"], ["E12", "E12 응원"], ["E13", "E13 기본(중립)"], ["E14", "E14 머쓱함"], ["E15", "E15 당황"], ["E16", "E16 뿌듯함"], ["E17", "E17 졸림"], ["E18", "E18 삐짐"], ["E19", "E19 반짝눈(감동·기대)"], ["E20", "E20 식은땀"], ["E21", "E21 울먹(폭포 눈물)"], ["E22", "E22 뿔남(볼 부풀림)"], ["E23", "E23 멍(점 눈)"], ["E24", "E24 충격"]],null,null,true);
-group('eyes',[[0,'눈 뜸'],[1,'눈 감음']],()=>S.eyes,v=>{S.eyes=v});
-group('mouth',[[0,'입 다묾'],[1,'입 조금'],[2,'입 크게']],()=>S.mouth,v=>{S.mouth=v});
+const EXPR=[['base','기본 얼굴',0,0],['closed','눈 감음',1,0],['small','입 조금 벌림',0,1],['wide','입 크게 벌림',0,2],['laugh','눈 감고 크게 웃음',1,2],['hum','눈 감고 입 조금',1,1],['half','눈 반쯤 감음',2,0],['wink','윙크',3,0]];
+group('expr',EXPR.map(e=>[e[0],e[1]]),()=>{if(S.sx!=='B')return '';const e=EXPR.find(e=>e[2]===S.eyes&&e[3]===S.mouth);return e?e[0]:''},v=>{const e=EXPR.find(e=>e[0]===v);S.eyes=e[2];S.mouth=e[3];S.sx='B'});
+group('exprSoon',[["E01", "E01 기쁨"], ["E02", "E02 슬픔"], ["E03", "E03 분노"], ["E04", "E04 놀람"], ["E05", "E05 두려움"], ["E06", "E06 혐오"], ["E07", "E07 설명"], ["E08", "E08 안내"], ["E09", "E09 생각"], ["E10", "E10 확인"], ["E11", "E11 사과"], ["E12", "E12 응원"], ["E13", "E13 기본(중립)"], ["E14", "E14 머쓱함"], ["E15", "E15 당황"], ["E16", "E16 뿌듯함"], ["E17", "E17 졸림"], ["E18", "E18 삐짐"], ["E19", "E19 반짝눈(감동·기대)"], ["E20", "E20 식은땀"], ["E21", "E21 울먹(폭포 눈물)"], ["E22", "E22 뿔남(볼 부풀림)"], ["E23", "E23 멍(점 눈)"], ["E24", "E24 충격"]],()=>S.sx,v=>{S.sx=v;S.talk=false});
+group('eyes',[[0,'눈 뜸'],[1,'눈 감음'],[2,'반쯤 감음'],[3,'윙크']],()=>S.sx==='B'?S.eyes:-1,v=>{S.eyes=+v;S.sx='B'});
+group('mouth',[[0,'입 다묾'],[1,'입 조금'],[2,'입 크게']],()=>S.sx==='B'?S.mouth:-1,v=>{S.mouth=+v;S.sx='B'});
 group('shot',[['full','전신'],['knee','무릎 위'],['waist','허리 위'],['bust','가슴 위'],['face','얼굴']],()=>S.shot,v=>{S.shot=v});
 group('floor',[[true,'그림자 보이기'],[false,'그림자 숨기기']],()=>S.floor,v=>{S.floor=v==='true'||v===true});
 group('preset',[['wear','티셔츠와 반바지'],['base','밑옷 차림']],()=>S.top==='tee'&&S.bot==='shorts'?'wear':S.top===''&&S.bot===''?'base':'',v=>{S.top=v==='wear'?'tee':'';S.bot=v==='wear'?'shorts':''});
@@ -136,14 +141,13 @@ group('bot',[['shorts','반바지'],['','벗기']],()=>S.bot,v=>{S.bot=v});
 chips('botSoon',[['a','청바지'],['b','주름치마'],['c','조거 바지'],['d','슬랙스']],null,null,true);
 group('outer',[['foot','맨발']],()=>'foot',()=>{});
 chips('outerSoon',[['a','흰 가운'],['b','코트'],['c','카디건'],['d','목도리'],['e','운동화'],['f','부츠'],['g','로퍼']],null,null,true);
-group('hairStyle',[['base','기본 머리']],()=>'base',()=>{});
-chips('hairSoon',[['H01','하프 업 컬'],['H29','하이 포니테일'],['H08','트윈 브레이드'],['H12','탑 액세서리'],['H17','풀 번'],['H21','비대칭 단발']],null,null,true);
+group('hairStyle',[["H00", "기본 머리"], ["H01", "하프 업 컬"], ["H29", "하이 포니테일"], ["H08", "트윈 브레이드"], ["H12", "탑 액세서리"], ["H17", "풀 번"], ["H21", "비대칭 단발"]],()=>S.hs,v=>{S.hs=v});
 const SELFIE=[['front','정면 셀카',0,1,0,'bust'],['side','살짝 옆에서',30,1,0,'bust'],['close','얼굴 가까이',0,1,0,'face'],['tilt','고개 기울여',0,1,-8,'bust'],['up','상반신 넓게',0,1,0,'waist']];
 group('selfie',SELFIE.map(e=>[e[0],e[1]]),()=>{const e=SELFIE.find(e=>e[2]===S.yaw&&e[3]===S.dist&&e[4]===S.roll&&e[5]===S.shot);return e?e[0]:''},v=>{const e=SELFIE.find(e=>e[0]===v);S.yaw=e[2];S.dist=e[3];S.roll=e[4];S.shot=e[5];$('yaw').value=e[2];$('dist').value=e[3]*100;$('roll').value=e[4];turn(S.who,S.yaw>=15?'v30':'v00')});
 group('hair',[[true,'머리카락 보이기'],[false,'머리카락 숨기기']],()=>S.hair,v=>{S.hair=v==='true'||v===true});
 for(const [k,label,def] of[['tee','티셔츠','#c8c6d4'],['shorts','반바지','#60616a']]){const l=document.createElement('label'),i=document.createElement('input');i.type='color';i.value=def;i.id='c_'+k;i.oninput=()=>{S.col[k]=i.value};l.append(i,label);$('colors').appendChild(l)}
 $('colReset').onclick=()=>{S.col.tee=S.col.shorts=null;$('c_tee').value='#c8c6d4';$('c_shorts').value='#60616a'};
-for(const id of['talk','auto','sway','pause'])$(id).onclick=()=>{S[id]=!S[id];if(id==='talk'&&!S.talk)S.talkMouth=0;sync()};
+for(const id of['talk','auto','sway','pause'])$(id).onclick=()=>{S[id]=!S[id];if(id==='talk'&&!S.talk)S.talkMouth=0;if(id==='talk'&&S.talk)S.sx='B';sync()};
 $('blink').onclick=()=>{S.blinkT=0};
 $('yaw').oninput=e=>{S.yaw=+e.target.value;turn(S.who,S.yaw>=15?'v30':'v00');sync()};
 $('dist').oninput=e=>{S.dist=+e.target.value/100;sync()};
@@ -159,12 +163,21 @@ function drawChar(w,a,t,alpha){
   put('body',br*1.2);
   if(mouth===1)put('face_mouth_small',br*1.2);
   if(mouth===2)put('face_mouth_wide',br*1.2);
-  if(eyes)put('face_eyes_closed',br*1.2);   // 입 조각에 눈 아래쪽이 조금 들어 있어 눈 조각을 나중에 얹는다
+  if(eyes===1)put('face_eyes_closed',br*1.2);   // 입 조각에 눈 아래쪽이 조금 들어 있어 눈 조각을 나중에 얹는다
   if(S.bot)put('shorts',br*0.6,0,S.col.shorts);
   if(S.top)put('tee',br*1.8,0,S.col.tee);
   if(S.hair)put('hair_front',br*1.2,sw);
 }
-function view(){const m=LM[S.who+'_'+S.ang]||{top:140,feet:1408,cx:512,neck:318},H=m.feet-m.top;
+function useSelfie(){return !!SF[S.who]&&S.ang==='v00'&&(S.shot==='bust'||S.shot==='face')}
+function drawSelfie(t,alpha){const w=S.who,m=SF[w],br=S.sway&&!S.pause?Math.sin(t*1.6)*1.5:0,sw=S.sway&&!S.pause?Math.sin(t*1.1)*0.005:0;
+  const put=(n,rot)=>{const im=simg(w,n);if(!ok(im))return false;g.save();g.globalAlpha=alpha;if(rot){g.translate(m.cx,m.neck);g.rotate(rot);g.translate(-m.cx,-m.neck)}g.drawImage(im,0,br);g.restore();return true};
+  const E=S.sx!=='B'&&m.expr[S.sx]?S.sx:null,eyes=S.blinkT>=0?1:S.eyes,mouth=S.talk?S.talkMouth:S.mouth;
+  if(S.hair)put('hair_'+S.hs+'_back',sw);
+  if(!(E&&put(E))){put('B');if(!E){if(mouth===1)put('p_mouth_small');if(mouth===2)put('p_mouth_wide');if(eyes)put(['','p_eyes_closed','p_eyes_half','p_wink'][eyes])}}
+  if(S.hair)put('hair_'+S.hs+'_front',sw);
+  if(E&&m.expr[E].fx)put(E+'_fx');
+}
+function view(){if(useSelfie()){const m=SF[S.who];let y0=0,y1=1024;if(S.shot==='face'){y0=m.top-70;y1=m.neck+40}return {k:1024/(y1-y0)*S.dist,cx:S.shot==='face'?m.cx:512,cy:(y0+y1)/2,m:{},self:true}}const m=LM[S.who+'_'+S.ang]||{top:140,feet:1408,cx:512,neck:318},H=m.feet-m.top;
   let y0=0,y1=1536,cx=512;
   if(S.shot==='knee'){y0=m.top-40;y1=m.top+H*0.74}
   else if(S.shot==='waist'){y0=m.top-40;y1=m.top+H*0.52}
@@ -179,14 +192,15 @@ function frame(ms){
   else if(S.auto&&!S.pause){S.nextBlink-=dt;if(S.nextBlink<=0){S.blinkT=0;S.nextBlink=2.2+Math.random()*3}}
   if(S.talk&&!S.pause){S.mouthT-=dt;if(S.mouthT<=0){const r=Math.random();S.talkMouth=r<0.3?0:r<0.68?1:2;S.mouthT=0.09+Math.random()*0.1}}
   if(S.fade<1)S.fade=Math.min(1,S.fade+Math.min(0.1,now-(frame.t||now))/0.22);frame.t=now;
-  const v=view();
-  g.setTransform(1,0,0,1,0,0);g.fillStyle='#fff';g.fillRect(0,0,1024,1536);
-  g.translate(512,768);g.rotate(S.roll*Math.PI/180);g.scale(v.k,v.k);g.translate(-v.cx,-v.cy);
+  const v=view(),ch=v.self?1024:1536;if(cv.height!==ch){cv.height=ch;cv.style.aspectRatio=v.self?'1/1':'2/3';cv.style.maxWidth=v.self?'min(100%,78vh)':'calc(80vh*2/3)'}
+  g.setTransform(1,0,0,1,0,0);g.fillStyle='#fff';g.fillRect(0,0,1024,ch);
+  g.translate(512,ch/2);g.rotate(S.roll*Math.PI/180);g.scale(v.k,v.k);g.translate(-v.cx,-v.cy);
   if(S.floor&&v.m.feet){g.save();g.globalAlpha=0.16;g.fillStyle='#3a4266';g.beginPath();g.ellipse(v.m.cx,v.m.feet-4,190,26,0,0,7);g.fill();g.restore()}
-  if(S.fade<1&&S.prev)drawChar(S.prev.who,S.prev.ang,tp,1-S.fade);
-  drawChar(S.who,S.ang,tp,S.fade);
+  if(v.self)drawSelfie(tp,1);else{if(S.fade<1&&S.prev)drawChar(S.prev.who,S.prev.ang,tp,1-S.fade);
+  drawChar(S.who,S.ang,tp,S.fade)}
   let d;if(done<want)d='그림을 불러오는 중입니다. '+done+' / '+want;else if(failed)d='그림 '+failed+'장을 불러오지 못했습니다.';
-  else{const eyes=S.blinkT>=0?1:S.eyes,mouth=S.talk?S.talkMouth:S.mouth;d='지금: '+(S.ang==='v30'?'30도':'정면')+' 그림, '+(eyes?'눈 감음':'눈 뜸')+', '+['입 다묾','입 조금 벌림','입 크게 벌림'][mouth]+'. 겹친 순서는 뒷머리 → 몸 → 입·눈 → 반바지 → 티셔츠 → 앞머리.'}
+  else if(v.self){const E=S.sx!=='B'?S.sx:null;d='지금: 셀카 크기 그림, '+(E?'표정 '+E+' (얼굴 전체를 바꿔 끼운 그림이라 이 표정에서는 깜빡임과 말하기가 쉽니다)':['눈 뜸','눈 감음','눈 반쯤 감음','윙크'][S.blinkT>=0?1:S.eyes]+', '+['입 다묾','입 조금 벌림','입 크게 벌림'][S.talk?S.talkMouth:S.mouth])+', 머리 모양 '+S.hs+'. 겹친 순서는 뒷머리 → 얼굴과 어깨 → 입·눈 → 앞머리 → 만화 효과.'}
+  else{const eyes=S.blinkT>=0?1:S.eyes,mouth=S.talk?S.talkMouth:S.mouth;d='지금: '+(S.ang==='v30'?'30도':'정면')+' 그림, '+(eyes===1?'눈 감음':'눈 뜸')+', '+(S.sx!=='B'||S.hs!=='H00'?'(고른 표정·머리 모양은 정면의 가슴 위·얼굴 화면에서 보입니다) ':'')+['입 다묾','입 조금 벌림','입 크게 벌림'][mouth]+'. 겹친 순서는 뒷머리 → 몸 → 입·눈 → 반바지 → 티셔츠 → 앞머리.'}
   if(d!==said){said=d;st.textContent=d}
   requestAnimationFrame(frame);
 }
