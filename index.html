@@ -54,6 +54,10 @@ main{max-width:1240px;margin:0 auto;padding:28px 20px 64px}h1{font-size:clamp(26
 <div class="row"><h3>동작 보기</h3><div class="chips">
 <button id="talk" aria-pressed="false">말하기</button><button id="blink">지금 깜빡이기</button><button id="auto" aria-pressed="true">저절로 깜빡임</button><button id="sway" aria-pressed="true">숨쉬기와 머리 흔들림</button><button id="pause" aria-pressed="false">모두 멈춤</button></div>
 <p class="hint">말하기는 소리 없이 입 모양을 바꿉니다. 셀카 화면에서는 숨을 쉬며 몸이 조금 기울고, 머리카락이 한 박자 늦게 따라오고, 말할 때 고개를 끄덕입니다.</p><p class="hint" style="margin:8px 0 4px">말할 때 입 크기</p><div class="chips" id="talkSize"></div></div>
+<div class="row"><h3>내 얼굴 따라 하기</h3>
+<div class="chips"><button id="trk" aria-pressed="false">웹캠으로 따라 하기</button><button id="trkFlip" aria-pressed="false">좌우 반대로</button></div>
+<video id="trkv" playsinline muted style="display:none;width:150px;border-radius:8px;transform:scaleX(-1);margin-top:8px" aria-label="내 웹캠 화면"></video>
+<p class="hint" id="trkNote" role="status">화상 회의의 아바타처럼, 웹캠에 비친 내 얼굴의 고개 기울임·돌림, 깜빡임, 입 벌림, 웃음을 캐릭터가 따라 합니다. 영상은 이 기기 안에서만 쓰이고 어디에도 보내지 않습니다. 얼굴 인식 모델(약 4MB)은 처음 켤 때 구글 서버에서 받습니다.</p></div>
 <div class="row"><h3>머리 모양</h3><div class="chips" id="hairStyle"></div>
 <p class="hint">머리 모양은 <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/hair.html">헤어스타일 가이드</a>에서 묶음마다 하나씩 골랐습니다.</p>
 <div class="chips" id="hair" style="margin-top:6px"></div></div>
@@ -200,10 +204,10 @@ function drawSelfie(t,alpha){const w=S.who,m=SF[w],live=S.sway&&!S.pause,now=per
   if(TR.sx!==S.sx){TR.sxPrev=TR.sx;TR.sx=S.sx;TR.sxT=now}
   const ease=x=>x<0?0:x>1?1:x*x*(3-2*x),hf=ease((now-TR.hsT)/0.32),xf=ease((now-TR.sxT)/0.24);
   // 살아 있는 느낌: 숨(위아래·세로 늘임), 느린 기울임, 말할 때 끄덕임, 머리카락은 한 박자 늦게 더 크게 따라온다
-  const br=live?Math.sin(t*1.6):0,lean=live?Math.sin(t*0.7)*0.011+Math.sin(t*0.31+1)*0.006:0,hl=live?Math.sin(t*0.7-0.55)*0.016+Math.sin(t*0.31+0.5)*0.008+Math.sin(t*1.6-0.8)*0.003:0;
+  const tk=TRK.on&&TRK.seen,idle=live&&!tk,br=live?Math.sin(t*1.6):0,lean=idle?Math.sin(t*0.7)*0.011+Math.sin(t*0.31+1)*0.006:0,hl=(idle?Math.sin(t*0.7-0.55)*0.016+Math.sin(t*0.31+0.5)*0.008:0)+(live?Math.sin(t*1.6-0.8)*0.003:0)+(tk?(TRK.rollSlow-TRK.roll)*TRK.flip*0.5:0);
   const mouthNow=S.talk?S.talkMouth:S.mouth;if(S.talk&&!S.pause&&mouthNow!==TR.lastMouth&&mouthNow>0)TR.nod=1;TR.lastMouth=mouthNow;TR.nod*=0.86;
   const pop=Math.sin(Math.PI*xf)*0.012,nod=S.sway?TR.nod:0;
-  g.save();g.translate(m.cx,1024);g.rotate(lean+nod*0.004);g.scale(1+pop,1+br*0.004+pop);g.translate(-m.cx,-1024);g.translate(0,br*2+nod*2.5);
+  g.save();if(tk){g.translate(512,1024);g.scale(1.12,1.12);g.translate(-512,-1024);g.translate(-TRK.yaw*TRK.flip*90,TRK.pitch*45);g.translate(m.cx,m.neck+140);g.rotate(TRK.roll*TRK.flip*0.75);g.translate(-m.cx,-m.neck-140)}g.translate(m.cx,1024);g.rotate(lean+nod*0.004);g.scale(1+pop,1+br*0.004+pop);g.translate(-m.cx,-1024);g.translate(0,br*2+nod*2.5);
   const put=(n,o)=>{const im=simg(w,n);if(!ok(im))return false;o=o||{};g.save();g.globalAlpha=alpha*(o.a==null?1:o.a);if(o.rot){g.translate(m.cx,m.neck);g.rotate(o.rot);g.translate(-m.cx,-m.neck)}g.drawImage(im,0,o.dy||0);g.restore();return true};
   const face=(sx,a)=>{const E=sx!=='B'&&m.expr[sx]?sx:null;if(E&&put(E,{a}))return E;put('B',{a});if(!E){const bt=S.blinkT,eyes=bt>=0?(bt<0.04||bt>0.12?2:1):S.eyes;if(mouthNow===1)put('p_mouth_small',{a});if(mouthNow===2)put('p_mouth_wide',{a});if(eyes)put(['','p_eyes_closed','p_eyes_half','p_wink'][eyes],{a})}return null};
   const hair=(hs,side,a,dy)=>put('hair_'+hs+'_'+side,{a,rot:side==='back'?hl*1.25:hl,dy});
@@ -244,10 +248,37 @@ function paintCam(cn,c){const d=DEV[c.dev],keep={ang:S.ang,shot:S.shot,dist:S.di
   if(v.self)drawSelfie(tp,1);else drawChar(S.who,S.ang,tp,1);
   g=g0;Object.assign(S,keep);return v.self}
 buildCams();
+
+// 내 얼굴 따라 하기: 웹캠 영상에서 얼굴 값(고개 각도, 눈 감김, 입 벌림, 웃음)을 읽어 캐릭터 상태로 옮긴다. 영상은 밖으로 보내지 않는다.
+const TRK={on:false,fl:null,stream:null,lastT:-1,seen:false,roll:0,rollSlow:0,yaw:0,pitch:0,flip:1,want:'B',wantT:0};
+const TRK_MODEL='https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
+const TRK_HELP=$('trkNote').textContent;
+async function trkStart(){const note=$('trkNote'),v=$('trkv');
+  try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw Object.assign(new Error('이 브라우저는 카메라를 쓸 수 없습니다'),{name:'NoMedia'});
+    note.textContent='카메라를 켜는 중입니다…';TRK.stream=await navigator.mediaDevices.getUserMedia({video:{width:480,height:360,facingMode:'user'},audio:false});v.srcObject=TRK.stream;await v.play();v.style.display='block';
+    if(!TRK.fl){note.textContent='얼굴 인식 모델을 받는 중입니다…';const mp=await import('./vendor/mediapipe/vision_bundle.mjs'),fs=await mp.FilesetResolver.forVisionTasks('vendor/mediapipe/wasm');
+      const opt=d=>({baseOptions:{modelAssetPath:TRK_MODEL,delegate:d},runningMode:'VIDEO',numFaces:1,outputFaceBlendshapes:true,outputFacialTransformationMatrixes:true});
+      try{TRK.fl=await mp.FaceLandmarker.createFromOptions(fs,opt('GPU'))}catch(e){TRK.fl=await mp.FaceLandmarker.createFromOptions(fs,opt('CPU'))}}
+    if(!TRK.stream)return;TRK.on=true;S.talk=false;S.sx='B';S.shot=S.shot==='face'?'face':'bust';S.yaw=0;$('yaw').value=0;turn(S.who,'v00');note.textContent='따라 하는 중입니다. 얼굴이 화면 가운데 오게 해 주세요. 고개가 반대로 움직이면 "좌우 반대로"를 누르세요.';sync()}
+  catch(e){trkStop();note.textContent='켜지 못했습니다. '+(e&&e.name==='NotAllowedError'?'카메라 사용을 허락해야 합니다.':e&&(e.name==='NotFoundError'||e.name==='NoMedia')?'쓸 수 있는 카메라를 찾지 못했습니다.':'얼굴 인식 모델을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.')}}
+function trkStop(){TRK.on=false;if(TRK.stream){TRK.stream.getTracks().forEach(t=>t.stop());TRK.stream=null}const v=$('trkv');v.srcObject=null;v.style.display='none';TRK.roll=TRK.rollSlow=TRK.yaw=TRK.pitch=0;TRK.seen=false;S.eyes=0;S.mouth=0;$('trkNote').textContent=TRK_HELP;sync()}
+function trkStep(dt){if(!TRK.on||!TRK.fl)return;const v=$('trkv');if(v.readyState<2||v.currentTime===TRK.lastT)return;TRK.lastT=v.currentTime;let r;try{r=TRK.fl.detectForVideo(v,performance.now())}catch(e){return}
+  const seen=!!(r&&r.faceBlendshapes&&r.faceBlendshapes.length);if(seen!==TRK.seen){TRK.seen=seen;$('trkNote').textContent=seen?'따라 하는 중입니다. 고개가 반대로 움직이면 "좌우 반대로"를 누르세요.':'얼굴이 보이지 않습니다. 카메라 앞으로 와 주세요.'}
+  if(!seen){TRK.roll*=0.9;TRK.yaw*=0.9;TRK.pitch*=0.9;return}
+  const b={};for(const c of r.faceBlendshapes[0].categories)b[c.categoryName]=c.score;
+  const M=r.facialTransformationMatrixes&&r.facialTransformationMatrixes[0]&&r.facialTransformationMatrixes[0].data,cl=(x,a)=>Math.max(-a,Math.min(a,x)),k=0.4;
+  if(M){const yaw=Math.atan2(M[8],M[10]),pitch=Math.asin(cl(-M[9],1)),roll=Math.atan2(M[1],M[5]);TRK.roll+=(cl(roll,0.5)-TRK.roll)*k;TRK.yaw+=(cl(yaw,0.6)-TRK.yaw)*k;TRK.pitch+=(cl(pitch,0.5)-TRK.pitch)*k;TRK.rollSlow+=(TRK.roll-TRK.rollSlow)*0.12}
+  const L=b.eyeBlinkLeft||0,R=b.eyeBlinkRight||0,jaw=b.jawOpen||0,smile=((b.mouthSmileLeft||0)+(b.mouthSmileRight||0))/2,up=b.browInnerUp||0;
+  S.eyes=L>0.55&&R>0.55?1:Math.abs(L-R)>0.35&&Math.max(L,R)>0.6?3:(L+R)/2>0.32?2:0;S.mouth=jaw>0.45?2:jaw>0.12?1:0;
+  const want=smile>0.6&&jaw>0.22?'E01':up>0.6&&jaw>0.4?'E04':'B';if(want!==TRK.want){TRK.want=want;TRK.wantT=performance.now()}else if(S.sx!==want&&performance.now()-TRK.wantT>220&&(want==='B'?['E01','E04'].includes(S.sx):true))S.sx=want;
+}
+$('trk').onclick=()=>{if(TRK.on||TRK.stream)trkStop();else trkStart();$('trk').setAttribute('aria-pressed',String(!TRK.on&&!!1))};
+$('trkFlip').onclick=()=>{TRK.flip=-TRK.flip;$('trkFlip').setAttribute('aria-pressed',String(TRK.flip<0))};
 let last=performance.now()/1000,said='',tp=0,camSaid='';
 function frame(ms){
   const now=ms/1000,dt=S.pause?0:Math.min(0.1,now-last);last=now;if(!S.pause)tp+=dt;
-  if(S.blinkT>=0){S.blinkT+=dt;if(S.blinkT>0.16)S.blinkT=-1}
+  trkStep(dt);$('trk').setAttribute('aria-pressed',String(TRK.on));
+  if(TRK.on)S.blinkT=-1;else if(S.blinkT>=0){S.blinkT+=dt;if(S.blinkT>0.16)S.blinkT=-1}
   else if(S.auto&&!S.pause){S.nextBlink-=dt;if(S.nextBlink<=0){S.blinkT=0;S.nextBlink=Math.random()<0.18?0.28:2.2+Math.random()*3}}
   if(S.talk&&!S.pause){S.mouthT-=dt;if(S.mouthT<=0){const r=Math.random(),wide=[0,0.08,0.3][S.talkSize],was=S.talkMouth;S.talkMouth=r<0.42?0:(r>1-wide&&was!==2)?2:1;if(S.talkMouth===was&&was===1&&Math.random()<0.5)S.talkMouth=0;S.mouthT=0.11+Math.random()*0.1}}
   if(S.fade<1)S.fade=Math.min(1,S.fade+Math.min(0.1,now-(frame.t||now))/0.22);frame.t=now;
