@@ -94,7 +94,7 @@ main{max-width:1240px;margin:0 auto;padding:28px 20px 64px}h1{font-size:clamp(26
 .lkt{border-collapse:collapse;width:100%;font-size:15px}.lkt th,.lkt td{border:1px solid #d5d9ea;padding:7px 9px;text-align:left;vertical-align:top}.lkt th{background:var(--soft)}
 .lkv{font-size:14px;border:1px dashed #9aa1bd;border-radius:10px;padding:10px;background:var(--soft)}.lkv div{display:grid;grid-template-columns:76px 1fr 34px;gap:6px;align-items:center;margin:3px 0}.lkv i{display:block;height:8px;border-radius:4px;background:#dfe3f1;position:relative;overflow:hidden}.lkv i b{position:absolute;top:0;bottom:0;background:#c93a66}.lkv span:last-child{text-align:right;font-variant-numeric:tabular-nums}</style>
 <div class="chips" style="margin-bottom:6px"><button id="demo" aria-pressed="false">시범 보기</button><button id="linkCam">내 카메라로 잇기</button></div>
-<div class="chips" id="lkWho" style="margin-bottom:6px"></div><div class="chips" id="lkDev"></div>
+<div class="chips" id="lkDev"></div>
 <div class="lk"><figure><svg id="lkP" viewBox="0 0 300 300" role="img" aria-label="카메라 앞에 앉은 사람"></svg><figcaption id="lkCapP"></figcaption></figure>
 <div class="lkv" id="lkV" aria-label="카메라가 읽은 얼굴 값"></div>
 <figure><canvas id="lkC" width="600" height="600" aria-label="얼굴 값으로 움직인 캐릭터"></canvas><figcaption>보는 사람에게 보이는 화면</figcaption></figure></div>
@@ -300,8 +300,7 @@ $('trkFlip').onclick=()=>{TRK.flip=-TRK.flip;$('trkFlip').setAttribute('aria-pre
 
 // 카메라와 잇기: 왼쪽 사람(실루엣) → 얼굴 값 → 오른쪽 캐릭터. 시범은 카메라 없이 정해 둔 얼굴 값을 흘려 보낸다.
 const LK={who:'X1',dev:'web',t0:0,said:''};
-const LKW={X1:['캐릭터5(X1)','#2b3050'],X2:['캐릭터6(X2)','#3d2f55'],X3:['캐릭터7(X3)','#24404a']};
-group('lkWho',Object.entries(LKW).map(([k,v])=>[k,v[0]]),()=>LK.who,v=>{LK.who=v;linkBuild()});
+const LKW={X1:['캐릭터5(X1)','#2b3050']};
 group('lkDev',[['web','웹캠 앞에 앉음'],['phone','폰을 들고 봄']],()=>LK.dev,v=>{LK.dev=v;linkBuild()});
 function linkBuild(){const c=LKW[LK.who][1],ph=LK.dev==='phone';
   $('lkP').innerHTML='<rect width="300" height="300" fill="#f6f7fb"/><path d="M70 300c0-70 35-100 80-100s80 30 80 100z" fill="'+c+'"/>'
