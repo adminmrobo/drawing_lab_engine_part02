@@ -1,6 +1,6 @@
 """GPT가 그린 겹 그림(L1 몸, L2 옷, L3 완성, L4 머리카락만)과 얼굴 그림(눈 감음, 입 두 가지)을 투명 배경 2D 파츠로 나눈다.
 python3 -I build/cut2d.py <겹 그림 폴더> <얼굴 그림 폴더> <파츠를 둘 폴더> <이름> [이름 …]
-파츠: hair_back(머리카락 전체, 몸 뒤), body, shorts, tee, hair_front(완성 그림에서 머리카락이 보이는 자리), face_eyes_closed, face_mouth_small, face_mouth_wide
+파츠: hair_back(머리카락 전체, 몸 뒤), body, shorts, tee, hair_front(완성 그림 L3에서 머리카락이 보이는 자리를 그대로 자른 것), face_eyes_closed, face_mouth_small, face_mouth_wide
 쌓는 순서: hair_back → body → face_* → shorts → tee → hair_front. 모두 1024×1536."""
 import sys,os,json
 import numpy as np
@@ -31,9 +31,12 @@ def run(ldir,fdir,odir,who):
         for c in(1,2,3):
             m=ND.binary_opening(cls==c,iterations=2);cls[(cls==c)&~m]=0
         un=f2&(cls==0);_,idx=ND.distance_transform_edt(cls==0,return_indices=True);cls[un]=cls[idx[0],idx[1]][un];mt=big(cls==2);ms=big(cls==3)
-        d32=np.abs(L3.astype(int)-L2.astype(int)).sum(2);vis=clean(ND.binary_opening((d32>60)|(f3&~f2),iterations=2));hf=f4&ND.binary_dilation(vis,iterations=3)
+        # 앞머리: 완성 그림(L3)에서 옷 입은 그림(L2)과 달라진 자리 = 머리카락이 보이는 자리. 그림도 L3에서 가져와 팔·옷과 어긋나지 않게 한다
+        d32=np.abs(L3.astype(int)-L2.astype(int)).sum(2);vis=ND.binary_opening((d32>45)|(f3&~f2),iterations=3);lab,n=ND.label(vis);sz=np.array(ND.sum(vis,lab,range(1,n+1))) if n else np.array([])
+        vis=np.isin(lab,[i+1 for i,s_ in enumerate(sz) if s_>=1200]);vis=ND.binary_closing(vis,iterations=4);lab,n=ND.label(~vis);sz=ND.sum(~vis,lab,range(1,n+1));vis|=np.isin(lab,[i+1 for i,s_ in enumerate(sz) if s_<2500])
+        hf=ND.binary_dilation(vis,iterations=2)&f3;hfa=np.array(Image.fromarray((hf*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2)))
         d=f'{odir}/{who}_{a}';os.makedirs(d,exist_ok=True)
-        for nm,(img,m) in dict(hair_back=(L4,f4),body=(L1,f1),shorts=(L2,ms),tee=(L2,mt),hair_front=(L4,hf)).items():save(img,m,f'{d}/{nm}.webp')
+        for nm,(img,m) in dict(hair_back=(L4,f4),body=(L1,f1),shorts=(L2,ms),tee=(L2,mt),hair_front=(L3,hfa)).items():save(img,m,f'{d}/{nm}.webp')
         stack=f1|ms|mt|f4;P=dict(size=[1024,1536],order=['hair_back','body','face_*','shorts','tee','hair_front'],restack_overlap=round(float((stack&f3).sum()/(stack|f3).sum()),3),face={})
         B=L1.astype(int);ys=np.where(f1)[0];top=ys.min();hy1=top+int((ys.max()-top)*.16);hx=np.where(f1[top:hy1].any(0))[0];box=(max(hx.min()-10,0),max(top-10,0),hx.max()+10,hy1+10);bh=box[3]-box[1]
         for k,nm,y0,y1,er,mn in(('E1_closed','eyes_closed',.30,.62,3,25),('M1_open_small','mouth_small',.52,.80,7,60),('M2_open_wide','mouth_wide',.52,.80,7,60)):
