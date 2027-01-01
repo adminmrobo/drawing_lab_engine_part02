@@ -2,7 +2,7 @@
 python3 build/rehair.py moa sia   (처음 한 번은 원본을 build/orig_<이름>_hair.npz로 보관해 여러 번 다시 돌릴 수 있게 한다)"""
 import numpy as np,os,sys
 HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HERE);import rehead,hair2
-AX=-1.2
+AX=-1.2;FLARE=dict(sia=.42,moa=.22)   # 참고 시트처럼 아래로 갈수록 퍼지는 정도
 def smooth(p,t,it=55):
     """옛 덩어리의 계단 모양을 고른다(이웃 평균으로 당겼다가 조금 되밀기를 되풀이해 부피는 지킨다)."""
     from scipy.sparse import coo_matrix
@@ -22,7 +22,7 @@ def back(P,who,nb=30):
         yend=y0+ys.min()+1.5+3.*((k*7)%5)/4;ytop=y0+np.nonzero(R.max(1)>0)[0].max()-.1;m=44;q=np.linspace(0,1,m);Y=ytop+(yend-ytop)*q**1.25;C=[];Wd=[]
         for j in range(m):
             tj=t0+wave*np.sin((150-Y[j])*.42+k*1.7)*np.clip((150-Y[j])/20,0,1);a=(tj+np.pi)/(2*np.pi)*NT-.5;c0=int(np.floor(a))%NT;f=a-np.floor(a);yk=min(Y[j],ytop-3.);yy=int(np.clip(yk-y0,0,ny-1))
-            r0,r1=R[yy,c0],R[yy,(c0+1)%NT];rr=(r0*(1-f)+r1*f) if r0>0 and r1>0 else max(r0,r1);rr=rr*np.sqrt(max(0.,1-((Y[j]-yk)/3.05)**2));rr=max(rr,.15)+(.32+.22*(k%2))*np.clip((ytop-Y[j])/2.5,.15,1)
+            r0,r1=R[yy,c0],R[yy,(c0+1)%NT];rr=(r0*(1-f)+r1*f) if r0>0 and r1>0 else max(r0,r1);rr=rr*np.sqrt(max(0.,1-((Y[j]-yk)/3.05)**2))*(1+FLARE.get(who,0)*np.clip((142-Y[j])/45,0,1)**1.3);rr=max(rr,.15)+(.32+.22*(k%2))*np.clip((ytop-Y[j])/2.5,.15,1)
             C.append((rr*np.sin(tj),Y[j],AX+rr*np.cos(tj)));Wd.append(rr*(1.40*np.pi/nb)*1.55)
         C=np.array(C);Cs=C.copy()
         for _ in range(6):Cs[1:-1]=(Cs[:-2]+2*Cs[1:-1]+Cs[2:])/4   # 겉면의 울퉁불퉁함을 고른다

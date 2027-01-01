@@ -66,20 +66,20 @@ def haru_locks(long=True):
                             ([(9.*s,150,1.8),(9.8*s,141,2.6),(9.8*s,132,4.3),(9.9*s,end+9,11.8 if long else 5.4)],2.5,1,-.2*s)):
             C,_=dense(pts,[],26);t=np.linspace(0,1,26);L.append((C,lock_w(t,w,.7,.35,1.3),nv,dict(ridge=rg,arch=.2,thick=1.0)))
     for s in(-1,1):   # 번: 꼭대기에서 머리 쪽으로 감기는 띠 8개
-        bc=np.array((11.5*s,155.8,-2.4));A=np.array((.9*s,.2,.45));A/=np.linalg.norm(A);U=np.cross(A,(0,1,.3));U/=np.linalg.norm(U);Vv=np.cross(A,U);q=np.linspace(0,1,20)
+        bc=np.array((11.2*s,157.2,-2.2));A=np.array((.9*s,.2,.45));A/=np.linalg.norm(A);U=np.cross(A,(0,1,.3));U/=np.linalg.norm(U);Vv=np.cross(A,U);q=np.linspace(0,1,20)
         for k in range(8):
-            a=k*np.pi/4+2.5*q*s;ph=.22+1.8*q;C=bc+3.95*(np.outer(np.cos(ph),A)+np.outer(np.sin(ph)*np.cos(a),U)+np.outer(np.sin(ph)*np.sin(a),Vv))
-            L.append((C,2.7*np.sin(np.pi*(.07+.86*q))**.7+.05,0,dict(ridge=.3*s,arch=.2,thick=.5,nfun=(lambda b:(lambda p:(p-b)/(np.linalg.norm(p-b)+1e-9)))(bc))))
+            a=k*np.pi/4+2.5*q*s;ph=.22+1.8*q;C=bc+4.4*(np.outer(np.cos(ph),A)+np.outer(np.sin(ph)*np.cos(a),U)+np.outer(np.sin(ph)*np.sin(a),Vv))
+            L.append((C,3.0*np.sin(np.pi*(.07+.86*q))**.7+.05,0,dict(ridge=.3*s,arch=.2,thick=.5,nfun=(lambda b:(lambda p:(p-b)/(np.linalg.norm(p-b)+1e-9)))(bc))))
     if long:
         rng=np.random.RandomState(4);n=19
         for lay in(0,1):   # 0 안쪽(남색), 1 바깥(분홍)
             for i in range(n if lay else 10):
-                u=(i/((n if lay else 10)-1)-.5)*2;w=abs(u);x0=8.2*u;x1=(12.5+3.5*w)*u;e=78+13*w**1.5+rng.uniform(-3,3);z0=-9.6*np.sqrt(max(.05,1-(u*.92)**2))-.6;zb=-11.6+3.4*w*w;j=rng.uniform(-1.1,1.1);zb+=.6*(-1)**i;z0+=.35*(-1)**i
+                u=(i/((n if lay else 10)-1)-.5)*2;w=abs(u);x0=8.2*u;x1=(15.5+3.5*w)*u;e=78+13*w**1.5+rng.uniform(-3,3);z0=-9.6*np.sqrt(max(.05,1-(u*.92)**2))-.6;zb=-11.6+3.4*w*w;j=rng.uniform(-1.1,1.1);zb+=.6*(-1)**i;z0+=.35*(-1)**i
                 k=1. if lay else .84;dz=0 if lay else 1.5;ee=e if lay else e+rng.uniform(2,9)
                 lf=.3+.24*(i%2);top=[tuple(shell(np.pi-1.45*u*q2,yy,lf)) for yy,q2 in((158.6,.55),(154.5,.85),(148.5,1.))] if lay else [(x0*.88*k,149,z0*.9*k)]   # 안쪽 겹은 바깥 겹 밑에서 시작한다
                 pts=top+[(x0*1.08*k,141,(z0-.4)*k+dz*.3),(x0*1.15*k+j*.3,130,((z0+zb)/2-.8)*k+dz),((x1*.86+j)*k,115,(zb-.4)*k+dz),((x1+j*.4)*k,100,(zb-.6)*k+dz),((x1*1.02-j)*k,ee+7,(zb-.2)*k+dz),((x1*.97-1.6*u)*k,ee,(zb+.8)*k+dz)]
                 C,_=dense(pts,[],34);t=np.linspace(0,1,34);wd=4.6 if lay else 5.4
-                nv=1 if (not lay or i in(0,9,18)) else 0
+                nv=1 if (not lay or i in(0,7,8,13,18)) else 0   # 참고 시트의 뒷모습: 가운데 왼쪽의 넓은 남색 줄과 가는 줄
                 L.append((C,lock_w(t,wd,.8,.55,1.6),nv,dict(ridge=.35*(-1)**i,arch=.1,thick=.4)))
     return L
 def front_locks(who):
