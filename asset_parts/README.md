@@ -15,7 +15,7 @@
 ## 파츠 이름 (L·R은 캐릭터 기준 왼쪽·오른쪽)
 | 묶음 | 이름 |
 |---|---|
-| 얼굴 | face, eye_L/R, ear_L/R(3D만. 2D 귀는 face에 들어 있음), neck(2D만. 3D는 torso에 들어 있음) |
+| 얼굴 | face, eye_L/R, ear_L/R(3D. 2D 귀는 앞 그림에서는 face에 들어 있고, 시아 뒤 그림만 ear로 따로 있음), neck(2D만. 3D는 torso에 들어 있음) |
 | 머리카락 | hair_front, hair_side_L/R, hair_back, hair_base(3D만), 하루는 hair_bun_L/R · hair_ahoge |
 | 장식 | 모아 ribbon_L · headband(프릴 머리띠), 시아 earring_L/R, 작화선생 pencil_L |
 | 몸 | torso(3D만), upperarm, forearm, hand, thigh, shin, foot 각각 _L/R |
