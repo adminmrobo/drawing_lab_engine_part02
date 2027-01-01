@@ -1,0 +1,7 @@
+<canvas id=c></canvas><script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type=module>import * as T from 'three';import{GLTFLoader}from'three/addons/loaders/GLTFLoader.js';
+const r=new T.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});
+window.go=async(n,ex,yaw,W,H,hide,span,cy)=>{r.setSize(W,H);const s=new T.Scene();s.background=new T.Color('#fff');s.add(new T.HemisphereLight('#fff','#dcd6dc',2.4));const d=new T.DirectionalLight('#fff',1.5);d.position.set(1,2,3);s.add(d);
+const g=(await new GLTFLoader().loadAsync('/out/asset_parts/'+n+'/'+n+'_parts.glb')).scene;s.add(g);g.updateMatrixWorld(true);const E=window.EX||{};
+g.traverse(o=>{if(!o.isMesh)return;const k=o.name in E?o.name:o.parent.name;o.userData.k=k;if(hide.includes(k)||hide.includes(o.name))o.visible=false;const v=(E[o.name]||E[o.parent.name]);if(ex&&v){const p=new T.Vector3();o.getWorldPosition(p);p.add(new T.Vector3(...v));o.parent.worldToLocal(p);o.position.copy(p)}});
+const a=W/H,h=span/2,q=new T.OrthographicCamera(-h*a,h*a,h,-h,.01,50),y=yaw*Math.PI/180;q.position.set(Math.sin(y)*8,cy,Math.cos(y)*8);q.lookAt(0,cy,0);r.render(s,q);return 1};window.ok=1</script>
