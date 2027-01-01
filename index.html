@@ -53,7 +53,7 @@ main{max-width:1240px;margin:0 auto;padding:28px 20px 64px}h1{font-size:clamp(26
 <div class="chips" id="eyes"></div><div class="chips" id="mouth" style="margin-top:6px"></div></div>
 <div class="row"><h3>동작 보기</h3><div class="chips">
 <button id="talk" aria-pressed="false">말하기</button><button id="blink">지금 깜빡이기</button><button id="auto" aria-pressed="true">저절로 깜빡임</button><button id="sway" aria-pressed="true">숨쉬기와 머리 흔들림</button><button id="pause" aria-pressed="false">모두 멈춤</button></div>
-<p class="hint">말하기는 소리 없이 입 모양을 바꿉니다.</p><p class="hint" style="margin:8px 0 4px">말할 때 입 크기</p><div class="chips" id="talkSize"></div></div>
+<p class="hint">말하기는 소리 없이 입 모양을 바꿉니다. 셀카 화면에서는 숨을 쉬며 몸이 조금 기울고, 머리카락이 한 박자 늦게 따라오고, 말할 때 고개를 끄덕입니다.</p><p class="hint" style="margin:8px 0 4px">말할 때 입 크기</p><div class="chips" id="talkSize"></div></div>
 <div class="row"><h3>머리 모양</h3><div class="chips" id="hairStyle"></div>
 <p class="hint">머리 모양은 <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/hair.html">헤어스타일 가이드</a>에서 묶음마다 하나씩 골랐습니다.</p>
 <div class="chips" id="hair" style="margin-top:6px"></div></div>
@@ -192,13 +192,27 @@ function drawChar(w,a,t,alpha){
   if(S.hair)put('hair_front',br*1.2,sw);
 }
 function useSelfie(){return !!SF[S.who]&&S.ang==='v00'&&(S.shot==='bust'||S.shot==='face')}
-function drawSelfie(t,alpha){const w=S.who,m=SF[w],br=S.sway&&!S.pause?Math.sin(t*1.6)*1.5:0,sw=S.sway&&!S.pause?Math.sin(t*1.1)*0.005:0;
-  const put=(n,rot)=>{const im=simg(w,n);if(!ok(im))return false;g.save();g.globalAlpha=alpha;if(rot){g.translate(m.cx,m.neck);g.rotate(rot);g.translate(-m.cx,-m.neck)}g.drawImage(im,0,br);g.restore();return true};
-  const E=S.sx!=='B'&&m.expr[S.sx]?S.sx:null,eyes=S.blinkT>=0?1:S.eyes,mouth=S.talk?S.talkMouth:S.mouth;
-  if(S.hair)put('hair_'+S.hs+'_back',sw);
-  if(!(E&&put(E))){put('B');if(!E){if(mouth===1)put('p_mouth_small');if(mouth===2)put('p_mouth_wide');if(eyes)put(['','p_eyes_closed','p_eyes_half','p_wink'][eyes])}}
-  if(S.hair)put('hair_'+S.hs+'_front',sw);
-  if(E&&m.expr[E].fx)put(E+'_fx');
+const TR={who:'',hs:'H00',hsPrev:null,hsT:-9,sx:'B',sxPrev:null,sxT:-9,nod:0,lastMouth:0};
+function drawSelfie(t,alpha){const w=S.who,m=SF[w],live=S.sway&&!S.pause,now=performance.now()/1000;
+  // 머리 모양·표정이 바뀐 때를 적어 두고, 0.3초 동안 앞 그림을 흐리게 지우며 새 그림을 올린다
+  if(TR.who!==w){TR.who=w;TR.hs=S.hs;TR.sx=S.sx;TR.hsPrev=TR.sxPrev=null}
+  if(TR.hs!==S.hs){TR.hsPrev=TR.hs;TR.hs=S.hs;TR.hsT=now}
+  if(TR.sx!==S.sx){TR.sxPrev=TR.sx;TR.sx=S.sx;TR.sxT=now}
+  const ease=x=>x<0?0:x>1?1:x*x*(3-2*x),hf=ease((now-TR.hsT)/0.32),xf=ease((now-TR.sxT)/0.24);
+  // 살아 있는 느낌: 숨(위아래·세로 늘임), 느린 기울임, 말할 때 끄덕임, 머리카락은 한 박자 늦게 더 크게 따라온다
+  const br=live?Math.sin(t*1.6):0,lean=live?Math.sin(t*0.7)*0.011+Math.sin(t*0.31+1)*0.006:0,hl=live?Math.sin(t*0.7-0.55)*0.016+Math.sin(t*0.31+0.5)*0.008+Math.sin(t*1.6-0.8)*0.003:0;
+  const mouthNow=S.talk?S.talkMouth:S.mouth;if(S.talk&&!S.pause&&mouthNow!==TR.lastMouth&&mouthNow>0)TR.nod=1;TR.lastMouth=mouthNow;TR.nod*=0.86;
+  const pop=Math.sin(Math.PI*xf)*0.012,nod=S.sway?TR.nod:0;
+  g.save();g.translate(m.cx,1024);g.rotate(lean+nod*0.004);g.scale(1+pop,1+br*0.004+pop);g.translate(-m.cx,-1024);g.translate(0,br*2+nod*2.5);
+  const put=(n,o)=>{const im=simg(w,n);if(!ok(im))return false;o=o||{};g.save();g.globalAlpha=alpha*(o.a==null?1:o.a);if(o.rot){g.translate(m.cx,m.neck);g.rotate(o.rot);g.translate(-m.cx,-m.neck)}g.drawImage(im,0,o.dy||0);g.restore();return true};
+  const face=(sx,a)=>{const E=sx!=='B'&&m.expr[sx]?sx:null;if(E&&put(E,{a}))return E;put('B',{a});if(!E){const bt=S.blinkT,eyes=bt>=0?(bt<0.04||bt>0.12?2:1):S.eyes;if(mouthNow===1)put('p_mouth_small',{a});if(mouthNow===2)put('p_mouth_wide',{a});if(eyes)put(['','p_eyes_closed','p_eyes_half','p_wink'][eyes],{a})}return null};
+  const hair=(hs,side,a,dy)=>put('hair_'+hs+'_'+side,{a,rot:side==='back'?hl*1.25:hl,dy});
+  const old=TR.hsPrev&&hf<1&&m.hair[TR.hsPrev]?TR.hsPrev:null,drop=(1-hf)*-14;
+  if(S.hair){if(old)hair(old,'back',1-hf,0);hair(S.hs,'back',old?hf:1,old?drop:0)}
+  let E;if(TR.sxPrev!==null&&xf<1){face(TR.sxPrev,1);E=face(S.sx,xf)}else E=face(S.sx,1);
+  if(S.hair){if(old)hair(old,'front',1-hf,0);hair(S.hs,'front',old?hf:1,old?drop:0)}
+  if(E&&m.expr[E].fx)put(E+'_fx',{a:xf,dy:live?Math.sin(t*3)*2:0});
+  g.restore();
 }
 function view(){if(useSelfie()){const m=SF[S.who];let y0=0,y1=1024;if(S.shot==='face'){y0=m.top-70;y1=m.neck+40}return {k:1024/(y1-y0)*S.dist,cx:S.shot==='face'?m.cx:512,cy:(y0+y1)/2,m:{},self:true}}const m=LM[S.who+'_'+S.ang]||{top:140,feet:1408,cx:512,neck:318},H=m.feet-m.top;
   let y0=0,y1=1536,cx=512;
@@ -233,8 +247,8 @@ buildCams();
 let last=performance.now()/1000,said='',tp=0,camSaid='';
 function frame(ms){
   const now=ms/1000,dt=S.pause?0:Math.min(0.1,now-last);last=now;if(!S.pause)tp+=dt;
-  if(S.blinkT>=0){S.blinkT+=dt;if(S.blinkT>0.14)S.blinkT=-1}
-  else if(S.auto&&!S.pause){S.nextBlink-=dt;if(S.nextBlink<=0){S.blinkT=0;S.nextBlink=2.2+Math.random()*3}}
+  if(S.blinkT>=0){S.blinkT+=dt;if(S.blinkT>0.16)S.blinkT=-1}
+  else if(S.auto&&!S.pause){S.nextBlink-=dt;if(S.nextBlink<=0){S.blinkT=0;S.nextBlink=Math.random()<0.18?0.28:2.2+Math.random()*3}}
   if(S.talk&&!S.pause){S.mouthT-=dt;if(S.mouthT<=0){const r=Math.random(),wide=[0,0.08,0.3][S.talkSize],was=S.talkMouth;S.talkMouth=r<0.42?0:(r>1-wide&&was!==2)?2:1;if(S.talkMouth===was&&was===1&&Math.random()<0.5)S.talkMouth=0;S.mouthT=0.11+Math.random()*0.1}}
   if(S.fade<1)S.fade=Math.min(1,S.fade+Math.min(0.1,now-(frame.t||now))/0.22);frame.t=now;
   const v=view(),ch=v.self?1024:1536;if(cv.height!==ch){cv.height=ch;cv.style.aspectRatio=v.self?'1/1':'2/3';cv.style.maxWidth=v.self?'min(100%,78vh)':'calc(80vh*2/3)'}
