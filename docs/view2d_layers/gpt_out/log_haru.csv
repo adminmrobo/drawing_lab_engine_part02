@@ -1,0 +1,15 @@
+﻿time,key,status,seconds,tries,model,quality,size,refs,message
+2027-01-01T23:17:28+09:00,v00_haru_L1_body,ok,21,1,ChatGPT ImageGen,,1024x1536,refs/guide_haru_f0_body.png;refs/haru_face.png,actual size: 1024x1536
+2027-01-01T23:17:59+09:00,v00_haru_L2_dress,ok,31,1,ChatGPT ImageGen,,1024x1536,refs/guide_haru_f0_dress.png;out:v00_haru_L1_body;refs/haru_tee_shorts_front.png,actual size: 1024x1536
+2027-01-01T23:18:21+09:00,v00_haru_L3_all,ok,22,1,ChatGPT ImageGen,,1024x1536,refs/guide_haru_f0_all.png;out:v00_haru_L2_dress;refs/haru_tee_shorts_front.png;refs/haru_face.png,actual size: 1024x1536
+2027-01-01T23:18:40+09:00,v00_haru_L4_hair,ok,20,1,ChatGPT ImageGen,,1024x1536,out:v00_haru_L3_all,actual size: 1024x1536
+2027-01-01T23:19:01+09:00,v30_haru_L1_body,ok,21,1,ChatGPT ImageGen,,1024x1536,refs/guide_haru_q30_body.png;refs/haru_face.png,actual size: 1024x1536
+2027-01-01T23:19:41+09:00,v30_haru_L2_dress,ok,40,1,ChatGPT ImageGen,,1024x1536,refs/guide_haru_q30_dress.png;out:v30_haru_L1_body;refs/haru_tee_shorts_front.png,actual size: 1024x1536
+2027-01-01T23:20:04+09:00,v30_haru_L3_all,ok,23,1,ChatGPT ImageGen,,1024x1536,refs/guide_haru_q30_all.png;out:v30_haru_L2_dress;refs/haru_tee_shorts_front.png;refs/haru_face.png,actual size: 1024x1536
+2027-01-01T23:20:24+09:00,v30_haru_L4_hair,ok,20,1,ChatGPT ImageGen,,1024x1536,out:v30_haru_L3_all,actual size: 1024x1536
+2027-01-01T23:20:53+09:00,v00_haru_E1_closed,ok,16,1,ChatGPT ImageGen,,1024x1536,out:v00_haru_L1_body,actual size: 1024x1536
+2027-01-01T23:21:20+09:00,v00_haru_M1_open_small,ok,27,1,ChatGPT ImageGen,,1024x1536,out:v00_haru_L1_body,actual size: 1024x1536
+2027-01-01T23:21:36+09:00,v00_haru_M2_open_wide,ok,16,1,ChatGPT ImageGen,,1024x1536,out:v00_haru_L1_body,actual size: 1024x1536
+2027-01-01T23:21:49+09:00,v30_haru_E1_closed,ok,14,1,ChatGPT ImageGen,,1024x1536,out:v30_haru_L1_body,actual size: 1024x1536
+2027-01-01T23:22:15+09:00,v30_haru_M1_open_small,ok,25,1,ChatGPT ImageGen,,1024x1536,out:v30_haru_L1_body,actual size: 1024x1536
+2027-01-01T23:22:32+09:00,v30_haru_M2_open_wide,ok,18,1,ChatGPT ImageGen,,1024x1536,out:v30_haru_L1_body,actual size: 1024x1536

@@ -1,0 +1,1 @@
+{"size": [1024, 1536], "order": ["hair_back", "body", "face_*", "shorts", "tee", "hair_front"], "restack_overlap": 0.977, "face": {"eyes_closed": {"pieces": 2, "outline_overlap": 0.995}, "mouth_small": {"pieces": 3, "outline_overlap": 0.992}, "mouth_wide": {"pieces": 3, "outline_overlap": 0.995}}}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>캐릭터 엔진 2부 · 2D 파츠 움직여 보기</title>
-<meta name="claude:search" content="캐릭터 엔진 2부 버튜버 특집의 2D 파츠 시험 화면. 세 캐릭터의 그림 파츠(뒷머리, 몸, 옷, 앞머리, 눈, 입)를 겹쳐 깜빡임, 말하기, 숨쉬기, 정면과 30도 바꾸기, 옷 벗기고 입히기를 해 본다. 흰 바탕의 캔버스와 단추 줄로 된 한 화면짜리 도구.">
+<meta name="claude:search" content="캐릭터 엔진 2부 버튜버 특집의 2D 파츠 시험 화면. 네 캐릭터의 그림 파츠(뒷머리, 몸, 옷, 앞머리, 눈, 입)를 겹쳐 깜빡임, 말하기, 숨쉬기, 정면과 30도 바꾸기, 옷 벗기고 입히기를 해 본다. 흰 바탕의 캔버스와 단추 줄로 된 한 화면짜리 도구.">
 <style>
 :root{--ink:#22242c;--sub:#676b7a;--line:#d9dbe4;--on:#2f6fed;--bg:#fff}
 *{box-sizing:border-box}
@@ -47,9 +47,9 @@ button[aria-pressed="true"]{border-color:var(--on);color:var(--on);font-weight:6
 </div>
 </main>
 <script>
-const WHO=[['moa','캐릭터2'],['sia','캐릭터3'],['teacher','캐릭터4']],ANG=[['v00','정면'],['v30','30도']],ZOOM=[['full','전신'],['bust','상반신']];
+const WHO=[['haru','캐릭터1'],['moa','캐릭터2'],['sia','캐릭터3'],['teacher','캐릭터4']],ANG=[['v00','정면'],['v30','30도']],ZOOM=[['full','전신'],['bust','상반신']];
 const PARTS=['hair_back','body','face_eyes_closed','face_mouth_small','face_mouth_wide','shorts','tee','hair_front'];
-const S={who:'moa',ang:'v00',zoom:'bust',talk:false,auto:true,sway:true,tee:true,shorts:true,hair:true,blinkT:-1,nextBlink:1.5,mouth:0,mouthT:0,fade:1,prev:null};
+const S={who:'haru',ang:'v00',zoom:'bust',talk:false,auto:true,sway:true,tee:true,shorts:true,hair:true,blinkT:-1,nextBlink:1.5,mouth:0,mouthT:0,fade:1,prev:null};
 const IMG={},cv=document.getElementById('cv'),g=cv.getContext('2d'),st=document.getElementById('state');
 let loaded=0,total=WHO.length*ANG.length*PARTS.length,failed=0;
 function key(w,a,p){return w+'_'+a+'/'+p}
