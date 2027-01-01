@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>캐릭터 엔진 2부 · 2D 파츠 움직여 보기</title>
+<meta name="claude:search" content="캐릭터 엔진 2부 버튜버 특집의 2D 파츠 시험 화면. 세 캐릭터의 그림 파츠(뒷머리, 몸, 옷, 앞머리, 눈, 입)를 겹쳐 깜빡임, 말하기, 숨쉬기, 정면과 30도 바꾸기, 옷 벗기고 입히기를 해 본다. 흰 바탕의 캔버스와 단추 줄로 된 한 화면짜리 도구.">
+<style>
+:root{--ink:#22242c;--sub:#676b7a;--line:#d9dbe4;--on:#2f6fed;--bg:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+main{max-width:980px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:4px 0 2px}
+p{margin:4px 0;color:var(--sub)}
+.wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start;margin-top:12px}
+canvas{width:min(100%,440px);aspect-ratio:2/3;border:1px solid var(--line);border-radius:10px;background:#fff;touch-action:manipulation}
+.side{flex:1;min-width:260px}
+.row{margin:0 0 12px}
+.row b{display:block;font-size:13px;color:var(--sub);margin-bottom:4px}
+button{font:inherit;padding:7px 12px;margin:0 6px 6px 0;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer}
+button[aria-pressed="true"]{border-color:var(--on);color:var(--on);font-weight:600}
+#state{font-size:13px;color:var(--sub);border-top:1px solid var(--line);padding-top:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>2D 파츠 움직여 보기</h1>
+<p>그림 파츠를 겹쳐서 움직입니다. 눈과 입은 따로 자른 조각을 얹은 것입니다.</p>
+<div class="wrap">
+<canvas id="cv" width="1024" height="1536" aria-label="캐릭터 화면"></canvas>
+<div class="side">
+<div class="row"><b>캐릭터</b><span id="who"></span></div>
+<div class="row"><b>각도</b><span id="ang"></span></div>
+<div class="row"><b>보기</b><span id="zoom"></span></div>
+<div class="row"><b>움직임</b>
+<button id="talk" aria-pressed="false">말하기</button>
+<button id="blink">지금 깜빡이기</button>
+<button id="auto" aria-pressed="true">저절로 깜빡임</button>
+<button id="sway" aria-pressed="true">숨쉬기와 머리 흔들림</button></div>
+<div class="row"><b>옷</b>
+<button id="tee" aria-pressed="true">티셔츠</button>
+<button id="shorts" aria-pressed="true">반바지</button>
+<button id="hair" aria-pressed="true">머리카락</button></div>
+<div id="state">그림을 불러오는 중입니다.</div>
+</div>
+</div>
+</main>
+<script>
+const WHO=[['moa','캐릭터2'],['sia','캐릭터3'],['teacher','캐릭터4']],ANG=[['v00','정면'],['v30','30도']],ZOOM=[['full','전신'],['bust','상반신']];
+const PARTS=['hair_back','body','face_eyes_closed','face_mouth_small','face_mouth_wide','shorts','tee','hair_front'];
+const S={who:'moa',ang:'v00',zoom:'bust',talk:false,auto:true,sway:true,tee:true,shorts:true,hair:true,blinkT:-1,nextBlink:1.5,mouth:0,mouthT:0,fade:1,prev:null};
+const IMG={},cv=document.getElementById('cv'),g=cv.getContext('2d'),st=document.getElementById('state');
+let loaded=0,total=WHO.length*ANG.length*PARTS.length,failed=0;
+function key(w,a,p){return w+'_'+a+'/'+p}
+for(const [w] of WHO)for(const [a] of ANG)for(const p of PARTS){const im=new Image();im.onload=()=>{loaded++;note()};im.onerror=()=>{failed++;note()};im.src='docs/view2d_layers/parts/'+w+'_'+a+'/'+p+'.webp';IMG[key(w,a,p)]=im}
+function note(){if(loaded+failed<total)st.textContent='그림을 불러오는 중입니다. '+(loaded+failed)+' / '+total;else st.textContent=failed?('그림 '+failed+'장을 불러오지 못했습니다.'):describe()}
+function describe(){const m=['입 다묾','입 조금 벌림','입 크게 벌림'][S.mouth];return '지금: '+(S.blinkT>=0?'눈 감음':'눈 뜸')+', '+m+'. 겹친 순서는 뒷머리 → 몸 → 눈·입 → 반바지 → 티셔츠 → 앞머리.'}
+function group(id,list,prop){const el=document.getElementById(id);for(const [v,label] of list){const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',S[prop]===v);b.onclick=()=>{if(S[prop]===v)return;if(prop!=='zoom'){S.prev={who:S.who,ang:S.ang};S.fade=0}S[prop]=v;[...el.children].forEach(c=>c.setAttribute('aria-pressed',c===b))};el.appendChild(b)}}
+group('who',WHO,'who');group('ang',ANG,'ang');group('zoom',ZOOM,'zoom');
+for(const id of['talk','auto','sway','tee','shorts','hair']){const b=document.getElementById(id);b.onclick=()=>{S[id]=!S[id];b.setAttribute('aria-pressed',S[id]);if(id==='talk'&&!S.talk)S.mouth=0}}
+document.getElementById('blink').onclick=()=>{S.blinkT=0};
+function ok(im){return im&&im.complete&&im.naturalWidth>0}
+function drawChar(w,a,t,alpha){
+  const br=S.sway?Math.sin(t*1.6):0,sw=S.sway?Math.sin(t*1.1)*0.006:0;
+  const put=(p,dy,rot)=>{const im=IMG[key(w,a,p)];if(!ok(im))return;g.save();g.globalAlpha=alpha;if(rot){g.translate(512,250);g.rotate(rot);g.translate(-512,-250)}g.drawImage(im,0,dy||0);g.restore()};
+  if(S.hair)put('hair_back',br*1.2,sw*1.4);
+  put('body',br*1.2);
+  if(S.blinkT>=0)put('face_eyes_closed',br*1.2);
+  if(S.mouth===1)put('face_mouth_small',br*1.2);
+  if(S.mouth===2)put('face_mouth_wide',br*1.2);
+  if(S.shorts)put('shorts',br*0.6);
+  if(S.tee)put('tee',br*1.8);
+  if(S.hair)put('hair_front',br*1.2,sw);
+}
+let last=performance.now()/1000,said='';
+function frame(ms){
+  const t=ms/1000,dt=Math.min(0.1,t-last);last=t;
+  if(S.blinkT>=0){S.blinkT+=dt;if(S.blinkT>0.14)S.blinkT=-1}
+  else if(S.auto){S.nextBlink-=dt;if(S.nextBlink<=0){S.blinkT=0;S.nextBlink=2.2+Math.random()*3}}
+  if(S.talk){S.mouthT-=dt;if(S.mouthT<=0){const r=Math.random();S.mouth=r<0.3?0:r<0.68?1:2;S.mouthT=0.09+Math.random()*0.1}}
+  if(S.fade<1)S.fade=Math.min(1,S.fade+dt/0.22);
+  g.setTransform(1,0,0,1,0,0);g.fillStyle='#fff';g.fillRect(0,0,1024,1536);
+  if(S.zoom==='bust'){const k=2.35;g.setTransform(k,0,0,k,512-512*k,-120*k+60)}
+  if(S.fade<1&&S.prev)drawChar(S.prev.who,S.prev.ang,t,1-S.fade);
+  drawChar(S.who,S.ang,t,S.fade);
+  if(loaded+failed>=total&&!failed){const d=describe();if(d!==said){said=d;st.textContent=d}}
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
