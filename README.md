@@ -7,7 +7,7 @@
 > 작업 과정은 [`docs/vtuber_log.md`](docs/vtuber_log.md)에 차례대로 적혀 있습니다. 아래 본문과 다른 언어 문서, 페이지 안의 글은 아직 1부에서 가져온 그대로라서 2부에 맞게 다시 써야 합니다.
 
 
-**한국어** · [English](README.en.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [Oʻzbekcha](README.uz.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md)
+공개 페이지: https://adminmrobo.github.io/drawing_lab_engine_part02/ (첫 화면은 2D 파츠 화면, 3D 밑그림 도구는 `engine3d.html`)
 
 글: 안상선 ((주)M-Robo 대표)
 
