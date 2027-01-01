@@ -1,0 +1,22 @@
+time,key,status,seconds,tries,model,quality,size,refs,message
+2027-01-02 03:13:49,lc_haru_y60_B,ok,54.6,1,qwen-2.1,high-steps25-x1,1024x1024,refs/guide_haru_y60.png;refs/front_sf_haru_B.png,seed 933451639
+2027-01-02 03:14:52,lc_haru_y60_E01_joy,ok,63.5,1,qwen-2.1,high-steps25-x1,1024x1024,out:lc_haru_y60_B;refs/front_sf_haru_E01_joy.png,seed 1583703812
+2027-01-02 03:15:44,lc_haru_y60_E24_shock,ok,51.6,1,qwen-2.1,high-steps25-x1,1024x1024,out:lc_haru_y60_B;refs/front_sf_haru_E24_shock.png,seed 282934702
+2027-01-02 03:16:35,lc_haru_y60_P1_eyes_closed,ok,51.6,1,qwen-2.1,high-steps25-x1,1024x1024,out:lc_haru_y60_B;refs/front_sf_haru_P1_eyes_closed.png,seed 882449799
+2027-01-02 03:17:33,lc_haru_y60_H00_full,ok,57.6,1,qwen-2.1,high-steps25-x1,1024x1024,out:lc_haru_y60_B;refs/front_sf_haru_H00_full.png,seed 447963653
+2027-01-02 03:18:09,lc_haru_y60_H00_only,ok,36.2,1,qwen-2.1,high-steps25-x1,1024x1024,out:lc_haru_y60_H00_full,seed 202702819
+2027-01-02 03:19:04,lc_haru_y60_H29_full,ok,54.6,1,qwen-2.1,high-steps25-x1,1024x1024,out:lc_haru_y60_B;refs/front_sf_haru_H29_full.png,seed 129992418
+2027-01-02 03:19:40,lc_haru_y60_H29_only,ok,36.2,1,qwen-2.1,high-steps25-x1,1024x1024,out:lc_haru_y60_H29_full,seed 140567164
+2027-01-02 03:20:34,lc_haru_y90_B,ok,54.1,1,qwen-2.1,high-steps25-x1,1024x1024,refs/guide_haru_y90.png;refs/front_sf_haru_B.png,seed 1733834389
+2027-01-02 03:21:28,lc_haru_y90_E01_joy,ok,54.3,1,qwen-2.1,high-steps25-x1,1024x1024,out:lc_haru_y90_B;refs/front_sf_haru_E01_joy.png,seed 1302598918
+2027-01-02 03:22:23,lc_haru_y90_E24_shock,ok,54.4,1,qwen-2.1,high-steps25-x1,1024x1024,out:lc_haru_y90_B;refs/front_sf_haru_E24_shock.png,seed 707463225
+2027-01-02 03:23:16,lc_haru_y90_P1_eyes_closed,ok,53.0,1,qwen-2.1,high-steps25-x1,1024x1024,out:lc_haru_y90_B;refs/front_sf_haru_P1_eyes_closed.png,seed 23665056
+2027-01-02 03:24:09,lc_haru_y90_H00_full,ok,53.2,1,qwen-2.1,high-steps25-x1,1024x1024,out:lc_haru_y90_B;refs/front_sf_haru_H00_full.png,seed 280976233
+2027-01-02 03:24:54,lc_haru_y90_H00_only,ok,45.3,1,qwen-2.1,high-steps25-x1,1024x1024,out:lc_haru_y90_H00_full,seed 240841551
+2027-01-02 03:25:49,lc_haru_y90_H29_full,ok,54.4,1,qwen-2.1,high-steps25-x1,1024x1024,out:lc_haru_y90_B;refs/front_sf_haru_H29_full.png,seed 1991815740
+2027-01-02 03:26:25,lc_haru_y90_H29_only,ok,36.1,1,qwen-2.1,high-steps25-x1,1024x1024,out:lc_haru_y90_H29_full,seed 29739567
+2027-01-02 03:27:19,lc_haru_y135_B,ok,54.4,1,qwen-2.1,high-steps25-x1,1024x1024,refs/guide_haru_y135.png;refs/front_sf_haru_B.png,seed 1217058326
+2027-01-02 03:28:13,lc_haru_y135_H00_full,ok,54.4,1,qwen-2.1,high-steps25-x1,1024x1024,out:lc_haru_y135_B;refs/front_sf_haru_H00_full.png,seed 797557072
+2027-01-02 03:28:50,lc_haru_y135_H00_only,ok,36.1,1,qwen-2.1,high-steps25-x1,1024x1024,out:lc_haru_y135_H00_full,seed 865284940
+2027-01-02 03:29:44,lc_haru_y135_H29_full,ok,54.3,1,qwen-2.1,high-steps25-x1,1024x1024,out:lc_haru_y135_B;refs/front_sf_haru_H29_full.png,seed 1421918870
+2027-01-02 03:30:20,lc_haru_y135_H29_only,ok,36.2,1,qwen-2.1,high-steps25-x1,1024x1024,out:lc_haru_y135_H29_full,seed 1831754626
