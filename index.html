@@ -18,14 +18,14 @@ main{max-width:1240px;margin:0 auto;padding:28px 20px 64px}h1{font-size:clamp(26
 <body>
 <main>
 <style>.first{border:1px solid var(--line);border-radius:10px;background:var(--soft);padding:10px 16px;margin:14px 0}.first summary{font-weight:700;cursor:pointer}.first dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px}.first dt{font-weight:700;color:var(--navy)}.first dd{margin:0}</style>
-<h1>캐릭터 엔진 2부 · 버튜버 특집<br>움직이는 2D 캐릭터</h1>
+<h1>캐릭터 엔진 2부 · 버튜버 특집<br>셀카 방송 화면의 표정과 머리 모양</h1>
 <p class="by">글: 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · 제작 중</p>
-<p>인물을 고르고 표정, 카메라, 옷을 바꿔 보세요. 화면의 캐릭터는 입체 인형이 아니라 그림 조각을 겹친 것입니다. 아직 그림이 없는 항목은 <b>그림 준비 중</b>으로 적었습니다.</p>
+<p>버튜버가 셀카 카메라 앞에서 방송하는 화면입니다. 인물을 고르고 표정, 머리 모양, 카메라를 바꿔 보세요. 화면의 캐릭터는 입체 인형이 아니라 그림 조각을 겹친 것입니다. 아직 그림이 없는 항목은 <b>그림 준비 중</b>으로 적었습니다.</p>
 <details class="first" open><summary>처음 오신 분께</summary>
-<dl><dt>무엇을 하나</dt><dd>그림 조각(파츠)을 겹쳐 깜빡이고 말하는 2D 캐릭터를 움직입니다.</dd>
+<dl><dt>무엇을 하나</dt><dd>그림 조각(파츠)을 겹쳐, 셀카 방송 화면에서 깜빡이고 말하는 2D 캐릭터의 표정과 머리 모양을 바꿉니다.</dd>
 <dt>왜 하나</dt><dd>그림체는 2D 그림이 가장 잘 살립니다. 각도를 바꿀 때만 입체 인형을 밑그림으로 써서 새 그림을 만듭니다.</dd>
 <dt>어디에 쓰나</dt><dd>방송·영상·대화 화면에 세우는 캐릭터, 그림 AI에 건넬 참고 자료</dd>
-<dt>쓰는 순서</dt><dd>① 인물을 고릅니다 → ② 표정과 움직임을 정합니다 → ③ 카메라를 놓습니다 → ④ 옷과 색을 바꿉니다.</dd></dl></details>
+<dt>쓰는 순서</dt><dd>① 인물을 고릅니다 → ② 표정과 움직임을 정합니다 → ③ 머리 모양을 고릅니다 → ④ 셀카 카메라를 놓습니다.</dd></dl></details>
 
 <style>.lab{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;margin-top:18px;align-items:start}@media(max-width:940px){.lab{grid-template-columns:1fr}}
 #cv{display:block;width:100%;max-width:calc(80vh*2/3);margin:0 auto;aspect-ratio:2/3;border:1px solid var(--line);border-radius:8px;background:#fff;touch-action:manipulation}
@@ -36,7 +36,7 @@ main{max-width:1240px;margin:0 auto;padding:28px 20px 64px}h1{font-size:clamp(26
 .chips button,.one{font:inherit;font-size:15px;min-height:40px;padding:5px 12px;border:1px solid #c5cbe0;border-radius:7px;background:#fff;color:var(--ink);cursor:pointer}
 .chips button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
 .chips button:disabled{color:#9a9eb2;background:var(--soft);border-style:dashed;cursor:default}
-.soon{margin-top:6px}.soon summary{font-size:14px;color:var(--sub);cursor:pointer}
+.more{border-top:1px solid var(--line);padding:12px 0}.more>summary{font-weight:700;cursor:pointer;color:var(--navy)}.more[open]>summary{margin-bottom:10px}.soon{margin-top:6px}.soon summary{font-size:14px;color:var(--sub);cursor:pointer}
 .sl{display:grid;grid-template-columns:78px 1fr 64px;gap:8px;align-items:center;font-size:15px;margin:4px 0}.sl input{width:100%}.sl output{text-align:right;color:var(--sub);font-size:14px}
 .colors label{display:inline-flex;align-items:center;gap:6px;margin:0 14px 6px 0;font-size:15px}.colors input{width:44px;height:34px;padding:0;border:1px solid #c5cbe0;border-radius:6px;background:#fff}</style>
 <div class="lab">
@@ -46,23 +46,29 @@ main{max-width:1240px;margin:0 auto;padding:28px 20px 64px}h1{font-size:clamp(26
 </div>
 <div class="panel">
 <div class="row"><h3>인물</h3><div class="chips" id="who"></div></div>
-<div class="row"><h3>자세 고르기</h3><div class="chips" id="pose"></div>
-<details class="soon"><summary>그림 준비 중인 자세</summary><div class="chips" id="poseSoon"></div></details></div>
-<div class="row"><h3>동작 보기</h3><div class="chips">
-<button id="talk" aria-pressed="false">말하기</button><button id="blink">지금 깜빡이기</button><button id="auto" aria-pressed="true">저절로 깜빡임</button><button id="sway" aria-pressed="true">숨쉬기와 머리 흔들림</button><button id="pause" aria-pressed="false">모두 멈춤</button></div>
-<p class="hint">말하기는 소리 없이 입 모양을 바꿉니다.</p></div>
 <div class="row"><h3>표정 고르기</h3><div class="chips" id="expr"></div>
-<details class="soon"><summary>그림 준비 중인 표정</summary><div class="chips" id="exprSoon"></div></details></div>
+<details class="soon"><summary>그림 준비 중인 표정 24종 (<a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">표정 라이브러리</a> E01~E24)</summary><div class="chips" id="exprSoon"></div></details></div>
 <div class="row"><h3>하나씩 조절하기</h3>
 <p class="hint">눈과 입은 따로 자른 조각이라 서로 다른 조합으로 얹을 수 있습니다.</p>
 <div class="chips" id="eyes"></div><div class="chips" id="mouth" style="margin-top:6px"></div></div>
-<div class="row"><h3>카메라 자리</h3>
+<div class="row"><h3>동작 보기</h3><div class="chips">
+<button id="talk" aria-pressed="false">말하기</button><button id="blink">지금 깜빡이기</button><button id="auto" aria-pressed="true">저절로 깜빡임</button><button id="sway" aria-pressed="true">숨쉬기와 머리 흔들림</button><button id="pause" aria-pressed="false">모두 멈춤</button></div>
+<p class="hint">말하기는 소리 없이 입 모양을 바꿉니다.</p></div>
+<div class="row"><h3>머리 모양</h3><div class="chips" id="hairStyle"></div>
+<details class="soon"><summary>그림 준비 중인 머리 모양 (<a href="https://adminmrobo.github.io/fruitfly-lab-expressions/hair.html">헤어스타일 가이드</a>에서 고름)</summary><div class="chips" id="hairSoon"></div></details>
+<div class="chips" id="hair" style="margin-top:6px"></div></div>
+<div class="row"><h3>장식</h3><p class="hint">리본과 귀걸이는 머리카락 그림에 함께 들어 있어 따로 끄고 켤 수 없습니다. 그림 준비 중입니다.</p></div>
+<div class="row"><h3>셀카 카메라</h3>
+<div class="chips" id="selfie" style="margin-bottom:6px"></div>
 <p class="hint">옆 회전은 그림이 있는 정면과 30도 사이를 오갑니다. 15도를 넘으면 30도 그림으로 바뀝니다.</p>
 <label class="sl">옆 회전<input type="range" id="yaw" min="0" max="30" step="1" value="0"><output id="yawO">0도</output></label>
 <label class="sl">위아래<input type="range" id="pitch" min="-30" max="30" value="0" disabled><output>준비 중</output></label>
 <label class="sl">거리<input type="range" id="dist" min="100" max="300" step="5" value="100"><output id="distO">1.0배</output></label>
 <label class="sl">기울기<input type="range" id="roll" min="-20" max="20" step="1" value="0"><output id="rollO">0도</output></label></div>
 <div class="row"><h3>담는 범위</h3><div class="chips" id="shot"></div></div>
+<details class="more"><summary>전신과 옷 — 이번 편의 중심은 표정과 머리 모양이라 접어 두었습니다</summary>
+<div class="row"><h3>자세 고르기</h3><div class="chips" id="pose"></div>
+<details class="soon"><summary>그림 준비 중인 자세</summary><div class="chips" id="poseSoon"></div></details></div>
 <div class="row"><h3>바닥</h3><div class="chips" id="floor"></div></div>
 <div class="row"><h3>한 벌로 고르기</h3><div class="chips" id="preset"></div></div>
 <div class="row"><h3>상의</h3><div class="chips" id="top"></div>
@@ -71,10 +77,9 @@ main{max-width:1240px;margin:0 auto;padding:28px 20px 64px}h1{font-size:clamp(26
 <details class="soon"><summary>그림 준비 중인 하의</summary><div class="chips" id="botSoon"></div></details></div>
 <div class="row"><h3>겉옷과 신발</h3><div class="chips" id="outer"></div>
 <details class="soon"><summary>그림 준비 중인 겉옷과 신발</summary><div class="chips" id="outerSoon"></div></details></div>
-<div class="row"><h3>머리</h3><div class="chips" id="hair"></div></div>
-<div class="row"><h3>장식</h3><p class="hint">리본과 귀걸이는 머리카락 그림에 함께 들어 있어 따로 끄고 켤 수 없습니다. 그림 준비 중입니다.</p></div>
 <div class="row"><h3>색</h3><div class="colors" id="colors"></div><div class="chips"><button id="colReset">원래 색으로</button></div></div>
 <div class="row"><h3>핏과 길이</h3><p class="hint">옷의 품과 길이는 그림을 새로 그려야 바뀝니다. 그림 준비 중입니다.</p></div>
+</details>
 </div>
 </div>
 
@@ -90,6 +95,7 @@ main{max-width:1240px;margin:0 auto;padding:28px 20px 64px}h1{font-size:clamp(26
 <ul>
 <li>옆 회전은 정면과 30도 그림 두 장을 겹쳐 넘깁니다. 사이 각도, 옆모습, 뒷모습, 위아래 각도는 그림이 없습니다.</li>
 <li>거리는 그림을 키우는 것이라, 입체 인형처럼 가까이 서면 앞에 있는 손발이 커지는 변화는 없습니다.</li>
+<li>지금 표정과 머리 모양은 전신 그림에서 잘라 얼굴이 작습니다. 얼굴을 가까이 잡으면 선이 흐립니다. 셀카 크기로 새로 그린 그림으로 바꿀 예정입니다.</li>
 <li>자세는 팔을 조금 벌리고 선 자세 하나입니다. 팔과 눈썹은 따로 움직이지 않습니다.</li>
 <li>옷은 티셔츠와 반바지 한 벌입니다. 색은 화면에서 덧입힌 것이고 어두운 옷은 밝은 색으로 잘 바뀌지 않습니다.</li>
 <li>옷을 벗기면 보이는 회색 운동복은 옷을 갈아입히려고 몸 그림에 함께 그린 밑옷입니다.</li>
@@ -118,7 +124,7 @@ group('pose',[['quiet','기본 서기']],()=>'quiet',()=>{});
 chips('poseSoon',[['a','차렷'],['b','앉기'],['c','손 흔들기'],['d','팔짱'],['e','걷기'],['f','옆차기']],null,null,true);
 const EXPR=[['base','기본 얼굴',0,0],['closed','눈 감음',1,0],['small','입 조금 벌림',0,1],['wide','입 크게 벌림',0,2],['laugh','눈 감고 크게 웃음',1,2],['hum','눈 감고 입 조금',1,1]];
 group('expr',EXPR.map(e=>[e[0],e[1]]),()=>{const e=EXPR.find(e=>e[2]===S.eyes&&e[3]===S.mouth);return e?e[0]:''},v=>{const e=EXPR.find(e=>e[0]===v);S.eyes=e[2];S.mouth=e[3]});
-chips('exprSoon',[['a','슬픔'],['b','화남'],['c','놀람'],['d','부끄러움'],['e','졸림'],['f','찡그림']],null,null,true);
+chips('exprSoon',[["E01", "E01 기쁨"], ["E02", "E02 슬픔"], ["E03", "E03 분노"], ["E04", "E04 놀람"], ["E05", "E05 두려움"], ["E06", "E06 혐오"], ["E07", "E07 설명"], ["E08", "E08 안내"], ["E09", "E09 생각"], ["E10", "E10 확인"], ["E11", "E11 사과"], ["E12", "E12 응원"], ["E13", "E13 기본(중립)"], ["E14", "E14 머쓱함"], ["E15", "E15 당황"], ["E16", "E16 뿌듯함"], ["E17", "E17 졸림"], ["E18", "E18 삐짐"], ["E19", "E19 반짝눈(감동·기대)"], ["E20", "E20 식은땀"], ["E21", "E21 울먹(폭포 눈물)"], ["E22", "E22 뿔남(볼 부풀림)"], ["E23", "E23 멍(점 눈)"], ["E24", "E24 충격"]],null,null,true);
 group('eyes',[[0,'눈 뜸'],[1,'눈 감음']],()=>S.eyes,v=>{S.eyes=v});
 group('mouth',[[0,'입 다묾'],[1,'입 조금'],[2,'입 크게']],()=>S.mouth,v=>{S.mouth=v});
 group('shot',[['full','전신'],['knee','무릎 위'],['waist','허리 위'],['bust','가슴 위'],['face','얼굴']],()=>S.shot,v=>{S.shot=v});
@@ -130,6 +136,10 @@ group('bot',[['shorts','반바지'],['','벗기']],()=>S.bot,v=>{S.bot=v});
 chips('botSoon',[['a','청바지'],['b','주름치마'],['c','조거 바지'],['d','슬랙스']],null,null,true);
 group('outer',[['foot','맨발']],()=>'foot',()=>{});
 chips('outerSoon',[['a','흰 가운'],['b','코트'],['c','카디건'],['d','목도리'],['e','운동화'],['f','부츠'],['g','로퍼']],null,null,true);
+group('hairStyle',[['base','기본 머리']],()=>'base',()=>{});
+chips('hairSoon',[['H01','하프 업 컬'],['H29','하이 포니테일'],['H08','트윈 브레이드'],['H12','탑 액세서리'],['H17','풀 번'],['H21','비대칭 단발']],null,null,true);
+const SELFIE=[['front','정면 셀카',0,1,0,'bust'],['side','살짝 옆에서',30,1,0,'bust'],['close','얼굴 가까이',0,1,0,'face'],['tilt','고개 기울여',0,1,-8,'bust'],['up','상반신 넓게',0,1,0,'waist']];
+group('selfie',SELFIE.map(e=>[e[0],e[1]]),()=>{const e=SELFIE.find(e=>e[2]===S.yaw&&e[3]===S.dist&&e[4]===S.roll&&e[5]===S.shot);return e?e[0]:''},v=>{const e=SELFIE.find(e=>e[0]===v);S.yaw=e[2];S.dist=e[3];S.roll=e[4];S.shot=e[5];$('yaw').value=e[2];$('dist').value=e[3]*100;$('roll').value=e[4];turn(S.who,S.yaw>=15?'v30':'v00')});
 group('hair',[[true,'머리카락 보이기'],[false,'머리카락 숨기기']],()=>S.hair,v=>{S.hair=v==='true'||v===true});
 for(const [k,label,def] of[['tee','티셔츠','#c8c6d4'],['shorts','반바지','#60616a']]){const l=document.createElement('label'),i=document.createElement('input');i.type='color';i.value=def;i.id='c_'+k;i.oninput=()=>{S.col[k]=i.value};l.append(i,label);$('colors').appendChild(l)}
 $('colReset').onclick=()=>{S.col.tee=S.col.shorts=null;$('c_tee').value='#c8c6d4';$('c_shorts').value='#60616a'};
