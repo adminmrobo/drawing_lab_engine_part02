@@ -5,6 +5,17 @@ from dec import load
 WHO={'haru':dict(ax=9.65,kx=7.6,knee=48.5,hip=84,hem=77.8),'moa':dict(ax=6.52,kx=6.6,knee=46.6,hip=81.2,hem=75.6),'sia':dict(ax=6.4,kx=7.4,knee=46.4,hip=82,hem=77.4),'teacher':dict(ax=6.95,kx=7.5,knee=46.6,hip=82,hem=75.6)}
 def W1(y,c):
     return np.interp(y,[-50,8.5,48.5,84,131,300],[-50,8.5,c['knee'],c['hip'],131,300])
+import os as _o
+EARZ={k:v*float(_o.environ.get('EZ','1')) for k,v in dict(haru=0,moa=0,sia=-2.1,teacher=-3.2).items()}  # 옆모습 시트의 '코끝~귀 가운데 / 코끝~뒤통수' 비율에 맞춰 귀를 뒤로(cm)
+def neckfix(q):
+    """귀 아래 목 옆으로 튀어나온 면을 목 너비 안으로 부드럽게 넣는다"""
+    v=q[0].copy();x=np.abs(v[:,0]);lim=np.interp(v[:,1],[131,134,138.5,140.5,142],[9,3.6,3.5,4.1,9])+np.interp(v[:,2],[-.3,1.6],[0,5]);m=(v[:,2]<2.2)&(v[:,2]>-7)&(x>lim)&(v[:,1]>133)&(v[:,1]<141.5)
+    v[m,0]=np.sign(v[m,0])*(lim[m]+.12*np.tanh(x[m]-lim[m]));return (v,q[1],q[2])
+def tuck(v,n):
+    """귀가 물러난 만큼 귀 뒤 머리카락의 앞 가장자리도 뒤로 민다(뒤통수 끝은 그대로)"""
+    if not EARZ[n]:return v
+    v=v.copy();z=v[:,2];g=np.interp(z,[-15,-2.3,1,12],[-15,-2.3+EARZ[n]*1.35,1,12])
+    k=np.maximum(np.interp(np.abs(v[:,0]),[1.5,4],[0,1]),np.interp(v[:,1],[142,145],[1,0]))*np.interp(v[:,1],[112,134,147,150.5],[0,1,1,0]);v[:,2]=z+(g-z)*k;return v
 def comps(p,t,w):
     """같은 자리의 점을 합치고 덩어리로 나눈다"""
     m=trimesh.Trimesh(p,t,process=False);q,inv=np.unique(np.round(p*150).astype(int),axis=0,return_inverse=True);inv=inv.ravel()
@@ -74,7 +85,8 @@ def make(n):
         q0=box(0,25,bt-3,bt+8) if s0>0 else box(-25,0,bt-3,bt+8);sm=sm-cut(q0,(.22*s0,-1,0),(3*s0,bt+.1,0))
     q=tm(sm);put('shorts',[(np.array(q.vertices),np.array(q.faces),np.zeros(len(q.vertices)))])
     # 머리: 눈알 판(w=1)을 따로
-    p,w,t=D['head'];e=(w[t]>.9).all(1);put('face',comps(p,t[~e],w))
+    p,w,t=D['head'];e=(w[t]>.9).all(1);hc=comps(p,t[~e],w);ears=[q for q in hc if 1500<len(q[1])<2600 and abs(q[0][:,0].mean())>6];assert len(ears)==2
+    put('face',[neckfix(q) for q in hc if not any(q is z for z in ears)])   # 귀는 네 캐릭터 모두 따로 둔다
     for sd,s in(('L',1),('R',-1)):put('eye_'+sd,[a for a in comps(p,t[e],w) if a[0][:,0].mean()*s>0])
     H=comps(*[D['hairL'][i] for i in(0,2,1)]);g={k:[] for k in('hair_front','hair_side_L','hair_side_R','hair_back','hair_bun_L','hair_bun_R')}
     hm=man(H[0][0],H[0][1])
@@ -94,13 +106,16 @@ def make(n):
             for q in b.decompose():addm('hair_side_'+sd,q)
     for q in hm.decompose():
         if abs(q.volume())>1:addm('hair_base',q)
+    for k in('hair_back','hair_base'):g[k]=[(tuck(a[0],n),a[1],a[2]) for a in g.get(k,[])]
     for k,a in g.items():put(k,a)
-    for k,nm in(('ribbon','ribbon'),('drop','earring'),('ear','ear')):
-        if k in D:
-            a=comps(*[D[k][i] for i in(0,2,1)])
-            if k=='ribbon':put('ribbon_L',a[:1])
-            else:
-                for sd,s in(('L',1),('R',-1)):put(f'{nm}_{sd}',[q for q in a if q[0][:,0].mean()*s>0])
+    if 'ear' in D:ears=comps(*[D['ear'][i] for i in(0,2,1)])   # 시아·작화선생: 얼굴 메시의 귀와 겹쳐 있어 따로 만든 귀만 쓴다
+    sh=lambda q:(q[0]+np.array((0,0,EARZ[n])),q[1],q[2])
+    for sd,s in(('L',1),('R',-1)):
+        put('ear_'+sd,[sh(q) for q in ears if q[0][:,0].mean()*s>0])
+        if 'drop' in D:put('earring_'+sd,[sh(q) for q in comps(*[D['drop'][i] for i in(0,2,1)]) if q[0][:,0].mean()*s>0])
+    if 'ribbon' in D:put('ribbon_L',comps(*[D['ribbon'][i] for i in(0,2,1)])[:1])
+    if 'band' in D:put('headband',comps(*[D['band'][i] for i in(0,2,1)]))
+    if 'pencil' in D:put('pencil_L',[(np.c_[q[0][:,0]+1.3,q[0][:,1]+2.,-2.-(q[0][:,2]+4)*.5],q[1][:,::-1],q[2]) for q in comps(*[D['pencil'][i] for i in(0,2,1)])])   # 그림처럼 귀 위에서 뒤로 비스듬히
     return out,{k:v.tolist() for k,v in J.items()}
 if __name__=='__main__':
     for n in WHO:

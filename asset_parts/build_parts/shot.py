@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 EX={}
 for s,k in(('L',1),('R',-1)):
     EX.update({'upperarm_'+s:[.22*k,0,0],'forearm_'+s:[.34*k,-.06,0],'hand_'+s:[.44*k,-.14,0],'thigh_'+s:[.10*k,-.36,0],'shin_'+s:[.10*k,-.46,0],'foot_'+s:[.10*k,-.56,0],'eye_'+s:[.05*k,.34,.5],'hair_side_'+s:[.30*k,.50,0],'hair_bun_'+s:[.34*k,.62,0],'earring_'+s:[.16*k,.3,0],'ear_'+s:[.1*k,.32,0],'ribbon_'+s:[.16*k,.34,0]})
-EX.update(face=[0,.32,0],hair_front=[0,.62,.3],hair_base=[.62,.55,0],hair_back=[-.72,.38,0],hair_ahoge=[0,.72,0],tee=[0,.06,0],torso=[0,.0,0],shorts=[0,-.14,0])
+EX.update(headband=[0,.84,0],pencil_L=[.22,.5,0]);EX.update(face=[0,.32,0],hair_front=[0,.62,.3],hair_base=[.62,.55,0],hair_back=[-.72,.38,0],hair_ahoge=[0,.72,0],tee=[0,.06,0],torso=[0,.0,0],shorts=[0,-.14,0])
 if __name__=='__main__':
     sv=subprocess.Popen(['python3','-m','http.server','8171','--bind','127.0.0.1','-d','/home/claude'],stdout=-3,stderr=-3);time.sleep(1)
     try:

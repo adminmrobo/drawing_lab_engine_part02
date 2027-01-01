@@ -22,9 +22,9 @@
    "image_back": "2d_back/earring_R.png",
    "bbox_back": [
     300,
-    70,
+    81,
     315,
-    131
+    142
    ],
    "size_cm_back": [
     2.5,
@@ -62,9 +62,9 @@
    "image_back": "2d_back/earring_L.png",
    "bbox_back": [
     184,
-    106,
+    117,
     201,
-    131
+    142
    ],
    "size_cm_back": [
     2.8,
@@ -107,11 +107,11 @@
     -0.018
    ],
    "size_cm_3d": [
-    17.7,
+    16.0,
     28.2,
     19.0
    ],
-   "triangles": 55402,
+   "triangles": 51320,
    "closed": false,
    "status": "앞 그림 · 3D"
   },
@@ -294,11 +294,11 @@
     178,
     0,
     322,
-    381
+    392
    ],
    "size_cm_back": [
     23.5,
-    62.3
+    64.1
    ],
    "mesh": "hair_back",
    "joint": "HairBack",
@@ -314,7 +314,8 @@
    ],
    "triangles": 19360,
    "closed": true,
-   "status": "앞 그림 · 뒤 그림 · 3D"
+   "status": "앞 그림 · 뒤 그림 · 3D",
+   "note": "뒤 그림의 정수리 11줄은 로컬 라이브러리 L3345의 뒷모습으로 메움"
   },
   "tee": {
    "name_ko": "티셔츠",
@@ -332,9 +333,9 @@
    "image_back": "2d_back/tee.png",
    "bbox_back": [
     141,
-    165,
+    176,
     359,
-    428
+    439
    ],
    "size_cm_back": [
     35.6,
@@ -350,9 +351,9 @@
    "size_cm_3d": [
     43.8,
     41.5,
-    20.8
+    21.1
    ],
-   "triangles": 25422,
+   "triangles": 78200,
    "closed": true,
    "status": "앞 그림 · 뒤 그림 · 3D"
   },
@@ -372,9 +373,9 @@
    "image_back": "2d_back/shorts.png",
    "bbox_back": [
     163,
-    420,
+    431,
     340,
-    502
+    513
    ],
    "size_cm_back": [
     28.9,
@@ -388,11 +389,11 @@
     0.0
    ],
    "size_cm_3d": [
-    28.8,
+    29.0,
     21.3,
-    18.8
+    19.1
    ],
-   "triangles": 12108,
+   "triangles": 59612,
    "closed": true,
    "status": "앞 그림 · 뒤 그림 · 3D"
   },
@@ -412,9 +413,9 @@
    "image_back": "2d_back/upperarm_R.png",
    "bbox_back": [
     315,
-    272,
+    283,
     352,
-    333
+    344
    ],
    "size_cm_back": [
     6.0,
@@ -452,9 +453,9 @@
    "image_back": "2d_back/forearm_R.png",
    "bbox_back": [
     321,
-    333,
+    344,
     374,
-    461
+    472
    ],
    "size_cm_back": [
     8.7,
@@ -492,9 +493,9 @@
    "image_back": "2d_back/hand_R.png",
    "bbox_back": [
     351,
-    461,
+    472,
     383,
-    546
+    557
    ],
    "size_cm_back": [
     5.2,
@@ -532,9 +533,9 @@
    "image_back": "2d_back/thigh_R.png",
    "bbox_back": [
     253,
-    485,
+    496,
     338,
-    674
+    685
    ],
    "size_cm_back": [
     13.9,
@@ -572,9 +573,9 @@
    "image_back": "2d_back/shin_R.png",
    "bbox_back": [
     264,
-    674,
+    685,
     324,
-    920
+    931
    ],
    "size_cm_back": [
     9.8,
@@ -612,9 +613,9 @@
    "image_back": "2d_back/foot_R.png",
    "bbox_back": [
     268,
-    920,
+    931,
     325,
-    972
+    983
    ],
    "size_cm_back": [
     9.3,
@@ -652,9 +653,9 @@
    "image_back": "2d_back/upperarm_L.png",
    "bbox_back": [
     147,
-    274,
+    285,
     185,
-    333
+    344
    ],
    "size_cm_back": [
     6.2,
@@ -692,9 +693,9 @@
    "image_back": "2d_back/forearm_L.png",
    "bbox_back": [
     126,
-    333,
+    344,
     179,
-    461
+    472
    ],
    "size_cm_back": [
     8.7,
@@ -732,9 +733,9 @@
    "image_back": "2d_back/hand_L.png",
    "bbox_back": [
     118,
-    461,
+    472,
     150,
-    545
+    556
    ],
    "size_cm_back": [
     5.2,
@@ -772,9 +773,9 @@
    "image_back": "2d_back/thigh_L.png",
    "bbox_back": [
     165,
-    485,
+    496,
     249,
-    674
+    685
    ],
    "size_cm_back": [
     13.7,
@@ -812,9 +813,9 @@
    "image_back": "2d_back/shin_L.png",
    "bbox_back": [
     178,
-    674,
+    685,
     237,
-    920
+    931
    ],
    "size_cm_back": [
     9.6,
@@ -852,9 +853,9 @@
    "image_back": "2d_back/foot_L.png",
    "bbox_back": [
     179,
-    920,
+    931,
     235,
-    972
+    983
    ],
    "size_cm_back": [
     9.2,
@@ -881,9 +882,9 @@
    "image_back": "2d_back/ear.png",
    "bbox_back": [
     195,
-    93,
+    104,
     306,
-    112
+    123
    ],
    "size_cm_back": [
     18.1,
@@ -944,7 +945,8 @@
    ],
    "triangles": 2760,
    "closed": true,
-   "status": "3D"
+   "status": "3D",
+   "note": "3D는 옆모습 시트에 맞춰 2.1cm 뒤로 옮김"
   },
   "ear_R": {
    "name_ko": "귀 오른쪽",
@@ -962,9 +964,11 @@
    ],
    "triangles": 2762,
    "closed": true,
-   "status": "3D"
+   "status": "3D",
+   "note": "3D는 옆모습 시트에 맞춰 2.1cm 뒤로 옮김"
   }
  },
+ "back_pad_top_px": 11,
  "tee_filled_ratio": {
   "front": 0.06
  },
