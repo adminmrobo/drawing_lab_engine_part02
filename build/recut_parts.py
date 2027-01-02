@@ -18,7 +18,9 @@ def run(src,odir,who):
     if f5:
         lab,n=ND.label(D(load(f5[0])))
         if n:
-            sz=ND.sum(np.ones_like(lab),lab,range(1,n+1));split=int(np.where(lab==1+int(np.argmax(sz)))[0].min())-12
+            # 입은 얼굴 아래쪽에 있다: 무게중심이 머리 높이의 55%보다 아래인 덩어리 가운데 가장 큰 것(그림 전체가 조금씩 다시 그려진 묶음에서 다른 덩어리를 입으로 잡지 않게)
+            idx=range(1,n+1);sz=np.array(ND.sum(np.ones_like(lab),lab,idx));cy=np.array([c[0] for c in ND.center_of_mass(np.ones_like(lab),lab,idx)]);sz[cy<top+0.55*(lim-top)]=0
+            if sz.max()>0:split=int(np.where(lab==1+int(np.argmax(sz)))[0].min())-12
     M['mouth_top']=split;eyez=np.zeros_like(fB)
     for f in sorted(glob.glob(f'{src}/sf_{who}_P*.png')):
         k=re.search(r'_P\d_(\w+)\.png',f).group(1);A=load(f);df=D(A)

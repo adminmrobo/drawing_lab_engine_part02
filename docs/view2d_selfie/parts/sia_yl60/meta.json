@@ -1,0 +1,51 @@
+{
+ "size": [
+  1024,
+  1024
+ ],
+ "top": 60,
+ "neck": 515,
+ "cx": 510,
+ "head_w": 389,
+ "order": [
+  "hair back",
+  "body or expression",
+  "eye/mouth patch",
+  "hair front",
+  "fx"
+ ],
+ "patch": {
+  "eyes_closed": {
+   "pieces": 6,
+   "outline_overlap": 0.995
+  },
+  "eyes_half": {
+   "pieces": 6,
+   "outline_overlap": 0.997
+  },
+  "wink": {
+   "pieces": 3,
+   "outline_overlap": 0.999
+  },
+  "mouth_small": {
+   "pieces": 8,
+   "outline_overlap": 0.986
+  },
+  "mouth_wide": {
+   "pieces": 5,
+   "outline_overlap": 0.975
+  }
+ },
+ "expr": {},
+ "hair": {
+  "H00": {
+   "restack_overlap": 0.938
+  }
+ },
+ "mouth_top": 346,
+ "scalp_cover": {
+  "H00": 382
+ },
+ "local": true,
+ "usable": true
+}

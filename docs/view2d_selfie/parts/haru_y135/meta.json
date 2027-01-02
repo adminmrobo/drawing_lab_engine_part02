@@ -1,0 +1,30 @@
+{
+ "size": [
+  1024,
+  1024
+ ],
+ "top": 105,
+ "neck": 568,
+ "cx": 512,
+ "head_w": 358,
+ "order": [
+  "hair back",
+  "body or expression",
+  "eye/mouth patch",
+  "hair front",
+  "fx"
+ ],
+ "patch": {},
+ "expr": {},
+ "hair": {
+  "H00": {
+   "restack_overlap": 0.902
+  }
+ },
+ "mouth_top": null,
+ "scalp_cover": {
+  "H00": 5480
+ },
+ "local": true,
+ "usable": true
+}

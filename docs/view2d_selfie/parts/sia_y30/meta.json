@@ -1,0 +1,26 @@
+{
+ "size": [
+  1024,
+  1024
+ ],
+ "top": 95,
+ "neck": 542,
+ "cx": 509,
+ "head_w": 356,
+ "order": [
+  "hair back",
+  "body or expression",
+  "eye/mouth patch",
+  "hair front",
+  "fx"
+ ],
+ "patch": {},
+ "expr": {},
+ "hair": {},
+ "mouth_top": 296,
+ "scalp_cover": {
+  "H00": 0
+ },
+ "local": true,
+ "usable": false
+}
