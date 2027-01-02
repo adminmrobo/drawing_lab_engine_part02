@@ -79,6 +79,12 @@
   },
   "E25": {
    "rescued": true
+  },
+  "E12": {
+   "rescued": true
+  },
+  "E07": {
+   "rescued": true
   }
  },
  "hair": {
@@ -99,6 +105,9 @@
   },
   "H29": {
    "restack_overlap": 0.983
+  },
+  "H01": {
+   "restack_overlap": 0.996
   }
  },
  "mouth_top": 456,
@@ -108,7 +117,8 @@
   "H12": 2547,
   "H17": 3831,
   "H21": 2206,
-  "H29": 1995
+  "H29": 1995,
+  "H01": 0
  },
  "local": true,
  "usable": true,

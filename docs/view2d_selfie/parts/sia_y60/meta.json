@@ -67,6 +67,27 @@
   },
   "E02": {
    "rescued": true
+  },
+  "E08": {
+   "rescued": true
+  },
+  "E12": {
+   "rescued": true
+  },
+  "E20": {
+   "rescued": true
+  },
+  "E24": {
+   "rescued": true
+  },
+  "E05": {
+   "rescued": true
+  },
+  "E07": {
+   "rescued": true
+  },
+  "E21": {
+   "rescued": true
   }
  },
  "hair": {
@@ -87,6 +108,9 @@
   },
   "H21": {
    "restack_overlap": 0.997
+  },
+  "H29": {
+   "restack_overlap": 0.904
   }
  },
  "mouth_top": 411,
@@ -96,7 +120,8 @@
   "H08": 0,
   "H12": 0,
   "H17": 0,
-  "H21": 0
+  "H21": 0,
+  "H29": 1286
  },
  "local": true,
  "usable": true,

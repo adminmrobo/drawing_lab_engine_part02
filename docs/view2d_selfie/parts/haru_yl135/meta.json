@@ -31,6 +31,12 @@
   },
   "H21": {
    "restack_overlap": 0.987
+  },
+  "H01": {
+   "restack_overlap": 0.986
+  },
+  "H29": {
+   "restack_overlap": 0.988
   }
  },
  "mouth_top": null,
@@ -39,7 +45,9 @@
   "H08": 4718,
   "H12": 2015,
   "H17": 0,
-  "H21": 3633
+  "H21": 3633,
+  "H01": 0,
+  "H29": 1598
  },
  "local": true,
  "usable": true,

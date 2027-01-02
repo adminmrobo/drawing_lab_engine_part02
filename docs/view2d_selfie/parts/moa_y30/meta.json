@@ -87,6 +87,15 @@
   },
   "E25": {
    "rescued": true
+  },
+  "E12": {
+   "rescued": true
+  },
+  "E14": {
+   "rescued": true
+  },
+  "E05": {
+   "rescued": true
   }
  },
  "hair": {
@@ -124,5 +133,5 @@
  },
  "local": true,
  "usable": true,
- "scalp_trim": 53
+ "scalp_trim": 0
 }
