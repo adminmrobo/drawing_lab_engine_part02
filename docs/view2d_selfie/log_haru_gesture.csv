@@ -1,0 +1,6 @@
+﻿time,key,status,seconds,tries,model,quality,size,refs,message
+2027-01-02T09:31:22+09:00,sf_haru_G1_wave,ok,59.7,1,ChatGPT image generation,,1254x1254,refs/sf_haru_B.png,생성 완료
+2027-01-02T09:30:44+09:00,sf_haru_G2_victory,ok,21.7,1,ChatGPT image generation,,1254x1254,refs/sf_haru_B.png,생성 완료
+2027-01-02T09:31:38+09:00,sf_haru_G3_thumbs_up,ok,76.2,1,ChatGPT image generation,,1254x1254,refs/sf_haru_B.png,생성 완료
+2027-01-02T09:31:05+09:00,sf_haru_G4_point_up,ok,43.2,1,ChatGPT image generation,,1254x1254,refs/sf_haru_B.png,생성 완료
+2027-01-02T09:32:03+09:00,sf_haru_G5_fist,ok,101.1,1,ChatGPT image generation,,1254x1254,refs/sf_haru_B.png,생성 완료

@@ -180,5 +180,77 @@
   "H29": {
    "restack_overlap": 0.959
   }
+ },
+ "gesture": {
+  "G1": {
+   "slug": "wave",
+   "bbox": [
+    662,
+    379,
+    896,
+    1021
+   ],
+   "pivot": [
+    819,
+    1024
+   ],
+   "changed_elsewhere": 2776
+  },
+  "G2": {
+   "slug": "victory",
+   "bbox": [
+    694,
+    385,
+    862,
+    1021
+   ],
+   "pivot": [
+    803,
+    1024
+   ],
+   "changed_elsewhere": 2039
+  },
+  "G3": {
+   "slug": "thumbs_up",
+   "bbox": [
+    684,
+    388,
+    919,
+    1021
+   ],
+   "pivot": [
+    847,
+    1024
+   ],
+   "changed_elsewhere": 4476
+  },
+  "G4": {
+   "slug": "point_up",
+   "bbox": [
+    685,
+    404,
+    853,
+    1021
+   ],
+   "pivot": [
+    791,
+    1024
+   ],
+   "changed_elsewhere": 944
+  },
+  "G5": {
+   "slug": "fist",
+   "bbox": [
+    678,
+    436,
+    875,
+    1021
+   ],
+   "pivot": [
+    815,
+    1024
+   ],
+   "changed_elsewhere": 4148
+  }
  }
 }
