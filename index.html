@@ -56,8 +56,8 @@ main{max-width:1240px;margin:0 auto;padding:28px 20px 64px}h1{font-size:clamp(26
 <p class="hint">말하기는 소리 없이 입 모양을 바꿉니다. 셀카 화면에서는 숨을 쉬며 몸이 조금 기울고, 머리카락이 한 박자 늦게 따라오고, 말할 때 고개를 끄덕입니다.</p><p class="hint" style="margin:8px 0 4px">말할 때 입 크기</p><div class="chips" id="talkSize"></div></div>
 <div class="row"><h3>내 얼굴 따라 하기</h3>
 <div class="chips"><button id="trk" aria-pressed="false">웹캠으로 따라 하기</button><button id="trkFlip" aria-pressed="false">좌우 반대로</button></div>
-<video id="trkv" playsinline muted style="display:none;width:150px;border-radius:8px;transform:scaleX(-1);margin-top:8px" aria-label="내 웹캠 화면"></video>
-<p class="hint" id="trkNote" role="status">화상 회의의 아바타처럼, 웹캠에 비친 내 얼굴의 고개 기울임·돌림, 깜빡임, 입 벌림, 웃음을 캐릭터가 따라 합니다. 영상은 이 기기 안에서만 쓰이고 어디에도 보내지 않습니다. 얼굴 인식 모델(약 4MB)은 처음 켤 때 구글 서버에서 받습니다.</p></div>
+<video id="trkv" playsinline muted style="position:absolute;width:2px;height:2px;opacity:0;pointer-events:none" aria-hidden="true"></video>
+<p class="hint" id="trkNote" role="status">화상 회의의 아바타처럼, 웹캠에 비친 내 얼굴의 고개 기울임·돌림, 깜빡임, 입 벌림, 웃음을 캐릭터가 따라 합니다. 내 얼굴 영상은 화면에 보이지 않고, 이 기기 안에서만 쓰이며 어디에도 보내지 않습니다. 내 움직임은 아래 "카메라와 잇기"의 실루엣 X1으로 볼 수 있습니다. 얼굴 인식 모델(약 4MB)은 처음 켤 때 구글 서버에서 받습니다.</p></div>
 <div class="row"><h3>머리 모양</h3><div class="chips" id="hairStyle"></div>
 <p class="hint">머리 모양은 <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/hair.html">헤어스타일 가이드</a>에서 묶음마다 하나씩 골랐습니다.</p>
 <div class="chips" id="hair" style="margin-top:6px"></div></div>
@@ -88,8 +88,10 @@ main{max-width:1240px;margin:0 auto;padding:28px 20px 64px}h1{font-size:clamp(26
 </div>
 
 <h2 id="link">카메라와 잇기 — 사람이 캐릭터가 되는 길</h2>
+<p class="priv"><b>프라이버시를 위해</b> 카메라에 비친 여러분의 얼굴은 화면에 보여 드리지 않습니다. 여러분의 움직임, 눈 깜빡임, 입술 모양만 실루엣 X1으로 보여 드립니다. 영상은 이 기기 안에서 숫자로 바뀐 뒤 버려지고, 어디에도 보내거나 저장하지 않습니다.</p>
 <p>방송하는 사람은 웹캠이나 폰 앞에 앉아 있고, 보는 사람에게는 캐릭터만 보입니다. 아래 왼쪽이 카메라 앞의 사람, 가운데가 카메라가 읽은 얼굴 값, 오른쪽이 그 값으로 움직인 캐릭터입니다. "시범 보기"를 누르면 카메라 없이도 이 흐름이 돌아가고, 위의 큰 화면도 함께 움직입니다.</p>
 <style>.lk{display:grid;grid-template-columns:minmax(0,1fr) 190px minmax(0,1fr);gap:14px;align-items:center;margin:14px 0}@media(max-width:760px){.lk{grid-template-columns:1fr}}
+.priv{border-left:4px solid var(--navy);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0}
 .lk figure{margin:0;border:1px solid #d5d9ea;border-radius:10px;background:#fff;padding:8px;text-align:center}.lk figcaption{font-size:14px;color:var(--sub);margin-top:4px}.lk svg,.lk canvas{width:100%;max-width:300px;height:auto;display:block;margin:0 auto}
 .lkt{border-collapse:collapse;width:100%;font-size:15px}.lkt th,.lkt td{border:1px solid #d5d9ea;padding:7px 9px;text-align:left;vertical-align:top}.lkt th{background:var(--soft)}
 .lkv{font-size:14px;border:1px dashed #9aa1bd;border-radius:10px;padding:10px;background:var(--soft)}.lkv div{display:grid;grid-template-columns:76px 1fr 34px;gap:6px;align-items:center;margin:3px 0}.lkv i{display:block;height:8px;border-radius:4px;background:#dfe3f1;position:relative;overflow:hidden}.lkv i b{position:absolute;top:0;bottom:0;background:#c93a66}.lkv span:last-child{text-align:right;font-variant-numeric:tabular-nums}</style>
@@ -230,9 +232,10 @@ function drawSelfie(t,alpha){const w=S.who,m=SF[w],live=S.sway&&!S.pause,now=per
   g.save();const T0=g.getTransform();if(tk){g.translate(512,1024);g.scale(1.12,1.12);g.translate(-512,-1024);g.translate(-TRK.yaw*TRK.flip*90,TRK.pitch*45);g.translate(m.cx,m.neck+140);g.rotate(TRK.roll*TRK.flip*0.6);g.translate(-m.cx,-m.neck-140)}g.translate(m.cx,1024);g.rotate(lean+nod*0.004);g.scale(1+pop,1+br*0.004+pop);g.translate(-m.cx,-1024);g.translate(0,br*2+nod*2.5);
   // 기울거나 옮겨도 그림의 아래 끝이 화면 안으로 올라오지 않게, 올라온 만큼 그림을 내린다
   {const M=T0.inverse().multiply(g.getTransform()),pa=M.transformPoint({x:0,y:1024}),pb=M.transformPoint({x:1024,y:1024}),sl=(pb.y-pa.y)/((pb.x-pa.x)||1),gap=1024-Math.min(pa.y-sl*pa.x,pa.y+sl*(1024-pa.x))+1;if(gap>0)g.setTransform(T0.translate(0,gap).multiply(M))}
-  const put=(n,o)=>{const im=simg(w,n);if(!ok(im))return false;o=o||{};g.save();g.globalAlpha=alpha*(o.a==null?1:o.a);if(o.rot){g.translate(m.cx,m.neck);g.rotate(o.rot);g.translate(-m.cx,-m.neck)}g.drawImage(im,0,o.dy||0);g.restore();return true};
-  const face=(sx,a)=>{const E=sx!=='B'&&m.expr[sx]?sx:null;if(E&&put(E,{a}))return E;put('B',{a});if(!E){const c01=x=>x<0?0:x>1?1:x,ms=c01(AV.mouth/0.4),mw=c01((AV.mouth-0.4)/0.6),eh=c01(AV.eye/0.5),ec=c01((AV.eye-0.5)/0.5);if(ms>0.02)put('p_mouth_small',{a:a*ms});if(mw>0.02)put('p_mouth_wide',{a:a*mw});if(eh>0.02&&ec<0.98)put('p_eyes_half',{a:a*eh});if(ec>0.02)put('p_eyes_closed',{a:a*ec});if(AV.wink>0.02)put('p_wink',{a:a*AV.wink})}return null};
-  const hair=(hs,side,a,dy)=>put('hair_'+hs+'_'+side,{a,rot:side==='back'?hl*1.25:hl,dy});
+  const put=(n,o)=>{const im=simg(w,n);if(!ok(im))return false;o=o||{};g.save();g.globalAlpha=alpha*(o.a==null?1:o.a);if(o.rot){g.translate(m.cx,m.neck);g.rotate(o.rot);g.translate(-m.cx,-m.neck)}g.drawImage(im,0,o.dy||0);if(o.ext)g.drawImage(im,0,1020,1024,1,0,1023+(o.dy||0),1024,220);g.restore();return true};
+  const face=(sx,a)=>{const E=sx!=='B'&&m.expr[sx]?sx:null;if(E&&put(E,{a,ext:1}))return E;put('B',{a,ext:1});if(!E){const c01=x=>x<0?0:x>1?1:x,ms=c01(AV.mouth/0.4),mw=c01((AV.mouth-0.4)/0.6),eh=c01(AV.eye/0.5),ec=c01((AV.eye-0.5)/0.5);if(ms>0.02)put('p_mouth_small',{a:a*ms});if(mw>0.02)put('p_mouth_wide',{a:a*mw});if(eh>0.02&&ec<0.98)put('p_eyes_half',{a:a*eh});if(ec>0.02)put('p_eyes_closed',{a:a*ec});if(AV.wink>0.02)put('p_wink',{a:a*AV.wink})}return null};
+  // 머리카락을 따로 돌리면 얼굴·어깨와의 사이가 벌어져 흰 바탕이 드러난다. 제자리 머리카락을 먼저 깔고 그 위에 돌린 머리카락을 얹어 틈을 메운다
+  const hair=(hs,side,a,dy)=>{const r=Math.max(-0.06,Math.min(0.06,side==='back'?hl*1.25:hl));if(Math.abs(r)>0.0015&&!dy)put('hair_'+hs+'_'+side,{a,ext:1});put('hair_'+hs+'_'+side,{a,rot:r,dy,ext:1})};
   const old=TR.hsPrev&&hf<1&&m.hair[TR.hsPrev]?TR.hsPrev:null,drop=(1-hf)*-14;
   if(S.hair){if(old)hair(old,'back',1-hf,0);hair(S.hs,'back',old?hf:1,old?drop:0)}
   let E;if(TR.sxPrev!==null&&xf<1){face(TR.sxPrev,1);E=face(S.sx,xf)}else E=face(S.sx,1);
@@ -278,13 +281,13 @@ const TRK_MODEL='https://storage.googleapis.com/mediapipe-models/face_landmarker
 const TRK_HELP=$('trkNote').textContent;
 async function trkStart(){const note=$('trkNote'),v=$('trkv');demoStop();
   try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw Object.assign(new Error('이 브라우저는 카메라를 쓸 수 없습니다'),{name:'NoMedia'});
-    note.textContent='카메라를 켜는 중입니다…';TRK.stream=await navigator.mediaDevices.getUserMedia({video:{width:480,height:360,facingMode:'user'},audio:false});v.srcObject=TRK.stream;await v.play();v.style.display='block';
+    note.textContent='카메라를 켜는 중입니다…';TRK.stream=await navigator.mediaDevices.getUserMedia({video:{width:480,height:360,facingMode:'user'},audio:false});v.srcObject=TRK.stream;await v.play();
     if(!TRK.fl){note.textContent='얼굴 인식 모델을 받는 중입니다…';const mp=await import('./vendor/mediapipe/vision_bundle.mjs'),fs=await mp.FilesetResolver.forVisionTasks('vendor/mediapipe/wasm');
       const opt=d=>({baseOptions:{modelAssetPath:TRK_MODEL,delegate:d},runningMode:'VIDEO',numFaces:1,outputFaceBlendshapes:true,outputFacialTransformationMatrixes:true});
       try{TRK.fl=await mp.FaceLandmarker.createFromOptions(fs,opt('GPU'))}catch(e){TRK.fl=await mp.FaceLandmarker.createFromOptions(fs,opt('CPU'))}}
     if(!TRK.stream)return;TRK.on=true;S.talk=false;S.sx='B';S.shot=S.shot==='face'?'face':'bust';S.yaw=0;$('yaw').value=0;turn(S.who,'v00');note.textContent='따라 하는 중입니다. 얼굴이 화면 가운데 오게 해 주세요. 고개가 반대로 움직이면 "좌우 반대로"를 누르세요.';sync()}
   catch(e){trkStop();note.textContent='켜지 못했습니다. '+(e&&e.name==='NotAllowedError'?'카메라 사용을 허락해야 합니다.':e&&(e.name==='NotFoundError'||e.name==='NoMedia')?'쓸 수 있는 카메라를 찾지 못했습니다.':'얼굴 인식 모델을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.')}}
-function trkStop(){TRK.on=false;AV.te=AV.tm=AV.tw=0;if(TRK.stream){TRK.stream.getTracks().forEach(t=>t.stop());TRK.stream=null}const v=$('trkv');v.srcObject=null;v.style.display='none';TRK.roll=TRK.rollSlow=TRK.yaw=TRK.pitch=0;TRK.seen=false;S.eyes=0;S.mouth=0;$('trkNote').textContent=TRK_HELP;sync()}
+function trkStop(){TRK.on=false;AV.te=AV.tm=AV.tw=0;if(TRK.stream){TRK.stream.getTracks().forEach(t=>t.stop());TRK.stream=null}const v=$('trkv');v.srcObject=null;TRK.roll=TRK.rollSlow=TRK.yaw=TRK.pitch=0;TRK.seen=false;S.eyes=0;S.mouth=0;$('trkNote').textContent=TRK_HELP;sync()}
 function trkStep(dt){if(!TRK.on||!TRK.fl)return;const v=$('trkv');if(v.readyState<2||v.currentTime===TRK.lastT)return;TRK.lastT=v.currentTime;let r;try{r=TRK.fl.detectForVideo(v,performance.now())}catch(e){return}
   const seen=!!(r&&r.faceBlendshapes&&r.faceBlendshapes.length);if(seen!==TRK.seen){TRK.seen=seen;$('trkNote').textContent=seen?'따라 하는 중입니다. 고개가 반대로 움직이면 "좌우 반대로"를 누르세요.':'얼굴이 보이지 않습니다. 카메라 앞으로 와 주세요.'}
   if(!seen){TRK.roll*=0.9;TRK.yaw*=0.9;TRK.pitch*=0.9;return}
@@ -323,7 +326,7 @@ function linkDraw(){if(!$('lkH'))return;const act=(TRK.on&&TRK.seen)||TRK.demo,f
   const bar=(k,v,sym)=>{const e=$('lkb_'+k);if(sym){const w=Math.min(50,Math.abs(v)*50);e.style.left=(v<0?50-w:50)+'%';e.style.width=w+'%'}else{e.style.left='0';e.style.width=Math.round(v*100)+'%'}$('lkn_'+k).textContent=(sym?Math.round(v*57.3*2)/2+'°':v.toFixed(2))};
   bar('roll',ro/0.5,1);$('lkn_roll').textContent=Math.round(ro*57.3)+'°';bar('yaw',ya/0.6,1);$('lkn_yaw').textContent=Math.round(ya*57.3)+'°';bar('pitch',pi/0.5,1);$('lkn_pitch').textContent=Math.round(pi*57.3)+'°';bar('eye',AV.eye);bar('mouth',AV.mouth);
   const cn=$('lkC'),ok2=SF[S.who]&&S.ang==='v00';if(ok2){const g0=g,keep={shot:S.shot,dist:S.dist,roll:S.roll};S.shot='bust';S.dist=1;S.roll=0;g=cn.getContext('2d');g.setTransform(1,0,0,1,0,0);g.fillStyle='#fff';g.fillRect(0,0,600,600);g.scale(600/1024,600/1024);drawSelfie(tp,1);g=g0;Object.assign(S,keep)}
-  const n=TRK.demo?'시범 중입니다. 정해 둔 얼굴 값(고개, 깜빡임, 말하기, 웃음)을 14초마다 되풀이해 흘려 보냅니다.':TRK.on?(TRK.seen?'내 카메라와 이어져 있습니다. 왼쪽 사람이 지금의 나입니다.':'카메라는 켜졌지만 얼굴이 보이지 않습니다.'):!ok2?'정면 셀카 그림이 보일 때 움직입니다. 셀카 카메라에서 "정면 셀카"를 골라 주세요.':'"시범 보기"나 "내 카메라로 잇기"를 누르면 움직입니다.';if(n!==LK.said){LK.said=n;$('lkNote').textContent=n}}
+  const n=TRK.demo?'시범 중입니다. 정해 둔 얼굴 값(고개, 깜빡임, 말하기, 웃음)을 14초마다 되풀이해 흘려 보냅니다.':TRK.on?(TRK.seen?'내 카메라와 이어져 있습니다. 왼쪽 실루엣이 지금의 나입니다. 내 얼굴 영상은 보여 주지 않습니다.':'카메라는 켜졌지만 얼굴이 보이지 않습니다.'):!ok2?'정면 셀카 그림이 보일 때 움직입니다. 셀카 카메라에서 "정면 셀카"를 골라 주세요.':'"시범 보기"나 "내 카메라로 잇기"를 누르면 움직입니다.';if(n!==LK.said){LK.said=n;$('lkNote').textContent=n}}
 linkBuild();
 let last=performance.now()/1000,said='',tp=0,camSaid='';
 function frame(ms){
