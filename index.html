@@ -258,8 +258,12 @@ function drawSelfie(t,alpha){const w=S.who,m=SF[w],live=S.sway&&!S.pause,now=per
   {const F=g.getTransform(),W=g.canvas.width,H=g.canvas.height,pa=F.transformPoint({x:0,y:1024}),pb=F.transformPoint({x:1024,y:1024}),sl=(pb.y-pa.y)/((pb.x-pa.x)||1),gap=H-Math.min(pa.y-sl*pa.x,pa.y+sl*(W-pa.x))+1;if(gap>0)g.setTransform(new DOMMatrix().translate(0,gap).multiply(F))}
   const put=(n,o)=>{const im=simg(w,n);if(!ok(im))return false;o=o||{};g.save();g.globalAlpha=alpha*(o.a==null?1:o.a);if(o.rot){const px=o.px==null?m.cx:o.px,py=o.py==null?m.neck:o.py;g.translate(px,py);g.rotate(o.rot);g.translate(-px,-py)}g.drawImage(im,0,o.dy||0);if(o.ext)g.drawImage(im,0,1020,1024,1,0,1023+(o.dy||0),1024,220);g.restore();return true};
   const face=(sx,a)=>{const E=sx!=='B'&&m.expr[sx]?sx:null;if(E&&put(E,{a,ext:1}))return E;put('B',{a,ext:1});if(!E){const c01=x=>x<0?0:x>1?1:x,ms=c01(AV.mouth/0.4),mw=c01((AV.mouth-0.4)/0.6),eh=c01(AV.eye/0.5),ec=c01((AV.eye-0.5)/0.5);if(ms>0.02)put('p_mouth_small',{a:a*ms});if(mw>0.02)put('p_mouth_wide',{a:a*mw});if(eh>0.02&&ec<0.98)put('p_eyes_half',{a:a*eh});if(ec>0.02)put('p_eyes_closed',{a:a*ec});if(AV.wink>0.02)put('p_wink',{a:a*AV.wink})}return null};
-  // 머리카락을 따로 돌리면 얼굴·어깨와의 사이가 벌어져 흰 바탕이 드러난다. 제자리 머리카락을 먼저 깔고 그 위에 돌린 머리카락을 얹어 틈을 메운다
-  const hair=(hs,side,a,dy)=>{const r=Math.max(-0.06,Math.min(0.06,side==='back'?hl*1.25:hl));if(Math.abs(r)>0.0015&&!dy)put('hair_'+hs+'_'+side,{a,ext:1});put('hair_'+hs+'_'+side,{a,rot:r,dy,ext:1})};
+  // 머리카락은 아래로 늘어진다. 고개가 기울면 턱 아래의 머리카락은 기운 만큼 옆으로 밀려 곧게 드리우고, 움직임에는 한 박자 늦게 따라온다. 턱 위는 머리에 붙어 그대로 간다
+  const tiltNow=(tk?TRK.roll*TRK.flip*0.6:0)+lean+S.roll*Math.PI/180,sway=Math.max(-0.3,Math.min(0.3,tiltNow*0.8-hl*1.6));
+  const hair=(hs,side,a,dy)=>{const im=simg(w,'hair_'+hs+'_'+side);if(!ok(im))return;const sk=side==='back'?sway*1.15:sway,y0=m.neck+(dy||0);g.save();g.globalAlpha=alpha*a;
+    // 뒷머리는 제자리 그림을 먼저 깔아, 밀려난 자리에 흰 바탕이 드러나지 않게 한다
+    if(side==='back'){g.drawImage(im,0,dy||0);g.drawImage(im,0,1020,1024,1,0,1023+(dy||0),1024,220)}else{g.save();g.beginPath();g.rect(-400,-400,1824,y0+401);g.clip();g.drawImage(im,0,dy||0);g.restore()}
+    g.beginPath();g.rect(-600,y0,2224,1500);g.clip();g.transform(1,0,sk,1,-sk*y0,0);g.drawImage(im,0,dy||0);g.drawImage(im,0,1020,1024,1,0,1023+(dy||0),1024,220);g.restore()};
   const old=TR.hsPrev&&hf<1&&m.hair[TR.hsPrev]?TR.hsPrev:null,drop=(1-hf)*-14;
   if(S.hair){if(old)hair(old,'back',1-hf,0);hair(S.hs,'back',old?hf:1,old?drop:0)}
   let E;if(TR.sxPrev!==null&&xf<1){face(TR.sxPrev,1);E=face(S.sx,xf)}else E=face(S.sx,1);
