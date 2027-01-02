@@ -23,6 +23,12 @@
   },
   "mouth_wide": {
    "pieces": 3
+  },
+  "eyes_half": {
+   "pieces": 6
+  },
+  "wink": {
+   "pieces": 6
   }
  },
  "expr": {
@@ -57,6 +63,9 @@
    "rescued": true
   },
   "E25": {
+   "rescued": true
+  },
+  "E04": {
    "rescued": true
   }
  },

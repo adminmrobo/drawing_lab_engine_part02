@@ -9,6 +9,8 @@ from cut_selfie import fg,soft,save
 from scipy import ndimage as ND
 # 눈으로 보고 뺀 것: 손이 얼굴을 가리거나 얼굴이 뭉개진 그림
 DROP={'haru_y90': ('E21',), 'haru_yl60': ('E21',), 'sia_y90': ('E21', 'E24'), 'moa_yl60': ('E21',), 'moa_yl90': ('E21',), 'teacher_y90': ('E21',), 'haru_yl90': ('E17', 'E21'), 'teacher_y60': ('E09',), 'moa_y90': ('E21',), 'sia_yl60': ('E21',)}  # 작화선생 왼쪽 90도는 로컬 표정을 모두 뺐었다(턱 이음새). GPT가 밑그림을 지키며 그린 표정으로 다시 채운다
+# 눈으로 보고 살린 것: 이음새 수치는 컸지만(목 높이 줄이 어깨에 걸려 잘못 잰 자리) 얹은 그림에는 이음새가 보이지 않았다
+KEEP={'moa_yl60':('E04',),'moa_yl90':('E01','E04'),'sia_y60':('E02',)}
 src,odir,s=sys.argv[1:4];d=f'{odir}/{s}';M=json.load(open(f'{d}/meta.json',encoding='utf-8'));T,N,CX=M['top'],M['neck'],M['cx']
 def rgb(p):
     im=Image.open(p).convert('RGBA');bg=Image.new('RGBA',im.size,'white');bg.alpha_composite(im);return np.array(bg.convert('RGB'))
@@ -43,7 +45,7 @@ for f in sorted(glob.glob(f'{src}/ang_{s}_E*.png')):
     # 목 이음새: 목 높이에서 윤곽 가로 자리가 밑그림과 얼마나 어긋나는지
     r=lambda m:(np.where(m[bn])[0].min(),np.where(m[bn])[0].max()) if m[bn].any() else (0,0)
     off=max(abs(r(fW)[0]-r(fB)[0]),abs(r(fW)[1]-r(fB)[1]))
-    ok=iou>0.94 and off<=35;ok=ok and key not in DROP.get(s,());rep.append((key,round(float(iou),3),int(off),'ok' if ok else 'drop'))
+    ok=iou>0.94 and (off<=35 or key in KEEP.get(s,()));ok=ok and key not in DROP.get(s,());rep.append((key,round(float(iou),3),int(off),'ok' if ok else 'drop'))
     # 머리 위쪽 절반에서 밑그림 머리 밖으로 나온 것은 지우고, 이마 위는 밑그림을 쓴다: 머리카락 조각은 밑그림 머리에 맞춰 잘랐으므로 그 밖의 살은 머리카락 위로 비친다
     W[~ND.binary_dilation(fB,iterations=2)&(yy<bt+(bn-bt)//2)]=255
     top_a=np.clip((yy-(bt+0.28*(bn-bt)))/(0.10*(bn-bt)),0,1)[...,None];W=(W*top_a+B*(1-top_a)).astype(np.uint8)  # 머리 맨 위 30%는 밑그림 그대로(맨머리 윤곽이 머리카락 밖으로 나오지 않게)

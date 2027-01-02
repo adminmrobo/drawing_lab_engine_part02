@@ -23,6 +23,12 @@
   },
   "mouth_wide": {
    "pieces": 2
+  },
+  "eyes_half": {
+   "pieces": 5
+  },
+  "wink": {
+   "pieces": 9
   }
  },
  "expr": {
