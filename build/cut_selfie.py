@@ -30,7 +30,8 @@ def run(src,odir,who):
     neck=int(np.argmin(wid[hw:hw+S//3]))+hw;xs=np.where(fB[hw])[0];cx=int((xs.min()+xs.max())//2)
     M=dict(size=[S,S],top=top,neck=neck,cx=cx,head_w=int(xs.max()-xs.min()),order=['hair back','body or expression','eye/mouth patch','hair front','fx'],patch={},expr={},hair={})
     save(B,soft(fB,0.8),f'{d}/B.webp',92)
-    head=np.zeros_like(fB);head[top:neck]=True
+    # 위에서 본 그림은 턱이 옷깃 위로 내려와, 실루엣이 가장 좁은 줄(neck)보다 아래에 입이 있다. 그 묶음만 눈·입 조각의 범위를 아래로 넓힌다
+    head=np.zeros_like(fB);head[top:neck+(int(0.3*(neck-top)) if who.endswith('_hi') else 0)]=True
     for f in sorted(glob.glob(f'{src}/sf_{who}_P*.png')):
         k=re.search(r'_P\d_(\w+)\.png',f).group(1);A=load(f);df=(np.abs(A.astype(int)-Bi).sum(2)>55)&ND.binary_erosion(fB,iterations=4)&head
         df=keep(ND.binary_closing(df,iterations=2),60);m=ND.binary_dilation(df,iterations=7)&fB
