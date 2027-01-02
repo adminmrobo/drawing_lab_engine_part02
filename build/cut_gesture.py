@@ -15,6 +15,8 @@ for f in sorted(glob.glob(f'{src}/sf_{who}_G*.png')):
     dark=(a.max(2)<150)&(Bc-R<12);cand=(skin|dark)&ND.binary_dilation(d|m,iterations=4);lab,n=ND.label(cand);c=lab==int(np.argmax(ND.sum(m,lab,range(1,n+1))))+1
     # 손가락은 검은 윤곽선으로 손바닥과 나뉘므로, 윤곽선을 거쳐 이어진 살색까지 한 덩어리로 본다. 가는 선만 남은 곳은 지운다
     core=ND.binary_opening(ND.binary_fill_holes(c),iterations=3);m=ND.binary_dilation(core,iterations=3)&(c|ND.binary_fill_holes(c));m=ND.binary_closing(m,iterations=2);m=ND.binary_fill_holes(np.pad(m,((0,1),(0,0)),constant_values=True))[:1024]
+    # 손이 머리에 닿으면 머리 살색까지 딸려 온다. 밑그림과 달라진 곳을 메운 범위 안으로만 남긴다
+    near=np.pad(ND.binary_closing(np.pad(ND.binary_dilation(d,iterations=3),30),iterations=12)[30:-30,30:-30],((0,1),(0,0)));xs=np.where(near[960:1024].any(0))[0];near[-1,xs.min():xs.max()+1]=True;near=ND.binary_fill_holes(near)[:1024];m&=near;core=ND.binary_opening(m,iterations=7);m&=ND.binary_dilation(core,iterations=8)
     lab,n=ND.label(m);m=lab==int(np.argmax(ND.sum(m,lab,range(1,n+1))))+1
     al=np.clip(ND.gaussian_filter(m.astype(float),0.8)*1.6-0.3,0,1)
     out=np.dstack([a.astype(np.uint8),(al*255).astype(np.uint8)]);Image.fromarray(out,'RGBA').save(f'{dst}/g_{k.group(1)}.webp',quality=92,method=6)

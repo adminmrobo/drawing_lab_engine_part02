@@ -156,6 +156,11 @@
    "slug": "shock",
    "head_overlap": 0.996,
    "fx": true
+  },
+  "E25": {
+   "slug": "tehe",
+   "head_overlap": 0.998,
+   "fx": false
   }
  },
  "hair": {
@@ -251,6 +256,20 @@
     1024
    ],
    "changed_elsewhere": 4148
+  },
+  "G6": {
+   "slug": "tehe",
+   "bbox": [
+    638,
+    228,
+    867,
+    1021
+   ],
+   "pivot": [
+    797,
+    1024
+   ],
+   "changed_elsewhere": 2935
   }
  }
 }
