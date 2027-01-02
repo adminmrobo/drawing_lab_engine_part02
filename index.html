@@ -31,9 +31,10 @@ main{max-width:1240px;margin:0 auto;padding:28px 20px 64px}h1{font-size:clamp(26
 #cv{display:block;width:100%;max-width:calc(80vh*2/3);margin:0 auto;aspect-ratio:2/3;border:1px solid var(--line);border-radius:8px;background:#fff;touch-action:manipulation}
 .who{margin-top:14px;gap:8px}.who button{font-size:16px;font-weight:700;padding:6px 16px 6px 7px;display:flex;align-items:center;gap:8px;border-radius:8px}.who img{width:40px;height:40px;border-radius:6px;object-fit:cover}
 .mode{margin-top:10px;gap:8px}.mode button{font-size:16px;font-weight:700;min-height:46px;padding:6px 18px}#modeNote{margin:6px 0 0}.chips button[hidden],.tabs button[hidden]{display:none}
+.chips.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:6px}.tiles button{padding:3px 3px 4px;font-size:12.5px;line-height:1.3;min-height:0;text-align:center}.tiles img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;background:#fff;margin-bottom:2px}.tiles button:disabled img{opacity:.35}.tiles button[aria-pressed="true"]{outline:3px solid #c93a66;outline-offset:-1px}
 .tabs{display:flex;gap:4px;border-bottom:2px solid var(--navy);margin-bottom:12px}.tabs button{font:inherit;border:0;border-radius:6px 6px 0 0;font-size:16px;font-weight:700;flex:1;min-height:42px;background:var(--soft);color:var(--ink);cursor:pointer}.tabs button[aria-pressed="true"]{background:var(--navy);color:#fff}
 .panel section[hidden]{display:none}a.one{display:inline-flex;align-items:center;text-decoration:none}
-#mapTop [role=button]{cursor:pointer}#mapTop [role=button]:focus-visible{outline:3px solid #c93a66;outline-offset:2px}
+#mapTop [role=button],#mapSide [role=button]{cursor:pointer}#mapTop [role=button]:focus-visible,#mapSide [role=button]:focus-visible{outline:3px solid #c93a66;outline-offset:2px}
 @media(min-width:941px){.stage{position:sticky;top:8px}}
 #state{font-size:14.5px;color:var(--sub);margin-top:8px;min-height:3.2em}
 @media(min-width:941px){.panel{max-height:max(640px,88vh);overflow-y:auto;padding-right:10px}}
@@ -58,7 +59,7 @@ main{max-width:1240px;margin:0 auto;padding:28px 20px 64px}h1{font-size:clamp(26
 <section id="t_face">
 <p class="hint" id="standNote" hidden>서 있는 전신 그림에는 기본 얼굴만 있습니다. 눈과 입, 동작은 그대로 쓸 수 있고, 표정 25종과 손짓, 머리 모양은 "앉아서 방송"에서 씁니다.</p>
 <div class="row" id="rowExpr"><h3>표정 고르기</h3><p class="hint" id="selfNote"></p><div class="chips" id="expr"></div>
-<details class="soon" open><summary>표정 24종 (<a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">표정 라이브러리</a> E01~E24)</summary><div class="chips" id="exprSoon"></div></details></div>
+<p class="hint" style="margin:10px 0 4px">표정 25종 — <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">표정 라이브러리</a>의 E01~E24와 데헷. 그림을 누르면 얼굴 전체가 그 표정으로 바뀝니다.</p><div class="chips tiles" id="exprSoon"></div></div>
 <div class="row"><h3>하나씩 조절하기</h3>
 <p class="hint">눈과 입은 따로 자른 조각이라 서로 다른 조합으로 얹을 수 있습니다.</p>
 <div class="chips" id="eyes"></div><div class="chips" id="mouth" style="margin-top:6px"></div></div>
@@ -67,9 +68,9 @@ main{max-width:1240px;margin:0 auto;padding:28px 20px 64px}h1{font-size:clamp(26
 <p class="hint">말하기는 소리 없이 입 모양을 바꿉니다. 셀카 화면에서는 숨을 쉬며 몸이 조금 기울고, 머리카락이 한 박자 늦게 따라오고, 말할 때 고개를 끄덕입니다.</p><p class="hint" style="margin:8px 0 4px">말할 때 입 크기</p><div class="chips" id="talkSize"></div></div>
 </section>
 <section id="t_hand" hidden>
-<div class="row" id="gestRow"><h3>손짓</h3><div class="chips" id="gest"></div>
+<div class="row" id="gestRow"><h3>손짓</h3><div class="chips tiles" id="gest"></div>
 <p class="hint" id="gestNote">밑그림에 아래팔과 손만 더 그린 뒤, 달라진 곳만 잘라 머리카락 위에 얹었습니다. 표정이나 머리 모양과 함께 고를 수 있습니다.</p></div>
-<div class="row"><h3>머리 모양</h3><div class="chips" id="hairStyle"></div>
+<div class="row"><h3>머리 모양</h3><div class="chips tiles" id="hairStyle"></div>
 <p class="hint">머리 모양은 <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/hair.html">헤어스타일 가이드</a>에서 묶음마다 하나씩 골랐습니다.</p>
 <div class="chips" id="hair" style="margin-top:6px"></div></div>
 <div class="row"><h3>장식</h3><p class="hint">리본과 귀걸이는 머리카락 그림에 함께 들어 있어 따로 끄고 켤 수 없습니다. 그림 준비 중입니다.</p></div>
@@ -78,7 +79,9 @@ main{max-width:1240px;margin:0 auto;padding:28px 20px 64px}h1{font-size:clamp(26
 <div class="row"><h3>카메라 자리</h3>
 <svg id="mapTop" viewBox="0 0 300 236" role="group" aria-label="위에서 본 카메라 자리. 자리를 눌러 옮길 수 있음" style="width:100%;max-width:340px;display:block;margin:0 auto"></svg>
 <p class="hint" id="mapNote" role="status"></p></div>
-<div class="row"><h3>카메라 높이(앵글)</h3><div class="chips" id="angle"></div>
+<div class="row"><h3>카메라 높이(앵글)</h3>
+<svg id="mapSide" viewBox="0 0 300 170" role="group" aria-label="옆에서 본 카메라 높이. 자리를 눌러 옮길 수 있음" style="width:100%;max-width:340px;display:block;margin:0 auto 6px"></svg>
+<div class="chips" id="angle"></div>
 <p class="hint" id="angNote" role="status"></p></div>
 <div class="row"><h3>셀카 미리 맞춤과 미세 조절</h3>
 <div class="chips" id="selfie" style="margin-bottom:6px"></div>
@@ -198,7 +201,7 @@ const OFF={};function offc(k,w,h){const c=OFF[k]||(OFF[k]=document.createElement
 function tiltCopy(dc,src,kk){const W=src.width,H=src.height,N=96,hh=H/N;dc.setTransform(1,0,0,1,0,0);dc.fillStyle='#fff';dc.fillRect(0,0,W,H);for(let i=0;i<N;i++){const f=1+kk*(1-2*(i+0.5)/N)+Math.abs(kk)*0.5;dc.drawImage(src,0,i*hh,W,hh,W/2-W*f/2,i*hh,W*f,hh+0.7)}}
 const ANG=[[20,'위에서 내려다봄'],[0,'눈높이'],[-20,'아래에서 올려다봄']],angName=p=>p>5?'위에서':p<-5?'아래에서':'눈높이';
 let LM={},want=0,done=0,failed=0;
-const SF={},SIMG={},SBASE='docs/view2d_selfie/parts/';
+const SF={},SIMG={},SBASE='docs/view2d_selfie/parts/',TBASE=SBASE.replace('parts/','thumbs/');
 function simg(w,n){const k=w+'/'+n;if(!SIMG[k]){const im=new Image();im.src=SBASE+k+'.webp';SIMG[k]=im}return SIMG[k]}
 function loadSelfie(w){fetch(SBASE+w+'/meta.json').then(r=>r.ok?r.json():null).then(j=>{if(!j)return;SF[w]=j;for(const n of['B','hair_H00_back','hair_H00_front','p_eyes_closed','p_mouth_small','p_mouth_wide'])simg(w,n);sync()}).catch(()=>{})}
 const $=id=>document.getElementById(id),key=(w,a,p)=>w+'_'+a+'/'+p;
@@ -223,7 +226,9 @@ let TAB='face';function tab(v){TAB=v;[...$('tabs').children].forEach(b=>b.setAtt
 // 앉아서 방송(얼굴과 상반신, 셀카 크기 그림) / 서서 방송(전신 그림). 조작판의 탭과 담는 범위, 카메라 화면이 함께 바뀐다
 const SITSHOT={web:['bust',1],phone:['bust',1],cam:['bust',0.8]},STANDSHOT={web:['waist',1],phone:['full',1],cam:['knee',1]};function devShot(dev){return (S.mode==='sit'?SITSHOT:STANDSHOT)[dev]}
 function setMode(v){S.mode=v;const sit=v==='sit';if(sit){if(S.shot!=='bust'&&S.shot!=='face')S.shot='bust';S.yaw=0;$('yaw').value=0;turn(S.who,'v00')}else{if(S.shot==='bust'||S.shot==='face')S.shot='full';if(TRK.demo)demoStop();if(TRK.on||TRK.stream)trkStop()}S.dist=1;$('dist').value=100;tab(sit?'face':'wear');sync()}
-function modeSync(){const sit=S.mode==='sit',T=$('tabs');T.querySelector('[data-v=wear]').hidden=sit;T.querySelector('[data-v=hand]').hidden=!sit;$('rowExpr').hidden=!sit;$('standNote').hidden=sit;$('selfie').hidden=!sit;
+function thumbSync(){const w=S.who,has=SF[w];for(const id of['exprSoon','hairStyle','gest'])for(const b of $(id).children){let im=b.firstChild;if(!im||im.tagName!=='IMG'){im=new Image();im.alt='';im.loading='lazy';b.prepend(im);if(id==='exprSoon')b.lastChild.textContent=b.lastChild.textContent.replace(/^E\d+ /,'').replace(/\(.*\)/,'')}
+    const v=b.dataset.v,ok=has&&(id==='exprSoon'?has.expr[v]:id==='hairStyle'?has.hair[v]:v===''||(has.gesture&&has.gesture[v])),src=ok?TBASE+w+'/'+(v===''?'G0':v)+'.webp':'';if(im.dataset.s!==src){im.dataset.s=src;if(src)im.src=src;else im.removeAttribute('src')}}}
+function modeSync(){thumbSync();const sit=S.mode==='sit',T=$('tabs');T.querySelector('[data-v=wear]').hidden=sit;T.querySelector('[data-v=hand]').hidden=!sit;$('rowExpr').hidden=!sit;$('standNote').hidden=sit;$('selfie').hidden=!sit;
   [...$('shot').children].forEach(c=>{c.hidden=sit!==(c.dataset.v==='bust'||c.dataset.v==='face')});
   $('modeNote').textContent=sit?'책상 앞에 앉아 얼굴과 상반신을 비춥니다. 표정 25종, 손짓, 머리 모양을 씁니다.':'서서 온몸을 비춥니다. 자세와 옷을 고르고, 폰을 세우거나 카메라를 멀리 둡니다.'}
 group('pose',[['quiet','기본 서기']],()=>'quiet',()=>{});
@@ -405,7 +410,12 @@ linkBuild();
 // 카메라 자리: 위에서 본 그림. 그림이 있는 자리(정면, 대각선 30도)는 눌러서 옮기고, 없는 자리는 점선으로만 보인다
 const SPOTS=[[0,'정면','v00'],[30,'대각선 30도','v30'],[60,'60도',null],[90,'옆 90도',null],[135,'뒤 대각선',null],[-30,'반대쪽 30도',null],[-60,'반대쪽 60도',null],[-90,'반대쪽 옆',null],[-135,'반대쪽 뒤',null]];
 let mapKey='';
-function mapDraw(){const key=S.ang+'|'+S.dist+'|'+S.who;if(key===mapKey)return;mapKey=key;const X=150,Y=84,rad=a=>a*Math.PI/180,r=78+Math.min(2,S.dist-1)*12;
+function sideDraw(){const X=92,Y=84,r=120,cur=S.pitch>5?20:S.pitch<-5?-20:0;
+  let h='<path d="M'+(X-26)+' 170 Q'+(X-30)+' 128 '+X+' 122 Q'+(X+30)+' 128 '+(X+26)+' 170z" fill="#e8e3f3" stroke="#9aa1bd"/><circle cx="'+X+'" cy="'+Y+'" r="26" fill="#f3d9e2" stroke="#c93a66"/><path d="M'+(X+24)+' '+(Y-5)+'l10 7l-10 5z" fill="#c93a66"/><circle cx="'+(X+12)+'" cy="'+(Y-5)+'" r="2.5" fill="#27376f"/><text x="'+(X-8)+'" y="'+(Y+22)+'" text-anchor="middle" font-size="10" fill="#5d6178">옆모습</text>';
+  for(const [p,l] of [[20,'위에서'],[0,'눈높이'],[-20,'아래에서']]){const a=p*1.6*Math.PI/180,x=X+r*Math.cos(a),y=Y-5-r*Math.sin(a),on=p===cur;
+    h+='<g role="button" tabindex="0" data-v="'+p+'" aria-pressed="'+on+'" aria-label="'+l+' 보는 높이로 옮기기">'+(on?'<line x1="'+(X+34)+'" y1="'+(Y-3)+'" x2="'+(x-14)+'" y2="'+y+'" stroke="#c93a66" stroke-dasharray="4 3"/>':'')+'<circle cx="'+x+'" cy="'+y+'" r="13" fill="'+(on?'#27376f':'#fff')+'" stroke="#27376f" stroke-width="2"/><rect x="'+(x-6)+'" y="'+(y-4)+'" width="12" height="8" rx="2" fill="'+(on?'#fff':'#27376f')+'"/><text x="'+(x+19)+'" y="'+(y+4)+'" font-size="12" fill="#27376f">'+l+'</text></g>'}
+  $('mapSide').innerHTML=h;$('mapSide').querySelectorAll('[role=button]').forEach(e=>{const go=()=>{S.pitch=+e.dataset.v;$('pitch').value=S.pitch;sync()};e.onclick=go;e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();go()}}})}
+function mapDraw(){const key=S.ang+'|'+S.dist+'|'+S.who+'|'+S.pitch;if(key===mapKey)return;mapKey=key;sideDraw();const X=150,Y=84,rad=a=>a*Math.PI/180,r=78+Math.min(2,S.dist-1)*12;
   let h='<circle cx="'+X+'" cy="'+Y+'" r="18" fill="#f3d9e2" stroke="#c93a66"/><path d="M'+(X-7)+' '+(Y+14)+'L'+X+' '+(Y+26)+'L'+(X+7)+' '+(Y+14)+'z" fill="#c93a66"/><text x="'+X+'" y="'+(Y+4)+'" text-anchor="middle" font-size="11" fill="#5d6178">캐릭터</text>';
   for(const [a,l,v] of SPOTS){const x=X+r*Math.sin(rad(a)),y=Y+r*Math.cos(rad(a)),on=v&&v===S.ang;
     if(v)h+='<g role="button" tabindex="0" data-v="'+v+'" aria-pressed="'+on+'" aria-label="'+l+' 자리로 옮기기">'+(on?'<line x1="'+X+'" y1="'+Y+'" x2="'+x+'" y2="'+y+'" stroke="#c93a66" stroke-dasharray="4 3"/>':'')+'<circle cx="'+x+'" cy="'+y+'" r="13" fill="'+(on?'#27376f':'#fff')+'" stroke="#27376f" stroke-width="2"/><rect x="'+(x-6)+'" y="'+(y-4)+'" width="12" height="8" rx="2" fill="'+(on?'#fff':'#27376f')+'"/>'+(a?'<text x="'+(x+18)+'" y="'+(y+5)+'" font-size="12" fill="#27376f">'+l+'</text>':'<text x="'+x+'" y="'+(y+29)+'" text-anchor="middle" font-size="12" fill="#27376f">'+l+'</text>')+'</g>';
