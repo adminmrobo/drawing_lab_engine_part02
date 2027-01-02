@@ -1,0 +1,22 @@
+﻿time,key,status,seconds,tries,model,quality,size,refs,message
+2027-01-02T09:52:23+09:00,sf_moa_G1_wave,ok,18.1,1,ChatGPT image generation,,1254x1254,refs/sf_moa_B.png,생성 완료
+2027-01-02T09:53:39+09:00,sf_moa_G2_victory,ok,94.3,1,ChatGPT image generation,,1254x1254,refs/sf_moa_B.png,생성 완료
+2027-01-02T09:54:10+09:00,sf_moa_G3_thumbs_up,ok,125.5,1,ChatGPT image generation,,1254x1254,refs/sf_moa_B.png,생성 완료
+2027-01-02T09:52:59+09:00,sf_moa_G4_point_up,ok,54.6,1,ChatGPT image generation,,1254x1254,refs/sf_moa_B.png,생성 완료
+2027-01-02T09:53:37+09:00,sf_moa_G5_fist,ok,92.5,1,ChatGPT image generation,,1254x1254,refs/sf_moa_B.png,생성 완료
+2027-01-02T09:55:06+09:00,sf_moa_G6_tehe,ok,181.9,1,ChatGPT image generation,,1254x1254,refs/sf_moa_B.png,생성 완료
+2027-01-02T09:54:47+09:00,sf_moa_E25_tehe,ok,162.2,1,ChatGPT image generation,,1254x1254,refs/sf_moa_B.png,생성 완료
+2027-01-02T09:54:33+09:00,sf_sia_G1_wave,ok,148.1,1,ChatGPT image generation,,1254x1254,refs/sf_sia_B.png,생성 완료
+2027-01-02T09:52:41+09:00,sf_sia_G2_victory,ok,18.5,1,ChatGPT image generation,,1254x1254,refs/sf_sia_B.png,생성 완료
+2027-01-02T09:52:59+09:00,sf_sia_G3_thumbs_up,ok,17.9,1,ChatGPT image generation,,1254x1254,refs/sf_sia_B.png,생성 완료
+2027-01-02T09:53:17+09:00,sf_sia_G4_point_up,ok,17.9,1,ChatGPT image generation,,1254x1254,refs/sf_sia_B.png,생성 완료
+2027-01-02T09:53:37+09:00,sf_sia_G5_fist,ok,38.0,1,ChatGPT image generation,,1254x1254,refs/sf_sia_B.png,생성 완료
+2027-01-02T09:56:29+09:00,sf_sia_G6_tehe,ok,82.8,2,ChatGPT image generation,,1254x1254,refs/sf_sia_B.png,생성 완료; 전완 구도 보정
+2027-01-02T09:54:33+09:00,sf_sia_E25_tehe,ok,55.6,1,ChatGPT image generation,,1254x1254,refs/sf_sia_B.png,생성 완료
+2027-01-02T09:54:29+09:00,sf_teacher_G1_wave,ok,51.6,1,ChatGPT image generation,,1254x1254,refs/sf_teacher_B.png,생성 완료
+2027-01-02T09:55:06+09:00,sf_teacher_G2_victory,ok,87.6,1,ChatGPT image generation,,1254x1254,refs/sf_teacher_B.png,생성 완료
+2027-01-02T09:54:29+09:00,sf_teacher_G3_thumbs_up,ok,18.7,1,ChatGPT image generation,,1254x1254,refs/sf_teacher_B.png,생성 완료
+2027-01-02T09:54:47+09:00,sf_teacher_G4_point_up,ok,32.7,1,ChatGPT image generation,,1254x1254,refs/sf_teacher_B.png,생성 완료
+2027-01-02T09:55:06+09:00,sf_teacher_G5_fist,ok,37.7,1,ChatGPT image generation,,1254x1254,refs/sf_teacher_B.png,생성 완료
+2027-01-02T09:54:47+09:00,sf_teacher_G6_tehe,ok,17.9,1,ChatGPT image generation,,1254x1254,refs/sf_teacher_B.png,생성 완료
+2027-01-02T09:55:24+09:00,sf_teacher_E25_tehe,ok,51.8,1,ChatGPT image generation,,1254x1254,refs/sf_teacher_B.png,생성 완료

@@ -156,6 +156,11 @@
    "slug": "shock",
    "head_overlap": 0.99,
    "fx": true
+  },
+  "E25": {
+   "slug": "tehe",
+   "head_overlap": 0.998,
+   "fx": false
   }
  },
  "hair": {
@@ -179,6 +184,92 @@
   },
   "H29": {
    "restack_overlap": 0.961
+  }
+ },
+ "gesture": {
+  "G1": {
+   "slug": "wave",
+   "bbox": [
+    658,
+    391,
+    894,
+    1021
+   ],
+   "pivot": [
+    800,
+    1024
+   ],
+   "changed_elsewhere": 203
+  },
+  "G2": {
+   "slug": "victory",
+   "bbox": [
+    693,
+    404,
+    888,
+    1021
+   ],
+   "pivot": [
+    796,
+    1024
+   ],
+   "changed_elsewhere": 169
+  },
+  "G3": {
+   "slug": "thumbs_up",
+   "bbox": [
+    679,
+    425,
+    887,
+    1021
+   ],
+   "pivot": [
+    813,
+    1024
+   ],
+   "changed_elsewhere": 0
+  },
+  "G4": {
+   "slug": "point_up",
+   "bbox": [
+    676,
+    402,
+    888,
+    1021
+   ],
+   "pivot": [
+    783,
+    1024
+   ],
+   "changed_elsewhere": 142
+  },
+  "G5": {
+   "slug": "fist",
+   "bbox": [
+    677,
+    462,
+    888,
+    1021
+   ],
+   "pivot": [
+    787,
+    1024
+   ],
+   "changed_elsewhere": 26
+  },
+  "G6": {
+   "slug": "tehe",
+   "bbox": [
+    650,
+    248,
+    884,
+    1021
+   ],
+   "pivot": [
+    781,
+    1024
+   ],
+   "changed_elsewhere": 1031
   }
  }
 }
