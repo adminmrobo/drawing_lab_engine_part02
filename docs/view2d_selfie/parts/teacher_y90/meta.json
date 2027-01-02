@@ -112,5 +112,6 @@
  },
  "local": true,
  "usable": true,
- "scalp_trim": 0
+ "scalp_trim": 0,
+ "pencil_removed": 86479
 }
