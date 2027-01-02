@@ -22,9 +22,6 @@
   "E02": {
    "rescued": true
   },
-  "E03": {
-   "rescued": true
-  },
   "E04": {
    "rescued": true
   },
@@ -55,7 +52,13 @@
   "E23": {
    "rescued": true
   },
-  "E24": {
+  "E06": {
+   "rescued": true
+  },
+  "E03": {
+   "rescued": true
+  },
+  "E21": {
    "rescued": true
   }
  },
@@ -70,5 +73,5 @@
  },
  "local": true,
  "usable": true,
- "scalp_trim": 1229
+ "scalp_trim": 674
 }

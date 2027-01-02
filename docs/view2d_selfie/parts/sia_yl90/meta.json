@@ -37,13 +37,13 @@
   "E13": {
    "rescued": true
   },
-  "E18": {
-   "rescued": true
-  },
   "E20": {
    "rescued": true
   },
-  "E24": {
+  "E15": {
+   "rescued": true
+  },
+  "E23": {
    "rescued": true
   }
  },
@@ -58,5 +58,5 @@
  },
  "local": true,
  "usable": true,
- "scalp_trim": 86
+ "scalp_trim": 0
 }

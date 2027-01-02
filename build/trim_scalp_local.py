@@ -9,7 +9,8 @@ from cut_selfie import load,fg
 src,odir,s=sys.argv[1:4];d=f'{odir}/{s}';M=json.load(open(f'{d}/meta.json',encoding='utf-8'))
 fF=ND.binary_dilation(fg(load(f'{src}/{s}/sf_{s}_H00_full.png')),iterations=2);n=0
 for p in [f'{d}/B.webp']+sorted(glob.glob(f'{d}/E??.webp')):
-    A=np.array(Image.open(p).convert('RGB'));cut=fg(A)&~fF;cut[M['top']+int(0.45*(M['neck']-M['top'])):]=False;cut=ND.binary_dilation(cut,iterations=2)&~ND.binary_erosion(fF,iterations=3)
+    im=Image.open(p).convert('RGBA');A=np.array(im);bg=Image.new('RGBA',im.size,'white');bg.alpha_composite(im)
+    cut=fg(np.array(bg.convert('RGB')))&~fF;cut[M['top']+int(0.45*(M['neck']-M['top'])):]=False;cut=ND.binary_dilation(cut,iterations=2)&~ND.binary_erosion(fF,iterations=3)
     if p.endswith('B.webp'):n=int(cut.sum())
-    if cut.sum()>0:A[cut]=255;Image.fromarray(A).save(p,quality=92)
+    if cut.sum()>0:A[cut,3]=0;Image.fromarray(A).save(p,quality=92,method=6)  # 지운 자리는 투명하게
 M['scalp_trim']=n;json.dump(M,open(f'{d}/meta.json','w',encoding='utf-8'),ensure_ascii=False,indent=1);print(s,'trimmed px',n)

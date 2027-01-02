@@ -16,7 +16,49 @@
  ],
  "patch": {},
  "expr": {
-  "E05": {
+  "E02": {
+   "rescued": true
+  },
+  "E03": {
+   "rescued": true
+  },
+  "E06": {
+   "rescued": true
+  },
+  "E08": {
+   "rescued": true
+  },
+  "E14": {
+   "rescued": true
+  },
+  "E15": {
+   "rescued": true
+  },
+  "E18": {
+   "rescued": true
+  },
+  "E20": {
+   "rescued": true
+  },
+  "E22": {
+   "rescued": true
+  },
+  "E01": {
+   "rescued": true
+  },
+  "E09": {
+   "rescued": true
+  },
+  "E10": {
+   "rescued": true
+  },
+  "E12": {
+   "rescued": true
+  },
+  "E13": {
+   "rescued": true
+  },
+  "E17": {
    "rescued": true
   }
  },
@@ -31,5 +73,5 @@
  },
  "local": true,
  "usable": true,
- "scalp_trim": 457
+ "scalp_trim": 0
 }

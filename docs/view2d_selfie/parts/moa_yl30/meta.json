@@ -48,6 +48,33 @@
   },
   "E20": {
    "rescued": true
+  },
+  "E01": {
+   "rescued": true
+  },
+  "E03": {
+   "rescued": true
+  },
+  "E04": {
+   "rescued": true
+  },
+  "E08": {
+   "rescued": true
+  },
+  "E10": {
+   "rescued": true
+  },
+  "E11": {
+   "rescued": true
+  },
+  "E18": {
+   "rescued": true
+  },
+  "E23": {
+   "rescued": true
+  },
+  "E05": {
+   "rescued": true
   }
  },
  "hair": {
@@ -61,5 +88,5 @@
  },
  "local": true,
  "usable": true,
- "scalp_trim": 5800
+ "scalp_trim": 3306
 }

@@ -37,12 +37,6 @@
   }
  },
  "expr": {
-  "E01": {
-   "rescued": true
-  },
-  "E02": {
-   "rescued": true
-  },
   "E03": {
    "rescued": true
   },
@@ -64,13 +58,13 @@
   "E13": {
    "rescued": true
   },
-  "E20": {
+  "E18": {
    "rescued": true
   },
-  "E21": {
+  "E22": {
    "rescued": true
   },
-  "E24": {
+  "E23": {
    "rescued": true
   }
  },
@@ -85,5 +79,5 @@
  },
  "local": true,
  "usable": true,
- "scalp_trim": 527
+ "scalp_trim": 0
 }

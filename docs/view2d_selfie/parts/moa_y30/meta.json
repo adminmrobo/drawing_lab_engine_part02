@@ -37,34 +37,7 @@
   }
  },
  "expr": {
-  "E01": {
-   "rescued": true
-  },
-  "E02": {
-   "rescued": true
-  },
-  "E03": {
-   "rescued": true
-  },
-  "E05": {
-   "rescued": true
-  },
-  "E07": {
-   "rescued": true
-  },
-  "E08": {
-   "rescued": true
-  },
-  "E10": {
-   "rescued": true
-  },
-  "E12": {
-   "rescued": true
-  },
   "E13": {
-   "rescued": true
-  },
-  "E15": {
    "rescued": true
   },
   "E18": {
@@ -74,6 +47,42 @@
    "rescued": true
   },
   "E23": {
+   "rescued": true
+  },
+  "E04": {
+   "rescued": true
+  },
+  "E06": {
+   "rescued": true
+  },
+  "E11": {
+   "rescued": true
+  },
+  "E16": {
+   "rescued": true
+  },
+  "E21": {
+   "rescued": true
+  },
+  "E01": {
+   "rescued": true
+  },
+  "E02": {
+   "rescued": true
+  },
+  "E03": {
+   "rescued": true
+  },
+  "E07": {
+   "rescued": true
+  },
+  "E10": {
+   "rescued": true
+  },
+  "E15": {
+   "rescued": true
+  },
+  "E22": {
    "rescued": true
   }
  },
@@ -88,5 +97,5 @@
  },
  "local": true,
  "usable": true,
- "scalp_trim": 682
+ "scalp_trim": 76
 }

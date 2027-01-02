@@ -19,16 +19,10 @@
   "E01": {
    "rescued": true
   },
-  "E02": {
-   "rescued": true
-  },
   "E03": {
    "rescued": true
   },
   "E06": {
-   "rescued": true
-  },
-  "E08": {
    "rescued": true
   },
   "E10": {
@@ -37,16 +31,13 @@
   "E13": {
    "rescued": true
   },
-  "E15": {
-   "rescued": true
-  },
-  "E17": {
-   "rescued": true
-  },
   "E18": {
    "rescued": true
   },
-  "E20": {
+  "E22": {
+   "rescued": true
+  },
+  "E23": {
    "rescued": true
   }
  },
