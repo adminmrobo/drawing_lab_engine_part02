@@ -286,7 +286,7 @@ group('bot',[['shorts','반바지']],()=>S.bot,v=>{S.bot=v});
 chips('botSoon',[['a','청바지'],['b','주름치마'],['c','조거 바지'],['d','슬랙스']],null,null,true);
 group('outer',[['foot','맨발']],()=>'foot',()=>{});
 chips('outerSoon',[['a','흰 가운'],['b','코트'],['c','카디건'],['d','목도리'],['e','운동화'],['f','부츠'],['g','로퍼']],null,null,true);
-const GEST=[['','손 내림'],['G1','손 흔들기'],['G2','브이'],['G3','엄지 척'],['G4','검지 들기'],['G5','주먹 불끈'],['G6','머리 콩']];group('gest',GEST,()=>S.gs,v=>{S.gs=v});
+const GEST=[['','손 내림'],['G1','손 흔들기'],['G2','브이'],['G3','엄지 척'],['G4','검지 들기'],['G5','주먹 불끈'],['G6','머리 콩']];group('gest',GEST,()=>S.gs,v=>{S.gs=v;S.gflip=false});
 group('hairStyle',[["H00", "기본 머리"], ["H01", "하프 업 컬"], ["H29", "하이 포니테일"], ["H08", "트윈 브레이드"], ["H12", "탑 액세서리"], ["H17", "풀 번"], ["H21", "비대칭 단발"], ["T01", "긴 생머리"], ["T02", "낮게 묶은 머리"], ["T03", "반묶음"]],()=>S.hs,v=>{S.hs=v});
 const SELFIE=[['front','정면 셀카',0,1,0,'bust'],['side','살짝 옆에서',30,1,0,'bust'],['close','얼굴 가까이',0,1,0,'face'],['tilt','고개 기울여',0,1,-8,'bust'],['up','상반신 넓게',0,1,0,'waist']];
 group('selfie',SELFIE.map(e=>[e[0],e[1]]),()=>{const e=SELFIE.find(e=>e[2]===S.yaw&&e[3]===S.dist&&e[4]===S.roll&&e[5]===S.shot);return e?e[0]:''},v=>{const e=SELFIE.find(e=>e[0]===v);S.yaw=e[2];S.dist=e[3];S.roll=e[4];S.shot=e[5];$('yaw').value=e[2];$('dist').value=e[3]*100;$('roll').value=e[4];turn(S.who,S.yaw>=15?'v30':'v00')});
@@ -339,7 +339,7 @@ function drawSelfie(t,alpha){const w=selfKey(),m=SF[w],live=S.sway&&!S.pause,now
   g.save();const T0=g.getTransform();if(tk){g.translate(512,1024);g.scale(1.06,1.06);g.translate(-512,-1024);g.translate(-TRK.yaw*TRK.flip*90,TRK.pitch*45);g.translate(m.cx,m.neck+140);g.rotate(TRK.roll*TRK.flip*0.6);g.translate(-m.cx,-m.neck-140)}g.translate(m.cx,1024);g.rotate(lean+nod*0.004);g.scale(1+pop,1+br*0.004+pop);g.translate(-m.cx,-1024);g.translate(0,br*2+nod*2.5);
   // 고개 값, 카메라 기울임, 거리 어느 것으로든 그림의 아래 끝이 화면 아래 끝보다 올라오면, 화면에서 잰 만큼 그림을 내린다
   {const F=g.getTransform(),W=g.canvas.width,H=g.canvas.height,pa=F.transformPoint({x:0,y:1024}),pb=F.transformPoint({x:1024,y:1024}),sl=(pb.y-pa.y)/((pb.x-pa.x)||1),gap=H-Math.min(pa.y-sl*pa.x,pa.y+sl*(W-pa.x))+1;if(gap>0)g.setTransform(new DOMMatrix().translate(0,gap).multiply(F))}
-  const put=(n,o)=>{const im=simg(w,n);if(!ok(im))return false;o=o||{};g.save();g.globalAlpha=alpha*(o.a==null?1:o.a);if(o.rot){const px=o.px==null?m.cx:o.px,py=o.py==null?m.neck:o.py;g.translate(px,py);g.rotate(o.rot);g.translate(-px,-py)}g.drawImage(im,0,o.dy||0);if(o.ext)g.drawImage(im,0,1020,1024,1,0,1023+(o.dy||0),1024,220);g.restore();return true};
+  const put=(n,o)=>{const im=simg(w,n);if(!ok(im))return false;o=o||{};g.save();g.globalAlpha=alpha*(o.a==null?1:o.a);if(o.flip){g.translate(2*m.cx,0);g.scale(-1,1)}if(o.rot){const px=o.px==null?m.cx:o.px,py=o.py==null?m.neck:o.py;g.translate(px,py);g.rotate(o.rot);g.translate(-px,-py)}g.drawImage(im,0,o.dy||0);if(o.ext)g.drawImage(im,0,1020,1024,1,0,1023+(o.dy||0),1024,220);g.restore();return true};
   const face=(sx,a)=>{const E=sx!=='B'&&m.expr[sx]?sx:null;if(E&&put(E,{a,ext:1}))return E;put('B',{a,ext:1});if(!E){const c01=x=>x<0?0:x>1?1:x,ms=c01(AV.mouth/0.4),mw=c01((AV.mouth-0.4)/0.6),eh=c01(AV.eye/0.5),ec=c01((AV.eye-0.5)/0.5);const P=m.patch||{};/* 위·아래 그림처럼 조각이 적은 묶음은 있는 조각으로 대신한다 */if(P.mouth_small){if(ms>0.02)put('p_mouth_small',{a:a*ms});if(mw>0.02)put('p_mouth_wide',{a:a*mw})}else if(AV.mouth>0.2&&P.mouth_wide)put('p_mouth_wide',{a:a*c01((AV.mouth-0.2)/0.15)});if(P.eyes_half){if(eh>0.02&&ec<0.98)put('p_eyes_half',{a:a*eh});if(ec>0.02)put('p_eyes_closed',{a:a*ec})}else if(AV.eye>0.3&&P.eyes_closed)put('p_eyes_closed',{a:a*c01((AV.eye-0.3)/0.2)});if(AV.wink>0.02&&(P.wink||P.eyes_closed))put(P.wink?'p_wink':'p_eyes_closed',{a:a*AV.wink})}return null};
   // 머리카락은 아래로 늘어진다. 고개가 기울면 턱 아래의 머리카락은 기운 만큼 옆으로 밀려 곧게 드리우고, 움직임에는 한 박자 늦게 따라온다. 턱 위는 머리에 붙어 그대로 간다
   const tiltNow=(tk?TRK.roll*TRK.flip*0.6:0)+lean+S.roll*Math.PI/180,sway=Math.max(-0.3,Math.min(0.3,tiltNow*0.8-hl*1.6));
@@ -352,7 +352,7 @@ function drawSelfie(t,alpha){const w=selfKey(),m=SF[w],live=S.sway&&!S.pause,now
   let E;if(TR.sxPrev!==null&&xf<1){face(TR.sxPrev,1);E=face(S.sx,xf)}else E=face(S.sx,1);
   if(S.hair){if(old)hair(old,'front',1-hf,0);hair(S.hs,'front',old?hf:1,old?drop:0)}
   // 손짓: 아래에서 올라오며 나타나고, 손 흔들기는 팔꿈치 쪽(그림 아래 끝)을 축으로 좌우로 흔든다
-  if(GS.cur&&GS.a>0.01&&m.gesture&&m.gesture[GS.cur]){const q=m.gesture[GS.cur],e2=GS.a*GS.a*(3-2*GS.a);put('g_'+GS.cur,{a:e2,dy:(1-e2)*90,px:q.pivot[0],py:q.pivot[1]+60,rot:(1-e2)*0.18+(live?(GS.cur==='G1'?Math.sin(t*7)*0.07:Math.sin(t*2.1)*0.012):0),ext:1})}
+  if(GS.cur&&GS.a>0.01&&m.gesture&&m.gesture[GS.cur]){const q=m.gesture[GS.cur],e2=GS.a*GS.a*(3-2*GS.a);put('g_'+GS.cur,{a:e2,dy:(1-e2)*90,px:q.pivot[0],py:q.pivot[1]+60,rot:(1-e2)*0.18+(live?(GS.cur==='G1'?Math.sin(t*7)*0.07:Math.sin(t*2.1)*0.012):0),ext:1,flip:GS.flip})}
   if(E&&m.expr[E].fx)put(E+'_fx',{a:xf,dy:live?Math.sin(t*3)*2:0});
   g.restore();
 }
@@ -395,27 +395,33 @@ function paintCam(cn,c){const d=DEV[c.dev],keep={ang:S.ang,cam:S.cam,shot:S.shot
 buildCams();
 
 // 내 얼굴 따라 하기: 웹캠 영상에서 얼굴 값(고개 각도, 눈 감김, 입 벌림, 웃음)을 읽어 캐릭터 상태로 옮긴다. 영상은 밖으로 보내지 않는다.
-const AV={eye:0,mouth:0,wink:0,te:0,tm:0,tw:0};const GS={cur:'',a:0};
+const AV={eye:0,mouth:0,wink:0,te:0,tm:0,tw:0};const GS={cur:'',a:0,flip:false};
 const TRK={demo:false,on:false,fl:null,stream:null,lastT:-1,seen:false,roll:0,rollSlow:0,yaw:0,pitch:0,flip:1,want:'B',wantT:0};
 const TRK_MODEL='https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
 const TRK_HAND='https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task';
 // 웹캠에 비친 손 모양 → 손짓 그림. 같은 모양이 두 번 이어서 잡히면 바꾸고, 손이 0.7초 안 보이면 내린다
 const HANDMAP={Open_Palm:'G1',Victory:'G2',Thumb_Up:'G3',Pointing_Up:'G4',Closed_Fist:'G5'};
-function handPick(name,now){const g=HANDMAP[name]||'';if(g){TRK.hSeen=now;if(g===TRK.hLast){if(S.gs!==g){S.gs=g;return true}}TRK.hLast=g}else{TRK.hLast='';if(S.gs&&TRK.hOwn&&now-(TRK.hSeen||0)>700){S.gs='';return true}}return false}
+function handPick(name,now,flip){const g=HANDMAP[name]||'',k=g+(flip?'f':'');if(g){TRK.hSeen=now;if(k===TRK.hLast){if(S.gs!==g||!!S.gflip!==!!flip){S.gs=g;S.gflip=!!flip;return true}}TRK.hLast=k}else{TRK.hLast='';if(S.gs&&TRK.hOwn&&now-(TRK.hSeen||0)>700){S.gs='';S.gflip=false;return true}}return false}
+// 두 손까지 본다. 알아본 손 모양이 있는 손을 고르고, 내 왼손이면 손짓 그림을 좌우로 뒤집어 화면 왼쪽에 그린다(거울처럼).
+// 인식기는 좌우가 뒤집힌 영상을 기준으로 이름을 붙이므로, 뒤집지 않은 웹캠 영상에서 'Right'는 내 왼손이다. '좌우 반대로'를 누르면 이것도 반대로 된다.
+function handRead(h){const gs=h&&h.gestures||[],hd=h&&(h.handedness||h.handednesses)||[];for(let i=0;i<gs.length;i++){const c=gs[i]&&gs[i][0];if(c&&c.score>0.5&&HANDMAP[c.categoryName]){const lab=hd[i]&&hd[i][0]&&hd[i][0].categoryName;return [c.categoryName,(lab==='Right')!==(TRK.flip<0)]}}return ['',false]}
+// 카메라와 이어졌을 때: 짧은 효과음 두 음과 화면 위 알림
+function linkChime(){try{const a=TRK.ac;if(!a)return;const t=a.currentTime;[[880,0],[1318.5,0.13]].forEach(([f,d])=>{const o=a.createOscillator(),v=a.createGain();o.type='sine';o.frequency.value=f;v.gain.setValueAtTime(0.0001,t+d);v.gain.exponentialRampToValueAtTime(0.18,t+d+0.02);v.gain.exponentialRampToValueAtTime(0.0001,t+d+0.32);o.connect(v).connect(a.destination);o.start(t+d);o.stop(t+d+0.35)})}catch(e){}}
+function toast(msg){let e=$('toast');if(!e){e=document.createElement('div');e.id='toast';e.setAttribute('role','status');e.style.cssText='position:fixed;left:50%;top:18px;transform:translateX(-50%);background:#0b6b5c;color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.18);z-index:50;transition:opacity .4s;max-width:90vw;text-align:center';document.body.appendChild(e)}e.textContent=msg;e.style.opacity='1';clearTimeout(toast.t);toast.t=setTimeout(()=>{e.style.opacity='0'},2800)}
 const TRK_HELP=$('trkNote').textContent;
-async function trkStart(){const note=$('trkNote'),v=$('trkv');demoStop();
+async function trkStart(){const note=$('trkNote'),v=$('trkv');demoStop();try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){TRK.ac=TRK.ac||new AC();TRK.ac.resume()}}catch(e){}
   try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw Object.assign(new Error('이 브라우저는 카메라를 쓸 수 없습니다'),{name:'NoMedia'});
     note.textContent='카메라를 켜는 중입니다…';TRK.stream=await navigator.mediaDevices.getUserMedia({video:{width:480,height:360,facingMode:'user'},audio:false});v.srcObject=TRK.stream;await v.play();
     if(!TRK.fl){note.textContent='얼굴 인식 모델을 받는 중입니다…';const mp=await import('./vendor/mediapipe/vision_bundle.mjs'),fs=await mp.FilesetResolver.forVisionTasks('vendor/mediapipe/wasm');
       const opt=d=>({baseOptions:{modelAssetPath:TRK_MODEL,delegate:d},runningMode:'VIDEO',numFaces:1,outputFaceBlendshapes:true,outputFacialTransformationMatrixes:true});
       try{TRK.fl=await mp.FaceLandmarker.createFromOptions(fs,opt('GPU'))}catch(e){TRK.fl=await mp.FaceLandmarker.createFromOptions(fs,opt('CPU'))}
       // 손 모양 인식은 덤이다: 못 불러와도 얼굴 따라 하기는 그대로 된다
-      try{const ho=d=>({baseOptions:{modelAssetPath:TRK_HAND,delegate:d},runningMode:'VIDEO',numHands:1});try{TRK.gr=await mp.GestureRecognizer.createFromOptions(fs,ho('GPU'))}catch(e){TRK.gr=await mp.GestureRecognizer.createFromOptions(fs,ho('CPU'))}}catch(e){TRK.gr=null}}
-    if(!TRK.stream)return;TRK.on=true;S.talk=false;S.sx='B';S.shot=S.shot==='face'?'face':'bust';S.yaw=0;$('yaw').value=0;turn(S.who,'v00');TRK.hOwn=true;TRK.hLast='';note.textContent='따라 하는 중입니다. 얼굴이 화면 가운데 오게 해 주세요. 고개가 반대로 움직이면 "좌우 반대로"를 누르세요.'+(TRK.gr?' 손을 펴거나 브이·엄지·검지·주먹을 보이면 손짓도 따라 합니다.':' (손 모양 인식은 불러오지 못해 얼굴만 따라 합니다.)');sync()}
+      try{const ho=d=>({baseOptions:{modelAssetPath:TRK_HAND,delegate:d},runningMode:'VIDEO',numHands:2});try{TRK.gr=await mp.GestureRecognizer.createFromOptions(fs,ho('GPU'))}catch(e){TRK.gr=await mp.GestureRecognizer.createFromOptions(fs,ho('CPU'))}}catch(e){TRK.gr=null}}
+    if(!TRK.stream)return;TRK.on=true;S.talk=false;S.sx='B';S.shot=S.shot==='face'?'face':'bust';S.yaw=0;$('yaw').value=0;turn(S.who,'v00');TRK.hOwn=true;TRK.hLast='';linkChime();toast('카메라와 연동됐습니다'+(TRK.gr?' · 얼굴과 손을 따라 합니다':' · 얼굴을 따라 합니다'));note.textContent='따라 하는 중입니다. 얼굴이 화면 가운데 오게 해 주세요. 고개가 반대로 움직이면 "좌우 반대로"를 누르세요.'+(TRK.gr?' 손을 펴거나 브이·엄지·검지·주먹을 보이면 손짓도 따라 합니다.':' (손 모양 인식은 불러오지 못해 얼굴만 따라 합니다.)');sync()}
   catch(e){trkStop();note.textContent='켜지 못했습니다. '+(e&&e.name==='NotAllowedError'?'카메라 사용을 허락해야 합니다.':e&&(e.name==='NotFoundError'||e.name==='NoMedia')?'쓸 수 있는 카메라를 찾지 못했습니다.':'얼굴 인식 모델을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.')}}
-function trkStop(){if(TRK.hOwn&&S.gs){S.gs=''}TRK.hOwn=false;TRK.on=false;AV.te=AV.tm=AV.tw=0;if(TRK.stream){TRK.stream.getTracks().forEach(t=>t.stop());TRK.stream=null}const v=$('trkv');v.srcObject=null;TRK.roll=TRK.rollSlow=TRK.yaw=TRK.pitch=0;TRK.seen=false;S.eyes=0;S.mouth=0;$('trkNote').textContent=TRK_HELP;sync()}
+function trkStop(){if(TRK.hOwn&&S.gs){S.gs='';S.gflip=false}TRK.hOwn=false;TRK.on=false;AV.te=AV.tm=AV.tw=0;if(TRK.stream){TRK.stream.getTracks().forEach(t=>t.stop());TRK.stream=null}const v=$('trkv');v.srcObject=null;TRK.roll=TRK.rollSlow=TRK.yaw=TRK.pitch=0;TRK.seen=false;S.eyes=0;S.mouth=0;$('trkNote').textContent=TRK_HELP;sync()}
 function trkStep(dt){if(!TRK.on||!TRK.fl)return;const v=$('trkv');if(v.readyState<2||v.currentTime===TRK.lastT)return;TRK.lastT=v.currentTime;let r;const tn=performance.now();try{r=TRK.fl.detectForVideo(v,tn)}catch(e){return}
-  if(TRK.gr&&tn-(TRK.hT||0)>140){TRK.hT=tn;try{const h=TRK.gr.recognizeForVideo(v,tn),c=h&&h.gestures&&h.gestures[0]&&h.gestures[0][0];if(handPick(c&&c.score>0.55?c.categoryName:'',tn))sync()}catch(e){}}
+  if(TRK.gr&&tn-(TRK.hT||0)>140){TRK.hT=tn;try{const hr=handRead(TRK.gr.recognizeForVideo(v,tn));if(handPick(hr[0],tn,hr[1]))sync()}catch(e){}}
   const seen=!!(r&&r.faceBlendshapes&&r.faceBlendshapes.length);if(seen!==TRK.seen){TRK.seen=seen;$('trkNote').textContent=seen?'따라 하는 중입니다. 고개가 반대로 움직이면 "좌우 반대로"를 누르세요.':'얼굴이 보이지 않습니다. 카메라 앞으로 와 주세요.'}
   if(!seen){TRK.roll*=0.9;TRK.yaw*=0.9;TRK.pitch*=0.9;return}
   const b={};for(const c of r.faceBlendshapes[0].categories)b[c.categoryName]=c.score;
@@ -491,7 +497,7 @@ function frame(ms){
   trkStep(dt);demoStep(now);$('trk').setAttribute('aria-pressed',String(TRK.on));
   if(!((TRK.on&&TRK.seen)||TRK.demo)){const bt=S.blinkT,mo=S.talk?S.talkMouth:S.mouth;AV.tw=bt<0&&S.eyes===3?1:0;AV.te=bt>=0?Math.sin(Math.PI*Math.min(1,bt/0.16)):S.eyes===1?1:S.eyes===2?0.5:0;AV.tm=[0,0.4,1][mo]}
   {const rd=Math.min(0.1,now-(frame.a||now));frame.a=now;const go=(k,t,r)=>{AV[k]+=(AV[t]-AV[k])*Math.min(1,rd*r)};go('eye','te',S.blinkT>=0||TRK.demo?40:AV.te>AV.eye?22:16);go('mouth','tm',S.talk||TRK.demo?20:14);go('wink','tw',18)}
-  {const rd2=Math.min(0.1,now-(frame.g||now));frame.g=now;const wantG=SF[S.who]&&SF[S.who].gesture&&SF[S.who].gesture[S.gs]?S.gs:'';if(GS.cur!==wantG){GS.a-=rd2/0.16;if(GS.a<=0){GS.a=0;GS.cur=wantG;if(wantG)simg(S.who,'g_'+wantG)}}else if(GS.cur)GS.a=Math.min(1,GS.a+rd2/0.28)}
+  {const rd2=Math.min(0.1,now-(frame.g||now));frame.g=now;const wantG=SF[S.who]&&SF[S.who].gesture&&SF[S.who].gesture[S.gs]?S.gs:'';if(GS.cur!==wantG||(wantG&&GS.flip!==!!S.gflip)){GS.a-=rd2/0.16;if(GS.a<=0){GS.a=0;GS.cur=wantG;GS.flip=!!S.gflip;if(wantG)simg(S.who,'g_'+wantG)}}else if(GS.cur)GS.a=Math.min(1,GS.a+rd2/0.28)}
   linkDraw();mapDraw();$('demo2').setAttribute('aria-pressed',String(TRK.demo));
   if(TRK.on||TRK.demo)S.blinkT=-1;else if(S.blinkT>=0){S.blinkT+=dt;if(S.blinkT>0.16)S.blinkT=-1}
   else if(S.auto&&!S.pause){S.nextBlink-=dt;if(S.nextBlink<=0){S.blinkT=0;S.nextBlink=Math.random()<0.18?0.28:2.2+Math.random()*3}}
