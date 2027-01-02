@@ -14,7 +14,17 @@
   "hair front",
   "fx"
  ],
- "patch": {},
+ "patch": {
+  "eyes_closed": {
+   "pieces": 7
+  },
+  "mouth_small": {
+   "pieces": 4
+  },
+  "mouth_wide": {
+   "pieces": 3
+  }
+ },
  "expr": {
   "E02": {
    "rescued": true
@@ -60,6 +70,12 @@
   },
   "E17": {
    "rescued": true
+  },
+  "E04": {
+   "rescued": true
+  },
+  "E25": {
+   "rescued": true
   }
  },
  "hair": {
@@ -85,7 +101,7 @@
    "restack_overlap": 0.994
   }
  },
- "mouth_top": null,
+ "mouth_top": 371,
  "scalp_cover": {
   "H00": 0,
   "H01": 0,

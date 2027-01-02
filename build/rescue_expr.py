@@ -8,7 +8,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from cut_selfie import fg,soft,save
 from scipy import ndimage as ND
 # 눈으로 보고 뺀 것: 손이 얼굴을 가리거나 얼굴이 뭉개진 그림
-DROP={'haru_y90': ('E21',), 'haru_yl60': ('E21',), 'sia_y90': ('E21', 'E24'), 'moa_yl60': ('E21',), 'moa_yl90': ('E21',), 'teacher_y90': ('E21',), 'haru_yl90': ('E17', 'E21'), 'teacher_y60': ('E09',), 'moa_y90': ('E21',), 'sia_yl60': ('E21',), 'teacher_yl90': ('E01', 'E02', 'E03', 'E04', 'E05', 'E06', 'E07', 'E08', 'E09', 'E10', 'E11', 'E12', 'E13', 'E14', 'E15', 'E16', 'E17', 'E18', 'E19', 'E20', 'E21', 'E22', 'E23', 'E24')}
+DROP={'haru_y90': ('E21',), 'haru_yl60': ('E21',), 'sia_y90': ('E21', 'E24'), 'moa_yl60': ('E21',), 'moa_yl90': ('E21',), 'teacher_y90': ('E21',), 'haru_yl90': ('E17', 'E21'), 'teacher_y60': ('E09',), 'moa_y90': ('E21',), 'sia_yl60': ('E21',)}  # 작화선생 왼쪽 90도는 로컬 표정을 모두 뺐었다(턱 이음새). GPT가 밑그림을 지키며 그린 표정으로 다시 채운다
 src,odir,s=sys.argv[1:4];d=f'{odir}/{s}';M=json.load(open(f'{d}/meta.json',encoding='utf-8'));T,N,CX=M['top'],M['neck'],M['cx']
 def rgb(p):
     im=Image.open(p).convert('RGBA');bg=Image.new('RGBA',im.size,'white');bg.alpha_composite(im);return np.array(bg.convert('RGB'))
