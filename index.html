@@ -79,7 +79,7 @@ main{max-width:1240px;margin:0 auto;padding:28px 20px 64px}h1{font-size:clamp(26
 <svg id="mapTop" viewBox="0 0 300 236" role="group" aria-label="위에서 본 카메라 자리. 자리를 눌러 옮길 수 있음" style="width:100%;max-width:340px;display:block;margin:0 auto"></svg>
 <p class="hint" id="mapNote" role="status"></p></div>
 <div class="row"><h3>카메라 높이(앵글)</h3><div class="chips" id="angle"></div>
-<p class="hint">위에서 내려다보면 머리 쪽이, 아래에서 올려다보면 턱과 어깨 쪽이 커 보입니다. 지금은 정면 그림의 위쪽과 아래쪽 폭을 다르게 늘여 흉내 낸 것이고, 실제로 위와 아래에서 본 그림은 준비 중입니다.</p></div>
+<p class="hint" id="angNote" role="status"></p></div>
 <div class="row"><h3>셀카 미리 맞춤과 미세 조절</h3>
 <div class="chips" id="selfie" style="margin-bottom:6px"></div>
 <p class="hint">옆 회전은 그림이 있는 정면과 30도 사이를 오갑니다. 15도를 넘으면 30도 그림으로 바뀝니다.</p>
@@ -135,7 +135,7 @@ main{max-width:1240px;margin:0 auto;padding:28px 20px 64px}h1{font-size:clamp(26
 <tr><th>흔들림</th><td>고정되어 흔들리지 않는다</td><td>손에 들어 조금 기울고 흔들린다</td></tr>
 <tr><th>높이(앵글)</th><td>눈높이보다 조금 위에서 내려다본다. 머리 쪽이 조금 커 보인다</td><td>가슴 높이에서 올려다본다. 턱과 어깨 쪽이 커 보인다</td></tr>
 </tbody></table>
-<p class="hint">높이에 따른 차이는 지금 정면 그림의 위쪽과 아래쪽 폭을 다르게 늘여 흉내 낸 것입니다. 위에서 본 그림과 아래에서 본 그림을 따로 만들면 턱 밑이나 정수리가 실제로 보이게 됩니다. 그 그림은 준비 중입니다.</p>
+<p class="hint">캐릭터1(하루)의 폰 화면은 아래에서 올려다본 그림을 따로 써서 턱 밑이 보입니다. 다른 캐릭터와 웹캠 화면은 정면 그림의 위쪽과 아래쪽 폭을 다르게 늘여 흉내 낸 것입니다.</p>
 <h3>실제로 쓰려면 무엇을 이어야 하나</h3>
 <table class="lkt"><thead><tr><th>이을 것</th><th>지금 상태</th></tr></thead><tbody>
 <tr><td>컴퓨터의 웹캠 → 이 화면</td><td>들어 있습니다. "내 카메라로 잇기"를 누르고 카메라 사용을 허락하면 됩니다.</td></tr>
@@ -205,12 +205,16 @@ const $=id=>document.getElementById(id),key=(w,a,p)=>w+'_'+a+'/'+p;
 function fetchSet(w,a){for(const p of PARTS){const k=key(w,a,p);if(IMG[k])continue;const im=new Image();want++;im.onload=()=>{done++};im.onerror=()=>{done++;failed++};im.src=BASE+w+'_'+a+'/'+p+'.webp';IMG[k]=im}}
 fetch(BASE+'landmarks.json').then(r=>r.json()).then(j=>{LM=j}).catch(()=>{});
 for(const [w] of WHO)loadSelfie(w);
+// 위에서·아래에서 본 그림 묶음(있는 캐릭터만). 카메라 높이가 12도를 넘으면 이 그림으로 바꿔 끼운다
+function selfKey(){const p=S.pitch,w=S.who;return w+(p>=12&&SF[w+'_hi']?'_hi':p<=-12&&SF[w+'_lo']?'_lo':'')}
+function tiltK(){return useSelfie()&&selfKey()!==S.who?0:S.pitch/30*0.3}
+for(const w of['haru_hi','haru_lo'])fetch(SBASE+w+'/meta.json').then(r=>r.ok?r.json():null).then(j=>{if(!j)return;SF[w]=j;for(const n of['B','hair_H00_back','hair_H00_front',...Object.keys(j.patch).map(k=>'p_'+k)])simg(w,n);sync()}).catch(()=>{});
 fetchSet(S.who,S.ang);setTimeout(()=>{for(const [w] of WHO)for(const a of['v00','v30'])fetchSet(w,a)},600);
 function chips(id,list,get,set,soon){const el=$(id);el.textContent='';for(const [v,label] of list){const b=document.createElement('button');b.textContent=label;if(soon){b.disabled=true;b.title='그림 준비 중'}else{b.setAttribute('aria-pressed',get()===v);b.onclick=()=>{set(v);sync()}}b.dataset.v=String(v);el.appendChild(b)}el._get=get}
 const GROUPS=[];
 function group(id,list,get,set){chips(id,list,get,set);GROUPS.push(id)}
 function sync(){for(const id of GROUPS){const el=$(id);[...el.children].forEach(c=>c.setAttribute('aria-pressed',String(el._get())===c.dataset.v))}group('talkSize',[[0,'작게'],[1,'보통'],[2,'크게']],()=>S.talkSize,v=>{S.talkSize=+v});
-for(const id of['talk','auto','sway','pause'])$(id).setAttribute('aria-pressed',S[id]);$('yawO').textContent=S.yaw+'도';$('distO').textContent=S.dist.toFixed(1)+'배';$('rollO').textContent=S.roll+'도';$('pitchO').textContent=angName(S.pitch)+(S.pitch?' '+Math.abs(S.pitch):'');modeSync();const has=!!SF[S.who];{const gh=has&&SF[S.who].gesture;[...$('gest').children].forEach(c=>{c.disabled=!gh&&c.dataset.v!==''});$('gestNote').textContent=gh?'밑그림에 아래팔과 손만 더 그린 뒤, 달라진 곳만 잘라 머리카락 위에 얹었습니다. 표정이나 머리 모양과 함께 고를 수 있습니다.':'이 캐릭터의 손짓 그림은 준비 중입니다.'}[...$('exprSoon').children].forEach(c=>{c.disabled=!has||!SF[S.who].expr[c.dataset.v]});[...$('hairStyle').children].forEach(c=>{c.disabled=!has&&c.dataset.v!=='H00';c.style.display=c.dataset.v==='H00'||(has?!!SF[S.who].hair[c.dataset.v]:c.dataset.v[0]==='H')?'':'none'});$('selfNote').textContent=has?'':'이 인물의 셀카 크기 그림(표정 24종·머리 모양)은 준비 중입니다. 지금은 전신 그림에서 자른 얼굴을 보여 줍니다.'}
+for(const id of['talk','auto','sway','pause'])$(id).setAttribute('aria-pressed',S[id]);$('yawO').textContent=S.yaw+'도';$('distO').textContent=S.dist.toFixed(1)+'배';$('rollO').textContent=S.roll+'도';$('pitchO').textContent=angName(S.pitch)+(S.pitch?' '+Math.abs(S.pitch):'');modeSync();{const real=!!SF[S.who+'_hi']&&S.mode==='sit';$('angNote').textContent=real?'이 캐릭터는 위와 아래에서 본 그림이 따로 있습니다. 위에서는 정수리가, 아래에서는 턱 밑이 보입니다. 시험 묶음이라 기본 얼굴, 눈 감음, 입 벌림, 기쁨, 놀람, 기본 머리만 있고, 다른 표정·머리 모양·손짓을 고르면 기본으로 보입니다.':'위에서 내려다보면 머리 쪽이, 아래에서 올려다보면 턱과 어깨 쪽이 커 보입니다. 이 화면은 정면 그림의 위쪽과 아래쪽 폭을 다르게 늘여 흉내 낸 것입니다. 위와 아래에서 본 그림은 지금 캐릭터1(하루)의 앉아서 방송에만 있습니다.'}const has=!!SF[S.who];{const gh=has&&SF[S.who].gesture;[...$('gest').children].forEach(c=>{c.disabled=!gh&&c.dataset.v!==''});$('gestNote').textContent=gh?'밑그림에 아래팔과 손만 더 그린 뒤, 달라진 곳만 잘라 머리카락 위에 얹었습니다. 표정이나 머리 모양과 함께 고를 수 있습니다.':'이 캐릭터의 손짓 그림은 준비 중입니다.'}[...$('exprSoon').children].forEach(c=>{c.disabled=!has||!SF[S.who].expr[c.dataset.v]});[...$('hairStyle').children].forEach(c=>{c.disabled=!has&&c.dataset.v!=='H00';c.style.display=c.dataset.v==='H00'||(has?!!SF[S.who].hair[c.dataset.v]:c.dataset.v[0]==='H')?'':'none'});$('selfNote').textContent=has?'':'이 인물의 셀카 크기 그림(표정 24종·머리 모양)은 준비 중입니다. 지금은 전신 그림에서 자른 얼굴을 보여 줍니다.'}
 function turn(w,a){if(w===S.who&&a===S.ang)return;if(w!==S.who&&!SF[w]){S.sx='B';S.hs='H00'}if(w!==S.who&&SF[w]&&!SF[w].hair[S.hs])S.hs='H00';S.prev={who:S.who,ang:S.ang};S.fade=0;S.who=w;S.ang=a;fetchSet(w,a)}
 group('mode',[['sit','앉아서 방송 — 얼굴과 상반신'],['stand','서서 방송 — 전신']],()=>S.mode,v=>setMode(v));
 group('who',WHO,()=>S.who,v=>turn(v,S.ang));[...$('who').children].forEach(b=>{const i=new Image();i.src='face_'+b.dataset.v+'.webp';i.alt='';b.prepend(i)});
@@ -268,7 +272,7 @@ function drawChar(w,a,t,alpha){
 }
 function useSelfie(){return !!SF[S.who]&&S.ang==='v00'&&(S.shot==='bust'||S.shot==='face')}
 const TR={who:'',hs:'H00',hsPrev:null,hsT:-9,sx:'B',sxPrev:null,sxT:-9,nod:0,lastMouth:0};
-function drawSelfie(t,alpha){const w=S.who,m=SF[w],live=S.sway&&!S.pause,now=performance.now()/1000;
+function drawSelfie(t,alpha){const w=selfKey(),m=SF[w],live=S.sway&&!S.pause,now=performance.now()/1000;
   // 머리 모양·표정이 바뀐 때를 적어 두고, 0.3초 동안 앞 그림을 흐리게 지우며 새 그림을 올린다
   if(TR.who!==w){TR.who=w;TR.hs=S.hs;TR.sx=S.sx;TR.hsPrev=TR.sxPrev=null}
   if(TR.hs!==S.hs){TR.hsPrev=TR.hs;TR.hs=S.hs;TR.hsT=now}
@@ -282,10 +286,10 @@ function drawSelfie(t,alpha){const w=S.who,m=SF[w],live=S.sway&&!S.pause,now=per
   // 고개 값, 카메라 기울임, 거리 어느 것으로든 그림의 아래 끝이 화면 아래 끝보다 올라오면, 화면에서 잰 만큼 그림을 내린다
   {const F=g.getTransform(),W=g.canvas.width,H=g.canvas.height,pa=F.transformPoint({x:0,y:1024}),pb=F.transformPoint({x:1024,y:1024}),sl=(pb.y-pa.y)/((pb.x-pa.x)||1),gap=H-Math.min(pa.y-sl*pa.x,pa.y+sl*(W-pa.x))+1;if(gap>0)g.setTransform(new DOMMatrix().translate(0,gap).multiply(F))}
   const put=(n,o)=>{const im=simg(w,n);if(!ok(im))return false;o=o||{};g.save();g.globalAlpha=alpha*(o.a==null?1:o.a);if(o.rot){const px=o.px==null?m.cx:o.px,py=o.py==null?m.neck:o.py;g.translate(px,py);g.rotate(o.rot);g.translate(-px,-py)}g.drawImage(im,0,o.dy||0);if(o.ext)g.drawImage(im,0,1020,1024,1,0,1023+(o.dy||0),1024,220);g.restore();return true};
-  const face=(sx,a)=>{const E=sx!=='B'&&m.expr[sx]?sx:null;if(E&&put(E,{a,ext:1}))return E;put('B',{a,ext:1});if(!E){const c01=x=>x<0?0:x>1?1:x,ms=c01(AV.mouth/0.4),mw=c01((AV.mouth-0.4)/0.6),eh=c01(AV.eye/0.5),ec=c01((AV.eye-0.5)/0.5);if(ms>0.02)put('p_mouth_small',{a:a*ms});if(mw>0.02)put('p_mouth_wide',{a:a*mw});if(eh>0.02&&ec<0.98)put('p_eyes_half',{a:a*eh});if(ec>0.02)put('p_eyes_closed',{a:a*ec});if(AV.wink>0.02)put('p_wink',{a:a*AV.wink})}return null};
+  const face=(sx,a)=>{const E=sx!=='B'&&m.expr[sx]?sx:null;if(E&&put(E,{a,ext:1}))return E;put('B',{a,ext:1});if(!E){const c01=x=>x<0?0:x>1?1:x,ms=c01(AV.mouth/0.4),mw=c01((AV.mouth-0.4)/0.6),eh=c01(AV.eye/0.5),ec=c01((AV.eye-0.5)/0.5);const P=m.patch||{};/* 위·아래 그림처럼 조각이 적은 묶음은 있는 조각으로 대신한다 */if(P.mouth_small){if(ms>0.02)put('p_mouth_small',{a:a*ms});if(mw>0.02)put('p_mouth_wide',{a:a*mw})}else if(AV.mouth>0.2)put('p_mouth_wide',{a:a*c01((AV.mouth-0.2)/0.15)});if(P.eyes_half){if(eh>0.02&&ec<0.98)put('p_eyes_half',{a:a*eh});if(ec>0.02)put('p_eyes_closed',{a:a*ec})}else if(AV.eye>0.3)put('p_eyes_closed',{a:a*c01((AV.eye-0.3)/0.2)});if(AV.wink>0.02)put(P.wink?'p_wink':'p_eyes_closed',{a:a*AV.wink})}return null};
   // 머리카락은 아래로 늘어진다. 고개가 기울면 턱 아래의 머리카락은 기운 만큼 옆으로 밀려 곧게 드리우고, 움직임에는 한 박자 늦게 따라온다. 턱 위는 머리에 붙어 그대로 간다
   const tiltNow=(tk?TRK.roll*TRK.flip*0.6:0)+lean+S.roll*Math.PI/180,sway=Math.max(-0.3,Math.min(0.3,tiltNow*0.8-hl*1.6));
-  const hair=(hs,side,a,dy)=>{const im=simg(w,'hair_'+hs+'_'+side);if(!ok(im))return;const sk=side==='back'?sway*1.15:sway,y0=m.neck+(dy||0);g.save();g.globalAlpha=alpha*a;
+  const hair=(hs,side,a,dy)=>{if(!m.hair[hs])hs='H00';const im=simg(w,'hair_'+hs+'_'+side);if(!ok(im))return;const sk=side==='back'?sway*1.15:sway,y0=m.neck+(dy||0);g.save();g.globalAlpha=alpha*a;
     // 뒷머리는 제자리 그림을 먼저 깔아, 밀려난 자리에 흰 바탕이 드러나지 않게 한다
     if(side==='back'){g.drawImage(im,0,dy||0);g.drawImage(im,0,1020,1024,1,0,1023+(dy||0),1024,220)}else{g.save();g.beginPath();g.rect(-400,-400,1824,y0+401);g.clip();g.drawImage(im,0,dy||0);g.restore()}
     g.beginPath();g.rect(-600,y0,2224,1500);g.clip();g.transform(1,0,sk,1,-sk*y0,0);g.drawImage(im,0,dy||0);g.drawImage(im,0,1020,1024,1,0,1023+(dy||0),1024,220);g.restore()};
@@ -298,7 +302,7 @@ function drawSelfie(t,alpha){const w=S.who,m=SF[w],live=S.sway&&!S.pause,now=per
   if(E&&m.expr[E].fx)put(E+'_fx',{a:xf,dy:live?Math.sin(t*3)*2:0});
   g.restore();
 }
-function view(){if(useSelfie()){const m=SF[S.who];let y0=0,y1=1024;if(S.shot==='face'){y0=m.top-70;y1=m.neck+40}return {k:1024/(y1-y0)*S.dist,cx:S.shot==='face'?m.cx:512,cy:(y0+y1)/2,m:{},self:true}}const m=LM[S.who+'_'+S.ang]||{top:140,feet:1408,cx:512,neck:318},H=m.feet-m.top;
+function view(){if(useSelfie()){const m=SF[selfKey()];let y0=0,y1=1024;if(S.shot==='face'){y0=m.top-70;y1=m.neck+40}return {k:1024/(y1-y0)*S.dist,cx:S.shot==='face'?m.cx:512,cy:(y0+y1)/2,m:{},self:true}}const m=LM[S.who+'_'+S.ang]||{top:140,feet:1408,cx:512,neck:318},H=m.feet-m.top;
   let y0=0,y1=1536,cx=512;
   if(S.shot==='knee'){y0=m.top-40;y1=m.top+H*0.74}
   else if(S.shot==='waist'){y0=m.top-40;y1=m.top+H*0.52}
@@ -324,8 +328,8 @@ function layoutCams(){CAMS.forEach((c,i)=>{const d=DEV[c.dev],cn=$('cam'+i),on=i
   CAMS.slice(0,NC).forEach((c,i)=>{const far=c.dev==='web'?66:c.dev==='phone'?112:148,a=(c.ang==='v30'?30:0)*Math.PI/180;let x=X+far*Math.sin(a),y=Y+far*Math.cos(a);while(L.some(p=>Math.hypot(p[0]-x,p[1]-y)<30))x-=34;L.push([x,y]);
     h+='<line x1="'+X+'" y1="'+(Y+20)+'" x2="'+x+'" y2="'+(y-9)+'" stroke="#c93a66" stroke-dasharray="4 3"/><rect x="'+(x-13)+'" y="'+(y-9)+'" width="26" height="18" rx="4" fill="#27376f"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" font-size="11" fill="#fff">'+(i+1)+'</text><text x="'+x+'" y="'+(y+21)+'" text-anchor="middle" font-size="10" fill="#26283e">'+DEV[c.dev].label+'</text>'});
   P.innerHTML=h;sync()}
-function paintCam(cn,c){const d=DEV[c.dev],keep={ang:S.ang,shot:S.shot,dist:S.dist,roll:S.roll,fade:S.fade},g0=g;const ds=devShot(c.dev);S.ang=c.ang;S.shot=ds[0];S.dist=ds[1];S.roll=0;S.fade=1;fetchSet(S.who,S.ang);
-  const v=view(),ch=v.self?1024:1536,W=cn.width,H=cn.height,k=v.k*H/ch;const kk=c.pit/30*0.3;g=(kk?offc(cn.id,W,H):cn).getContext('2d');g.setTransform(1,0,0,1,0,0);g.fillStyle='#fff';g.fillRect(0,0,W,H);g.translate(W/2,H/2);g.scale(k,k);g.translate(-v.cx,-v.cy);
+function paintCam(cn,c){const d=DEV[c.dev],keep={ang:S.ang,shot:S.shot,dist:S.dist,roll:S.roll,fade:S.fade,pitch:S.pitch},g0=g;const ds=devShot(c.dev);S.ang=c.ang;S.shot=ds[0];S.dist=ds[1];S.pitch=c.pit;S.roll=0;S.fade=1;fetchSet(S.who,S.ang);
+  const v=view(),ch=v.self?1024:1536,W=cn.width,H=cn.height,k=v.k*H/ch;const kk=tiltK();g=(kk?offc(cn.id,W,H):cn).getContext('2d');g.setTransform(1,0,0,1,0,0);g.fillStyle='#fff';g.fillRect(0,0,W,H);g.translate(W/2,H/2);g.scale(k,k);g.translate(-v.cx,-v.cy);
   if(v.self)drawSelfie(tp,1);else drawChar(S.who,S.ang,tp,1);
   if(kk)tiltCopy(cn.getContext('2d'),OFF[cn.id],kk);
   g=g0;Object.assign(S,keep);return v.self}
@@ -386,14 +390,14 @@ function linkDraw(){if(!$('lkH'))return;const act=(TRK.on&&TRK.seen)||TRK.demo,f
   bar('roll',ro/0.5,1);$('lkn_roll').textContent=Math.round(ro*57.3)+'°';bar('yaw',ya/0.6,1);$('lkn_yaw').textContent=Math.round(ya*57.3)+'°';bar('pitch',pi/0.5,1);$('lkn_pitch').textContent=Math.round(pi*57.3)+'°';bar('eye',AV.eye);bar('mouth',AV.mouth);
   // 보는 사람에게 보이는 화면은 장비에 따라 다르다. 웹캠: 가로 화면, 모니터 위에 고정, 상반신이 넓게. 폰: 세로 화면, 팔 길이만큼 가까워 얼굴이 크고, 손에 들어 조금 기울고 흔들린다
   const cn=$('lkC'),ok2=SF[S.who]&&S.ang==='v00',ph=LK.dev==='phone',CW=ph?450:800,CH=ph?800:450;if(cn.width!==CW||cn.height!==CH){cn.width=CW;cn.height=CH;cn.style.maxWidth=ph?'200px':'340px'}
-  if(ok2){const g0=g,keep={shot:S.shot,dist:S.dist,roll:S.roll},m=SF[S.who],tt=performance.now()/1000;S.shot='bust';S.dist=1;
+  if(ok2){const g0=g,keep={shot:S.shot,dist:S.dist,roll:S.roll,pitch:S.pitch},tt=performance.now()/1000;S.shot='bust';S.dist=1;S.pitch=ph?-20:0;const m=SF[selfKey()];
     const off=LK.off||(LK.off=document.createElement('canvas'));if(off.width!==CW||off.height!==CH){off.width=CW;off.height=CH}
     g=off.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,CW,CH);
     if(ph){const sc=0.8,tl=-0.07+Math.sin(tt*1.3)*0.012;S.roll=tl*180/Math.PI;g.translate(CW/2+Math.sin(tt*1.7)*3,CH*0.40+Math.cos(tt*1.1)*4);g.rotate(tl);g.scale(sc,sc);g.translate(-m.cx,-(m.top+(m.neck-m.top)*0.62))}
     else{const sc=CH/1024;S.roll=0;g.translate((CW-1024*sc)/2,0);g.scale(sc,sc)}
     drawSelfie(tp,1);g=g0;Object.assign(S,keep);
     // 카메라 높이 흉내: 위아래 각도 그림이 아직 없어, 정면 그림을 가로 띠로 나눠 위쪽과 아래쪽의 폭을 다르게 늘인다. 웹캠은 눈보다 조금 위(머리 쪽이 커짐), 폰은 가슴 높이에서 올려다봄(턱과 어깨 쪽이 커짐)
-    const c2=cn.getContext('2d'),kk=ph?-0.22:0.10,N=90,hh=CH/N;c2.setTransform(1,0,0,1,0,0);c2.fillStyle='#fff';c2.fillRect(0,0,CW,CH);
+    const c2=cn.getContext('2d'),kk=ph?(SF[S.who+'_lo']?0:-0.22):0.10,N=90,hh=CH/N;c2.setTransform(1,0,0,1,0,0);c2.fillStyle='#fff';c2.fillRect(0,0,CW,CH);
     for(let i=0;i<N;i++){const yc=(i+0.5)/N,f=1+kk*(1-2*yc)+Math.abs(kk)*0.5;c2.drawImage(off,0,i*hh,CW,hh,CW/2-CW*f/2,i*hh,CW*f,hh+0.7)}}
   const n=TRK.demo?'시범 중입니다. 정해 둔 얼굴 값(고개, 깜빡임, 말하기, 웃음)과 손짓(손 흔들기, 브이, 데헷)을 14초마다 되풀이해 흘려 보냅니다.':TRK.on?(TRK.seen?'내 카메라와 이어져 있습니다. 왼쪽 실루엣이 지금의 나입니다. 내 얼굴 영상은 보여 주지 않습니다.':'카메라는 켜졌지만 얼굴이 보이지 않습니다.'):!ok2?'정면 셀카 그림이 보일 때 움직입니다. 셀카 카메라에서 "정면 셀카"를 골라 주세요.':'"시범 보기"나 "내 카메라로 잇기"를 누르면 움직입니다.';if(n!==LK.said){LK.said=n;$('lkNote').textContent=n}}
 linkBuild();
@@ -422,7 +426,7 @@ function frame(ms){
   if(S.talk&&!S.pause){S.mouthT-=dt;if(S.mouthT<=0){const r=Math.random(),wide=[0,0.08,0.3][S.talkSize],was=S.talkMouth;S.talkMouth=r<0.42?0:(r>1-wide&&was!==2)?2:1;if(S.talkMouth===was&&was===1&&Math.random()<0.5)S.talkMouth=0;S.mouthT=0.11+Math.random()*0.1}}
   if(S.fade<1)S.fade=Math.min(1,S.fade+Math.min(0.1,now-(frame.t||now))/0.22);frame.t=now;
   const v=view(),ch=v.self?1024:1536;if(cv.height!==ch){cv.height=ch;cv.style.aspectRatio=v.self?'1/1':'2/3';cv.style.maxWidth=v.self?'min(100%,78vh)':'calc(80vh*2/3)'}
-  const kkM=S.pitch/30*0.3;if(kkM)g=offc('main',1024,ch).getContext('2d');
+  const kkM=tiltK();if(kkM)g=offc('main',1024,ch).getContext('2d');
   g.setTransform(1,0,0,1,0,0);g.fillStyle='#fff';g.fillRect(0,0,1024,ch);
   g.translate(512,ch/2);g.rotate(S.roll*Math.PI/180);g.scale(v.k,v.k);g.translate(-v.cx,-v.cy);
   if(S.floor&&v.m.feet){g.save();g.globalAlpha=0.16;g.fillStyle='#3a4266';g.beginPath();g.ellipse(v.m.cx,v.m.feet-4,190,26,0,0,7);g.fill();g.restore()}

@@ -1,0 +1,15 @@
+﻿time,key,status,seconds,tries,model,quality,size,refs,message
+2027-01-02T12:51:52+09:00,pit_haru_hi_B,ok,26.2,1,ChatGPT image generation,,1254x1254,refs/guide_haru_hi.png;refs/front_haru_B.png,생성 완료
+2027-01-02T12:53:16+09:00,pit_haru_hi_P1_eyes_closed,ok,40.3,1,ChatGPT image generation,,1254x1254,out:pit_haru_hi_B,생성 완료
+2027-01-02T12:55:23+09:00,pit_haru_hi_P5_mouth_wide,ok,166.6,1,ChatGPT image generation,,1254x1254,out:pit_haru_hi_B,생성 완료
+2027-01-02T12:54:22+09:00,pit_haru_hi_E01_joy,ok,106.6,1,ChatGPT image generation,,1254x1254,out:pit_haru_hi_B,생성 완료
+2027-01-02T12:54:24+09:00,pit_haru_hi_E04_surprise,ok,107.8,1,ChatGPT image generation,,1254x1254,out:pit_haru_hi_B,생성 완료
+2027-01-02T12:52:58+09:00,pit_haru_hi_H00_full,ok,21.9,1,ChatGPT image generation,,1254x1254,out:pit_haru_hi_B;refs/wig_haru_H00.png,생성 완료
+2027-01-02T12:53:35+09:00,pit_haru_hi_H00_only,ok,37.3,1,ChatGPT image generation,,1254x1254,out:pit_haru_hi_H00_full,생성 완료
+2027-01-02T12:52:17+09:00,pit_haru_lo_B,ok,50.9,1,ChatGPT image generation,,1254x1254,refs/guide_haru_lo.png;refs/front_haru_B.png,생성 완료
+2027-01-02T12:54:42+09:00,pit_haru_lo_P1_eyes_closed,ok,126.0,1,ChatGPT image generation,,1254x1254,out:pit_haru_lo_B,생성 완료
+2027-01-02T12:55:01+09:00,pit_haru_lo_P5_mouth_wide,ok,144.8,1,ChatGPT image generation,,1254x1254,out:pit_haru_lo_B,생성 완료
+2027-01-02T12:53:35+09:00,pit_haru_lo_E01_joy,ok,19.0,1,ChatGPT image generation,,1254x1254,out:pit_haru_lo_B,생성 완료
+2027-01-02T12:54:01+09:00,pit_haru_lo_E04_surprise,ok,26.0,1,ChatGPT image generation,,1254x1254,out:pit_haru_lo_B,생성 완료
+2027-01-02T12:54:01+09:00,pit_haru_lo_H00_full,ok,85.2,1,ChatGPT image generation,,1254x1254,out:pit_haru_lo_B;refs/wig_haru_H00.png,생성 완료
+2027-01-02T12:54:24+09:00,pit_haru_lo_H00_only,ok,22.6,1,ChatGPT image generation,,1254x1254,out:pit_haru_lo_H00_full,생성 완료

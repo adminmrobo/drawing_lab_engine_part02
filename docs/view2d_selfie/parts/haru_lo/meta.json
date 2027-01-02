@@ -1,0 +1,44 @@
+{
+ "size": [
+  1024,
+  1024
+ ],
+ "top": 199,
+ "neck": 687,
+ "cx": 511,
+ "head_w": 414,
+ "order": [
+  "hair back",
+  "body or expression",
+  "eye/mouth patch",
+  "hair front",
+  "fx"
+ ],
+ "patch": {
+  "eyes_closed": {
+   "pieces": 7,
+   "outline_overlap": 0.998
+  },
+  "mouth_wide": {
+   "pieces": 15,
+   "outline_overlap": 0.998
+  }
+ },
+ "expr": {
+  "E01": {
+   "slug": "joy",
+   "head_overlap": 0.995,
+   "fx": true
+  },
+  "E04": {
+   "slug": "surprise",
+   "head_overlap": 0.997,
+   "fx": true
+  }
+ },
+ "hair": {
+  "H00": {
+   "restack_overlap": 0.989
+  }
+ }
+}
