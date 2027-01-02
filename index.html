@@ -25,10 +25,15 @@ main{max-width:1240px;margin:0 auto;padding:28px 20px 64px}h1{font-size:clamp(26
 <dl><dt>무엇을 하나</dt><dd>그림 조각(파츠)을 겹쳐, 셀카 방송 화면에서 깜빡이고 말하는 2D 캐릭터의 표정과 머리 모양을 바꿉니다.</dd>
 <dt>왜 하나</dt><dd>그림체는 2D 그림이 가장 잘 살립니다. 각도를 바꿀 때만 입체 인형을 밑그림으로 써서 새 그림을 만듭니다.</dd>
 <dt>어디에 쓰나</dt><dd>방송·영상·대화 화면에 세우는 캐릭터, 그림 AI에 건넬 참고 자료</dd>
-<dt>쓰는 순서</dt><dd>① 인물을 고릅니다 → ② 표정과 움직임을 정합니다 → ③ 머리 모양을 고릅니다 → ④ 셀카 카메라를 놓습니다.</dd></dl></details>
+<dt>쓰는 순서</dt><dd>① 위에서 인물을 고릅니다 → ② "표정" 탭에서 표정과 움직임을 정합니다 → ③ "손짓·머리" 탭에서 손짓과 머리 모양을 고릅니다 → ④ "카메라" 탭에서 카메라 자리를 놓습니다 → ⑤ "방송" 탭에서 시범을 보거나 내 카메라와 잇습니다.</dd></dl></details>
 
 <style>.lab{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;margin-top:18px;align-items:start}@media(max-width:940px){.lab{grid-template-columns:1fr}}
 #cv{display:block;width:100%;max-width:calc(80vh*2/3);margin:0 auto;aspect-ratio:2/3;border:1px solid var(--line);border-radius:8px;background:#fff;touch-action:manipulation}
+.who{margin-top:14px;gap:8px}.who button{font-size:16px;font-weight:700;padding:6px 16px 6px 7px;display:flex;align-items:center;gap:8px;border-radius:8px}.who img{width:40px;height:40px;border-radius:6px;object-fit:cover}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--navy);margin-bottom:12px}.tabs button{font:inherit;border:0;border-radius:6px 6px 0 0;font-size:16px;font-weight:700;flex:1;min-height:42px;background:var(--soft);color:var(--ink);cursor:pointer}.tabs button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.panel section[hidden]{display:none}a.one{display:inline-flex;align-items:center;text-decoration:none}
+#mapTop [role=button]{cursor:pointer}#mapTop [role=button]:focus-visible{outline:3px solid #c93a66;outline-offset:2px}
+@media(min-width:941px){.stage{position:sticky;top:8px}}
 #state{font-size:14.5px;color:var(--sub);margin-top:8px;min-height:3.2em}
 @media(min-width:941px){.panel{max-height:max(640px,88vh);overflow-y:auto;padding-right:10px}}
 .row{border-top:1px solid var(--line);padding:12px 0}.row:first-child{border-top:0;padding-top:0}
@@ -39,13 +44,15 @@ main{max-width:1240px;margin:0 auto;padding:28px 20px 64px}h1{font-size:clamp(26
 .more{border-top:1px solid var(--line);padding:12px 0}.more>summary{font-weight:700;cursor:pointer;color:var(--navy)}.more[open]>summary{margin-bottom:10px}.soon{margin-top:6px}.soon summary{font-size:14px;color:var(--sub);cursor:pointer}
 .sl{display:grid;grid-template-columns:78px 1fr 64px;gap:8px;align-items:center;font-size:15px;margin:4px 0}.sl input{width:100%}.sl output{text-align:right;color:var(--sub);font-size:14px}
 .colors label{display:inline-flex;align-items:center;gap:6px;margin:0 14px 6px 0;font-size:15px}.colors input{width:44px;height:34px;padding:0;border:1px solid #c5cbe0;border-radius:6px;background:#fff}</style>
+<div class="who chips" id="who" role="group" aria-label="인물 고르기"></div>
 <div class="lab">
 <div class="stage">
 <canvas id="cv" width="1024" height="1536" aria-label="캐릭터 화면"></canvas>
 <div id="state">그림을 불러오는 중입니다.</div>
 </div>
 <div class="panel">
-<div class="row"><h3>인물</h3><div class="chips" id="who"></div></div>
+<div class="tabs" id="tabs" role="group" aria-label="조작 묶음 고르기"><button data-v="face">표정</button><button data-v="hand">손짓·머리</button><button data-v="camera">카메라</button><button data-v="live">방송</button></div>
+<section id="t_face">
 <div class="row"><h3>표정 고르기</h3><p class="hint" id="selfNote"></p><div class="chips" id="expr"></div>
 <details class="soon" open><summary>표정 24종 (<a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">표정 라이브러리</a> E01~E24)</summary><div class="chips" id="exprSoon"></div></details></div>
 <div class="row"><h3>하나씩 조절하기</h3>
@@ -54,17 +61,20 @@ main{max-width:1240px;margin:0 auto;padding:28px 20px 64px}h1{font-size:clamp(26
 <div class="row"><h3>동작 보기</h3><div class="chips">
 <button id="talk" aria-pressed="false">말하기</button><button id="blink">지금 깜빡이기</button><button id="auto" aria-pressed="true">저절로 깜빡임</button><button id="sway" aria-pressed="true">숨쉬기와 머리 흔들림</button><button id="pause" aria-pressed="false">모두 멈춤</button></div>
 <p class="hint">말하기는 소리 없이 입 모양을 바꿉니다. 셀카 화면에서는 숨을 쉬며 몸이 조금 기울고, 머리카락이 한 박자 늦게 따라오고, 말할 때 고개를 끄덕입니다.</p><p class="hint" style="margin:8px 0 4px">말할 때 입 크기</p><div class="chips" id="talkSize"></div></div>
-<div class="row"><h3>내 얼굴 따라 하기</h3>
-<div class="chips"><button id="trk" aria-pressed="false">웹캠으로 따라 하기</button><button id="trkFlip" aria-pressed="false">좌우 반대로</button></div>
-<video id="trkv" playsinline muted style="position:absolute;width:2px;height:2px;opacity:0;pointer-events:none" aria-hidden="true"></video>
-<p class="hint" id="trkNote" role="status">화상 회의의 아바타처럼, 웹캠에 비친 내 얼굴의 고개 기울임·돌림, 깜빡임, 입 벌림, 웃음을 캐릭터가 따라 합니다. 내 얼굴 영상은 화면에 보이지 않고, 이 기기 안에서만 쓰이며 어디에도 보내지 않습니다. 내 움직임은 아래 "카메라와 잇기"의 실루엣 X1으로 볼 수 있습니다. 얼굴 인식 모델(약 4MB)은 처음 켤 때 구글 서버에서 받습니다.</p></div>
+</section>
+<section id="t_hand" hidden>
 <div class="row" id="gestRow"><h3>손짓</h3><div class="chips" id="gest"></div>
 <p class="hint" id="gestNote">밑그림에 아래팔과 손만 더 그린 뒤, 달라진 곳만 잘라 머리카락 위에 얹었습니다. 표정이나 머리 모양과 함께 고를 수 있습니다.</p></div>
 <div class="row"><h3>머리 모양</h3><div class="chips" id="hairStyle"></div>
 <p class="hint">머리 모양은 <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/hair.html">헤어스타일 가이드</a>에서 묶음마다 하나씩 골랐습니다.</p>
 <div class="chips" id="hair" style="margin-top:6px"></div></div>
 <div class="row"><h3>장식</h3><p class="hint">리본과 귀걸이는 머리카락 그림에 함께 들어 있어 따로 끄고 켤 수 없습니다. 그림 준비 중입니다.</p></div>
-<div class="row"><h3>셀카 카메라</h3>
+</section>
+<section id="t_camera" hidden>
+<div class="row"><h3>카메라 자리</h3>
+<svg id="mapTop" viewBox="0 0 300 236" role="group" aria-label="위에서 본 카메라 자리. 자리를 눌러 옮길 수 있음" style="width:100%;max-width:340px;display:block;margin:0 auto"></svg>
+<p class="hint" id="mapNote" role="status"></p></div>
+<div class="row"><h3>셀카 미리 맞춤과 미세 조절</h3>
 <div class="chips" id="selfie" style="margin-bottom:6px"></div>
 <p class="hint">옆 회전은 그림이 있는 정면과 30도 사이를 오갑니다. 15도를 넘으면 30도 그림으로 바뀝니다.</p>
 <label class="sl">옆 회전<input type="range" id="yaw" min="0" max="30" step="1" value="0"><output id="yawO">0도</output></label>
@@ -72,6 +82,15 @@ main{max-width:1240px;margin:0 auto;padding:28px 20px 64px}h1{font-size:clamp(26
 <label class="sl">거리<input type="range" id="dist" min="100" max="300" step="5" value="100"><output id="distO">1.0배</output></label>
 <label class="sl">기울기<input type="range" id="roll" min="-20" max="20" step="1" value="0"><output id="rollO">0도</output></label></div>
 <div class="row"><h3>담는 범위</h3><div class="chips" id="shot"></div></div>
+</section>
+<section id="t_live" hidden>
+<div class="row"><h3>내 얼굴 따라 하기</h3>
+<p class="hint">"시범 보기"는 카메라 없이 정해 둔 얼굴 값과 손짓을 흘려 보냅니다. "웹캠으로 따라 하기"는 내 카메라와 잇습니다.</p>
+<div class="chips"><button id="demo2" aria-pressed="false">시범 보기</button><button id="trk" aria-pressed="false">웹캠으로 따라 하기</button><button id="trkFlip" aria-pressed="false">좌우 반대로</button></div>
+<video id="trkv" playsinline muted style="position:absolute;width:2px;height:2px;opacity:0;pointer-events:none" aria-hidden="true"></video>
+<p class="hint" id="trkNote" role="status">화상 회의의 아바타처럼, 웹캠에 비친 내 얼굴의 고개 기울임·돌림, 깜빡임, 입 벌림, 웃음을 캐릭터가 따라 합니다. 내 얼굴 영상은 화면에 보이지 않고, 이 기기 안에서만 쓰이며 어디에도 보내지 않습니다. 내 움직임은 아래 "카메라와 잇기"의 실루엣 X1으로 볼 수 있습니다. 얼굴 인식 모델(약 4MB)은 처음 켤 때 구글 서버에서 받습니다.</p></div>
+<div class="row"><h3>카메라 여러 대</h3><p class="hint">웹캠, 폰카, 카메라를 1~3대 놓고 같은 순간을 화면마다 다르게 봅니다.</p><div class="chips"><a class="one" href="#multicam">카메라 여러 대로 보기로 가기</a><a class="one" href="#link">카메라와 잇기 설명으로 가기</a></div></div>
+</section>
 <details class="more"><summary>전신과 옷 — 이번 편의 중심은 표정과 머리 모양이라 접어 두었습니다</summary>
 <div class="row"><h3>자세 고르기</h3><div class="chips" id="pose"></div>
 <details class="soon"><summary>그림 준비 중인 자세</summary><div class="chips" id="poseSoon"></div></details></div>
@@ -175,7 +194,9 @@ function group(id,list,get,set){chips(id,list,get,set);GROUPS.push(id)}
 function sync(){for(const id of GROUPS){const el=$(id);[...el.children].forEach(c=>c.setAttribute('aria-pressed',String(el._get())===c.dataset.v))}group('talkSize',[[0,'작게'],[1,'보통'],[2,'크게']],()=>S.talkSize,v=>{S.talkSize=+v});
 for(const id of['talk','auto','sway','pause'])$(id).setAttribute('aria-pressed',S[id]);$('yawO').textContent=S.yaw+'도';$('distO').textContent=S.dist.toFixed(1)+'배';$('rollO').textContent=S.roll+'도';const has=!!SF[S.who];{const gh=has&&SF[S.who].gesture;[...$('gest').children].forEach(c=>{c.disabled=!gh&&c.dataset.v!==''});$('gestNote').textContent=gh?'밑그림에 아래팔과 손만 더 그린 뒤, 달라진 곳만 잘라 머리카락 위에 얹었습니다. 표정이나 머리 모양과 함께 고를 수 있습니다.':'손짓 그림은 지금 캐릭터1(하루)만 있습니다. 시험이 끝나면 나머지 캐릭터도 만듭니다.'}[...$('exprSoon').children].forEach(c=>{c.disabled=!has||!SF[S.who].expr[c.dataset.v]});[...$('hairStyle').children].forEach(c=>{c.disabled=!has&&c.dataset.v!=='H00';c.style.display=c.dataset.v==='H00'||(has?!!SF[S.who].hair[c.dataset.v]:c.dataset.v[0]==='H')?'':'none'});$('selfNote').textContent=has?'':'이 인물의 셀카 크기 그림(표정 24종·머리 모양)은 준비 중입니다. 지금은 전신 그림에서 자른 얼굴을 보여 줍니다.'}
 function turn(w,a){if(w===S.who&&a===S.ang)return;if(w!==S.who&&!SF[w]){S.sx='B';S.hs='H00'}if(w!==S.who&&SF[w]&&!SF[w].hair[S.hs])S.hs='H00';S.prev={who:S.who,ang:S.ang};S.fade=0;S.who=w;S.ang=a;fetchSet(w,a)}
-group('who',WHO,()=>S.who,v=>turn(v,S.ang));
+group('who',WHO,()=>S.who,v=>turn(v,S.ang));[...$('who').children].forEach(b=>{const i=new Image();i.src='face_'+b.dataset.v+'.webp';i.alt='';b.prepend(i)});
+// 조작판 탭: 한 번에 한 묶음만 보인다
+let TAB='face';function tab(v){TAB=v;[...$('tabs').children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));for(const k of['face','hand','camera','live'])$('t_'+k).hidden=k!==v}[...$('tabs').children].forEach(b=>b.onclick=()=>tab(b.dataset.v));tab('face');
 group('pose',[['quiet','기본 서기']],()=>'quiet',()=>{});
 chips('poseSoon',[['a','차렷'],['b','앉기'],['c','손 흔들기'],['d','팔짱'],['e','걷기'],['f','옆차기']],null,null,true);
 const EXPR=[['base','기본 얼굴',0,0],['closed','눈 감음',1,0],['small','입 조금 벌림',0,1],['wide','입 크게 벌림',0,2],['laugh','눈 감고 크게 웃음',1,2],['hum','눈 감고 입 조금',1,1],['half','눈 반쯤 감음',2,0],['wink','윙크',3,0]];
@@ -334,6 +355,18 @@ function linkDraw(){if(!$('lkH'))return;const act=(TRK.on&&TRK.seen)||TRK.demo,f
   const cn=$('lkC'),ok2=SF[S.who]&&S.ang==='v00';if(ok2){const g0=g,keep={shot:S.shot,dist:S.dist,roll:S.roll};S.shot='bust';S.dist=1;S.roll=0;g=cn.getContext('2d');g.setTransform(1,0,0,1,0,0);g.fillStyle='#fff';g.fillRect(0,0,600,600);g.scale(600/1024,600/1024);drawSelfie(tp,1);g=g0;Object.assign(S,keep)}
   const n=TRK.demo?'시범 중입니다. 정해 둔 얼굴 값(고개, 깜빡임, 말하기, 웃음)과 손짓(손 흔들기, 브이, 데헷)을 14초마다 되풀이해 흘려 보냅니다.':TRK.on?(TRK.seen?'내 카메라와 이어져 있습니다. 왼쪽 실루엣이 지금의 나입니다. 내 얼굴 영상은 보여 주지 않습니다.':'카메라는 켜졌지만 얼굴이 보이지 않습니다.'):!ok2?'정면 셀카 그림이 보일 때 움직입니다. 셀카 카메라에서 "정면 셀카"를 골라 주세요.':'"시범 보기"나 "내 카메라로 잇기"를 누르면 움직입니다.';if(n!==LK.said){LK.said=n;$('lkNote').textContent=n}}
 linkBuild();
+
+// 카메라 자리: 위에서 본 그림. 그림이 있는 자리(정면, 대각선 30도)는 눌러서 옮기고, 없는 자리는 점선으로만 보인다
+const SPOTS=[[0,'정면','v00'],[30,'대각선 30도','v30'],[60,'60도',null],[90,'옆 90도',null],[135,'뒤 대각선',null],[-30,'반대쪽 30도',null],[-60,'반대쪽 60도',null],[-90,'반대쪽 옆',null],[-135,'반대쪽 뒤',null]];
+let mapKey='';
+function mapDraw(){const key=S.ang+'|'+S.dist+'|'+S.who;if(key===mapKey)return;mapKey=key;const X=150,Y=84,rad=a=>a*Math.PI/180,r=78+Math.min(2,S.dist-1)*12;
+  let h='<circle cx="'+X+'" cy="'+Y+'" r="18" fill="#f3d9e2" stroke="#c93a66"/><path d="M'+(X-7)+' '+(Y+14)+'L'+X+' '+(Y+26)+'L'+(X+7)+' '+(Y+14)+'z" fill="#c93a66"/><text x="'+X+'" y="'+(Y+4)+'" text-anchor="middle" font-size="11" fill="#5d6178">캐릭터</text>';
+  for(const [a,l,v] of SPOTS){const x=X+r*Math.sin(rad(a)),y=Y+r*Math.cos(rad(a)),on=v&&v===S.ang;
+    if(v)h+='<g role="button" tabindex="0" data-v="'+v+'" aria-pressed="'+on+'" aria-label="'+l+' 자리로 옮기기">'+(on?'<line x1="'+X+'" y1="'+Y+'" x2="'+x+'" y2="'+y+'" stroke="#c93a66" stroke-dasharray="4 3"/>':'')+'<circle cx="'+x+'" cy="'+y+'" r="13" fill="'+(on?'#27376f':'#fff')+'" stroke="#27376f" stroke-width="2"/><rect x="'+(x-6)+'" y="'+(y-4)+'" width="12" height="8" rx="2" fill="'+(on?'#fff':'#27376f')+'"/>'+(a?'<text x="'+(x+18)+'" y="'+(y+5)+'" font-size="12" fill="#27376f">'+l+'</text>':'<text x="'+x+'" y="'+(y+29)+'" text-anchor="middle" font-size="12" fill="#27376f">'+l+'</text>')+'</g>';
+    else h+='<circle cx="'+x+'" cy="'+y+'" r="7" fill="#fff" stroke="#9aa1bd" stroke-dasharray="3 2"><title>'+l+' · 그림 준비 중</title></circle>'}
+  $('mapTop').innerHTML=h;$('mapTop').querySelectorAll('[role=button]').forEach(e=>{const go=()=>{const v=e.dataset.v;S.yaw=v==='v30'?30:0;$('yaw').value=S.yaw;turn(S.who,v);sync()};e.onclick=go;e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();go()}}});
+  $('mapNote').textContent='지금: '+(S.ang==='v30'?'대각선 30도':'정면')+', 거리 '+S.dist.toFixed(1)+'배. 점선 자리(60도, 옆, 뒤, 반대쪽)는 그림 준비 중입니다.'}
+$('demo2').onclick=()=>$('demo').click();
 let last=performance.now()/1000,said='',tp=0,camSaid='';
 function frame(ms){
   const now=ms/1000,dt=S.pause?0:Math.min(0.1,now-last);last=now;if(!S.pause)tp+=dt;
@@ -341,7 +374,7 @@ function frame(ms){
   if(!((TRK.on&&TRK.seen)||TRK.demo)){const bt=S.blinkT,mo=S.talk?S.talkMouth:S.mouth;AV.tw=bt<0&&S.eyes===3?1:0;AV.te=bt>=0?Math.sin(Math.PI*Math.min(1,bt/0.16)):S.eyes===1?1:S.eyes===2?0.5:0;AV.tm=[0,0.4,1][mo]}
   {const rd=Math.min(0.1,now-(frame.a||now));frame.a=now;const go=(k,t,r)=>{AV[k]+=(AV[t]-AV[k])*Math.min(1,rd*r)};go('eye','te',S.blinkT>=0||TRK.demo?40:AV.te>AV.eye?22:16);go('mouth','tm',S.talk||TRK.demo?20:14);go('wink','tw',18)}
   {const rd2=Math.min(0.1,now-(frame.g||now));frame.g=now;const wantG=SF[S.who]&&SF[S.who].gesture&&SF[S.who].gesture[S.gs]?S.gs:'';if(GS.cur!==wantG){GS.a-=rd2/0.16;if(GS.a<=0){GS.a=0;GS.cur=wantG;if(wantG)simg(S.who,'g_'+wantG)}}else if(GS.cur)GS.a=Math.min(1,GS.a+rd2/0.28)}
-  linkDraw();
+  linkDraw();mapDraw();$('demo2').setAttribute('aria-pressed',String(TRK.demo));
   if(TRK.on||TRK.demo)S.blinkT=-1;else if(S.blinkT>=0){S.blinkT+=dt;if(S.blinkT>0.16)S.blinkT=-1}
   else if(S.auto&&!S.pause){S.nextBlink-=dt;if(S.nextBlink<=0){S.blinkT=0;S.nextBlink=Math.random()<0.18?0.28:2.2+Math.random()*3}}
   if(S.talk&&!S.pause){S.mouthT-=dt;if(S.mouthT<=0){const r=Math.random(),wide=[0,0.08,0.3][S.talkSize],was=S.talkMouth;S.talkMouth=r<0.42?0:(r>1-wide&&was!==2)?2:1;if(S.talkMouth===was&&was===1&&Math.random()<0.5)S.talkMouth=0;S.mouthT=0.11+Math.random()*0.1}}
