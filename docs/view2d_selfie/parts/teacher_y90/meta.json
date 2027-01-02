@@ -92,11 +92,23 @@
  "hair": {
   "H00": {
    "restack_overlap": 0.964
+  },
+  "T01": {
+   "restack_overlap": 0.929
+  },
+  "T02": {
+   "restack_overlap": 0.958
+  },
+  "T03": {
+   "restack_overlap": 0.963
   }
  },
  "mouth_top": 372,
  "scalp_cover": {
-  "H00": 0
+  "H00": 0,
+  "T01": 8267,
+  "T02": 0,
+  "T03": 840
  },
  "local": true,
  "usable": true,

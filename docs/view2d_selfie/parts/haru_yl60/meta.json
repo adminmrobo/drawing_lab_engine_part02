@@ -56,11 +56,35 @@
  "hair": {
   "H00": {
    "restack_overlap": 0.942
+  },
+  "H01": {
+   "restack_overlap": 0.987
+  },
+  "H08": {
+   "restack_overlap": 0.977
+  },
+  "H12": {
+   "restack_overlap": 0.962
+  },
+  "H17": {
+   "restack_overlap": 0.984
+  },
+  "H21": {
+   "restack_overlap": 0.993
+  },
+  "H29": {
+   "restack_overlap": 0.895
   }
  },
- "mouth_top": 287,
+ "mouth_top": null,
  "scalp_cover": {
-  "H00": 0
+  "H00": 0,
+  "H01": 0,
+  "H08": 3517,
+  "H12": 2290,
+  "H17": 0,
+  "H21": 1617,
+  "H29": 4882
  },
  "local": true,
  "usable": true,
