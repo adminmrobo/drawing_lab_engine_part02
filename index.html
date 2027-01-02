@@ -25,7 +25,7 @@ main{max-width:1240px;margin:0 auto;padding:28px 20px 64px}h1{font-size:clamp(26
 <dl><dt>무엇을 하나</dt><dd>그림 조각(파츠)을 겹쳐, 셀카 방송 화면에서 깜빡이고 말하는 2D 캐릭터의 표정과 머리 모양을 바꿉니다.</dd>
 <dt>왜 하나</dt><dd>그림체는 2D 그림이 가장 잘 살립니다. 각도를 바꿀 때만 입체 인형을 밑그림으로 써서 새 그림을 만듭니다.</dd>
 <dt>어디에 쓰나</dt><dd>방송·영상·대화 화면에 세우는 캐릭터, 그림 AI에 건넬 참고 자료</dd>
-<dt>쓰는 순서</dt><dd>① 위에서 인물과 방송 자세(앉아서, 서서)를 고릅니다 → ② "표정" 탭에서 표정과 움직임을 정합니다 → ③ "손짓·머리" 탭에서 손짓과 머리 모양을 고릅니다 → ④ "카메라" 탭에서 카메라 자리를 놓습니다 → ⑤ "방송" 탭에서 시범을 보거나 내 카메라와 잇습니다.</dd></dl></details>
+<dt>쓰는 순서</dt><dd>① 위에서 인물을 고릅니다 → ② "자세" 탭에서 의자에 앉을지 설지 정합니다 → ③ "표정" 탭에서 표정과 움직임을 정합니다 → ④ "카메라" 탭에서 카메라 자리와 높이를 놓고, 시범을 보거나 내 카메라와 잇습니다 → ⑤ 머리 모양과 옷은 마지막에 "옷·머리" 탭에서 바꿉니다. 바꾸지 않아도 기본 차림으로 방송할 수 있습니다.</dd></dl></details>
 
 <style>.lab{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;margin-top:18px;align-items:start}@media(max-width:940px){.lab{grid-template-columns:1fr}}
 #cv{display:block;width:100%;max-width:calc(80vh*2/3);margin:0 auto;aspect-ratio:2/3;border:1px solid var(--line);border-radius:8px;background:#fff;touch-action:manipulation}
@@ -38,6 +38,7 @@ main{max-width:1240px;margin:0 auto;padding:28px 20px 64px}h1{font-size:clamp(26
 @media(min-width:941px){.stage{position:sticky;top:8px}}
 #state{font-size:14.5px;color:var(--sub);margin-top:8px;min-height:3.2em}
 @media(min-width:941px){.panel{max-height:max(640px,88vh);overflow-y:auto;padding-right:10px}}
+section[hidden],.row[hidden]{display:none}
 .row{border-top:1px solid var(--line);padding:12px 0}.row:first-child{border-top:0;padding-top:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips button,.one{font:inherit;font-size:15px;min-height:40px;padding:5px 12px;border:1px solid #c5cbe0;border-radius:7px;background:#fff;color:var(--ink);cursor:pointer}
@@ -55,7 +56,8 @@ main{max-width:1240px;margin:0 auto;padding:28px 20px 64px}h1{font-size:clamp(26
 <div id="state">그림을 불러오는 중입니다.</div>
 </div>
 <div class="panel">
-<div class="tabs" id="tabs" role="group" aria-label="조작 묶음 고르기"><button data-v="wear" hidden>자세·옷</button><button data-v="face">표정</button><button data-v="hand">손짓·머리</button><button data-v="camera">카메라</button><button data-v="live">방송</button></div>
+<div class="tabs" id="tabs" role="group" aria-label="조작 묶음 고르기"><button data-v="pose">자세</button><button data-v="face">표정</button><button data-v="camera">카메라</button><button data-v="wear">옷·머리</button></div>
+<section id="t_pose"><div class="row" id="rowMode"><h3>방송 자세</h3></div></section>
 <section id="t_face">
 <p class="hint" id="standNote" hidden>서 있는 전신 그림에는 기본 얼굴만 있습니다. 눈과 입, 동작은 그대로 쓸 수 있고, 표정 25종과 손짓, 머리 모양은 "앉아서 방송"에서 씁니다.</p>
 <div class="row" id="rowExpr"><h3>표정 고르기</h3><p class="hint" id="selfNote"></p><div class="chips" id="expr"></div>
@@ -219,18 +221,26 @@ function group(id,list,get,set){chips(id,list,get,set);GROUPS.push(id)}
 function sync(){for(const id of GROUPS){const el=$(id);[...el.children].forEach(c=>c.setAttribute('aria-pressed',String(el._get())===c.dataset.v))}group('talkSize',[[0,'작게'],[1,'보통'],[2,'크게']],()=>S.talkSize,v=>{S.talkSize=+v});
 for(const id of['talk','auto','sway','pause'])$(id).setAttribute('aria-pressed',S[id]);$('yawO').textContent=S.yaw+'도';$('distO').textContent=S.dist.toFixed(1)+'배';$('rollO').textContent=S.roll+'도';$('pitchO').textContent=angName(S.pitch)+(S.pitch?' '+Math.abs(S.pitch):'');modeSync();{const real=!!(SF[S.who+'_hi']||SF[S.who+'_lo'])&&S.mode==='sit';$('angNote').textContent=real?'이 캐릭터는 위와 아래에서 본 그림이 따로 있습니다. 위에서는 정수리가 보이고 턱이 목을 가리며, 아래에서는 턱 밑이 보입니다. 시험 묶음이라 기본 얼굴, 눈 감음, 입 벌림, 기쁨, 놀람, 기본 머리만 있고, 다른 표정·머리 모양·손짓을 고르면 기본으로 보입니다.':'위에서 내려다보면 머리 쪽이, 아래에서 올려다보면 턱과 어깨 쪽이 커 보입니다. 이 화면은 정면 그림의 위쪽과 아래쪽 폭을 다르게 늘여 흉내 낸 것입니다. 위와 아래에서 본 그림은 지금 캐릭터1(하루)의 앉아서 방송에만 있습니다.'}const has=!!SF[S.who];{const gh=has&&SF[S.who].gesture;[...$('gest').children].forEach(c=>{c.disabled=!gh&&c.dataset.v!==''});$('gestNote').textContent=gh?'밑그림에 아래팔과 손만 더 그린 뒤, 달라진 곳만 잘라 머리카락 위에 얹었습니다. 표정이나 머리 모양과 함께 고를 수 있습니다.':'이 캐릭터의 손짓 그림은 준비 중입니다.'}[...$('exprSoon').children].forEach(c=>{c.disabled=!has||!SF[S.who].expr[c.dataset.v]});[...$('hairStyle').children].forEach(c=>{c.disabled=!has&&c.dataset.v!=='H00';c.style.display=c.dataset.v==='H00'||(has?!!SF[S.who].hair[c.dataset.v]:c.dataset.v[0]==='H')?'':'none'});$('selfNote').textContent=has?'':'이 인물의 셀카 크기 그림(표정 24종·머리 모양)은 준비 중입니다. 지금은 전신 그림에서 자른 얼굴을 보여 줍니다.'}
 function turn(w,a){if(w===S.who&&a===S.ang)return;if(w!==S.who&&!SF[w]){S.sx='B';S.hs='H00'}if(w!==S.who&&SF[w]&&!SF[w].hair[S.hs])S.hs='H00';S.prev={who:S.who,ang:S.ang};S.fade=0;S.who=w;S.ang=a;fetchSet(w,a)}
-group('mode',[['sit','앉아서 방송 — 얼굴과 상반신'],['stand','서서 방송 — 전신']],()=>S.mode,v=>setMode(v));
+group('mode',[['sit','의자에 앉아서'],['stand','의자 옆에 서서']],()=>S.mode,v=>setMode(v));
 group('who',WHO,()=>S.who,v=>turn(v,S.ang));[...$('who').children].forEach(b=>{const i=new Image();i.src='face_'+b.dataset.v+'.webp';i.alt='';b.prepend(i)});
 // 조작판 탭: 한 번에 한 묶음만 보인다
-let TAB='face';function tab(v){TAB=v;[...$('tabs').children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));for(const k of['wear','face','hand','camera','live'])$('t_'+k).hidden=k!==v}[...$('tabs').children].forEach(b=>b.onclick=()=>tab(b.dataset.v));tab('face');
+// 1부의 구성을 따른다: 자세 / 표정 / 카메라 / 옷·머리. 줄(row)들을 그 묶음으로 옮긴다
+{const row=id=>$(id).closest('.row'),P=$('t_pose'),C=$('t_camera'),W=$('t_wear');
+  $('rowMode').append($('mode'),$('modeNote'));
+  const rp=row('pose'),rf=row('floor');rp.id='rowPose';rf.id='rowFloor';P.append(rp,rf,$('gestRow'));
+  const rh=row('hairStyle'),rd=[...$('t_hand').querySelectorAll('.row')].find(r=>r!==rh);rh.id='rowHair';if(rd)rd.id='rowDeco';W.prepend(rh,...(rd?[rd]:[]));
+  [...W.querySelectorAll(':scope>.row')].forEach(r=>{if(r!==rh&&r!==rd)r.classList.add('wearRow')});
+  const n=document.createElement('p');n.className='hint';n.id='wearNote';n.textContent='옷은 "서서 방송"의 전신 그림에서 바뀝니다. 앉아서 방송은 지금 티셔츠 차림 한 가지입니다.';W.append(n);
+  C.append(...$('t_live').querySelectorAll(':scope>.row'));$('t_hand').remove();$('t_live').remove()}
+let TAB='pose';function tab(v){TAB=v;[...$('tabs').children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));for(const k of['pose','face','camera','wear'])$('t_'+k).hidden=k!==v}[...$('tabs').children].forEach(b=>b.onclick=()=>tab(b.dataset.v));tab('pose');
 // 앉아서 방송(얼굴과 상반신, 셀카 크기 그림) / 서서 방송(전신 그림). 조작판의 탭과 담는 범위, 카메라 화면이 함께 바뀐다
 const SITSHOT={web:['bust',1],phone:['bust',1],cam:['bust',0.8]},STANDSHOT={web:['waist',1],phone:['full',1],cam:['knee',1]};function devShot(dev){return (S.mode==='sit'?SITSHOT:STANDSHOT)[dev]}
-function setMode(v){S.mode=v;const sit=v==='sit';if(sit){if(S.shot!=='bust'&&S.shot!=='face')S.shot='bust';S.yaw=0;$('yaw').value=0;turn(S.who,'v00')}else{if(S.shot==='bust'||S.shot==='face')S.shot='full';if(TRK.demo)demoStop();if(TRK.on||TRK.stream)trkStop()}S.dist=1;$('dist').value=100;tab(sit?'face':'wear');sync()}
+function setMode(v){S.mode=v;const sit=v==='sit';if(sit){if(S.shot!=='bust'&&S.shot!=='face')S.shot='bust';S.yaw=0;$('yaw').value=0;turn(S.who,'v00')}else{if(S.shot==='bust'||S.shot==='face')S.shot='full';if(TRK.demo)demoStop();if(TRK.on||TRK.stream)trkStop()}S.dist=1;$('dist').value=100;sync()}
 function thumbSync(){const w=S.who,has=SF[w];for(const id of['exprSoon','hairStyle','gest'])for(const b of $(id).children){let im=b.firstChild;if(!im||im.tagName!=='IMG'){im=new Image();im.alt='';im.loading='lazy';b.prepend(im);if(id==='exprSoon')b.lastChild.textContent=b.lastChild.textContent.replace(/^E\d+ /,'').replace(/\(.*\)/,'')}
     const v=b.dataset.v,ok=has&&(id==='exprSoon'?has.expr[v]:id==='hairStyle'?has.hair[v]:v===''||(has.gesture&&has.gesture[v])),src=ok?TBASE+w+'/'+(v===''?'G0':v)+'.webp':'';if(im.dataset.s!==src){im.dataset.s=src;if(src)im.src=src;else im.removeAttribute('src')}}}
-function modeSync(){thumbSync();const sit=S.mode==='sit',T=$('tabs');T.querySelector('[data-v=wear]').hidden=sit;T.querySelector('[data-v=hand]').hidden=!sit;$('rowExpr').hidden=!sit;$('standNote').hidden=sit;$('selfie').hidden=!sit;
+function modeSync(){thumbSync();const sit=S.mode==='sit';$('rowExpr').hidden=!sit;for(const id of['rowPose','rowFloor'])$(id).hidden=sit;for(const id of['gestRow','rowHair','rowDeco'])if($(id))$(id).hidden=!sit;document.querySelectorAll('.wearRow').forEach(r=>r.hidden=sit);$('wearNote').hidden=!sit;$('standNote').hidden=sit;$('selfie').hidden=!sit;
   [...$('shot').children].forEach(c=>{c.hidden=sit!==(c.dataset.v==='bust'||c.dataset.v==='face')});
-  $('modeNote').textContent=sit?'책상 앞에 앉아 얼굴과 상반신을 비춥니다. 표정 25종, 손짓, 머리 모양을 씁니다.':'서서 온몸을 비춥니다. 자세와 옷을 고르고, 폰을 세우거나 카메라를 멀리 둡니다.'}
+  $('modeNote').textContent=sit?'의자에 앉아 방송합니다. 지금은 얼굴과 상반신만 보이고, 의자에 앉은 온몸 그림은 준비 중입니다. 표정 25종, 손짓, 머리 모양을 씁니다.':'의자 옆에 서서 방송합니다. 온몸이 보이고, 자세와 옷을 고릅니다. 의자 그림은 준비 중입니다.'}
 group('pose',[['quiet','기본 서기']],()=>'quiet',()=>{});
 chips('poseSoon',[['a','차렷'],['b','앉기'],['c','손 흔들기'],['d','팔짱'],['e','걷기'],['f','옆차기']],null,null,true);
 const EXPR=[['base','기본 얼굴',0,0],['closed','눈 감음',1,0],['small','입 조금 벌림',0,1],['wide','입 크게 벌림',0,2],['laugh','눈 감고 크게 웃음',1,2],['hum','눈 감고 입 조금',1,1],['half','눈 반쯤 감음',2,0],['wink','윙크',3,0]];
