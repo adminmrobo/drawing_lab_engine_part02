@@ -16,23 +16,23 @@
  ],
  "patch": {
   "eyes_closed": {
-   "pieces": 6,
+   "pieces": 5,
    "outline_overlap": 0.999
   },
   "eyes_half": {
-   "pieces": 8,
+   "pieces": 6,
    "outline_overlap": 0.998
   },
   "wink": {
-   "pieces": 9,
+   "pieces": 7,
    "outline_overlap": 0.999
   },
   "mouth_small": {
-   "pieces": 6,
+   "pieces": 2,
    "outline_overlap": 0.999
   },
   "mouth_wide": {
-   "pieces": 18,
+   "pieces": 3,
    "outline_overlap": 0.998
   }
  },
@@ -271,5 +271,6 @@
    ],
    "changed_elsewhere": 2935
   }
- }
+ },
+ "mouth_top": 413
 }

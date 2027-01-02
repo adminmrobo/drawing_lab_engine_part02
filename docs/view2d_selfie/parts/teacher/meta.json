@@ -20,7 +20,7 @@
    "outline_overlap": 0.999
   },
   "eyes_half": {
-   "pieces": 10,
+   "pieces": 9,
    "outline_overlap": 0.999
   },
   "wink": {
@@ -28,11 +28,11 @@
    "outline_overlap": 0.999
   },
   "mouth_small": {
-   "pieces": 9,
+   "pieces": 2,
    "outline_overlap": 0.999
   },
   "mouth_wide": {
-   "pieces": 17,
+   "pieces": 3,
    "outline_overlap": 0.998
   }
  },
@@ -262,5 +262,6 @@
    ],
    "changed_elsewhere": 848
   }
- }
+ },
+ "mouth_top": 425
 }
