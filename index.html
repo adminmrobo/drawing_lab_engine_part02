@@ -209,13 +209,17 @@ const PLACE={web_mon:['웹캠 · 모니터 위','web',8,60,0],lap:['노트북 �
 function lensK(cm){return Math.max(0,Math.min(0.34,9/cm-0.06))}
 function camCm(){return PLACE[S.place][3]/S.dist}
 // 그린 장면을 장치 화면으로 옮긴다: 위아래 폭 차이(kk), 가운데 부풀림(k, 얼굴 자리 cx·cy 기준), 놓을 자리(dx,dy,dw), 화면 틀(clip)
-function lensCopy(dc,src,o){const W=src.width,H=src.height,k=o.k||0,kk=o.kk||0,cx=o.cx==null?W/2:o.cx,cy=o.cy==null?H/2:o.cy,Rx=Math.max(cx,W-cx),Ry=Math.max(cy,H-cy),gx=d=>d*(1+k)/(1+k*Math.abs(d)/Rx),gy=d=>d*(1+k)/(1+k*Math.abs(d)/Ry),M=k?20:1,N=k?32:96,tw=W/M,th=H/N,sc=(o.dw||W)/W;
+function lensCopy(dc,src,o){const W=src.width,H=src.height,k=o.k||0,kk=o.kk||0,cx=o.cx==null?W/2:o.cx,cy=o.cy==null?H/2:o.cy,Rx=Math.max(cx,W-cx),Ry=Math.max(cy,H-cy),gx=d=>d*(1+k)/(1+k*Math.abs(d)/Rx),gy=d=>d*(1+k)/(1+k*Math.abs(d)/Ry),sc=(o.dw||W)/W;let s2=src;
+  // 1) 부풀림: 조각의 경계가 서로 이어지므로 20 × 32 조각이면 매끄럽다. 따로 둔 화면에 먼저 그린다
+  if(k){const M=20,N=32,tw=W/M,th=H/N,t=offc('lens'+W+'x'+H,W,H),tc=t.getContext('2d');tc.setTransform(1,0,0,1,0,0);tc.fillStyle='#fff';tc.fillRect(0,0,W,H);
+    for(let i=0;i<N;i++){const y0=cy+gy(i*th-cy),y1=cy+gy((i+1)*th-cy);for(let j=0;j<M;j++){const x0=cx+gx(j*tw-cx),x1=cx+gx((j+1)*tw-cx);tc.drawImage(src,j*tw,i*th,tw,th,x0,y0,x1-x0+0.7,y1-y0+0.7)}}s2=t}
   dc.save();if(o.clip){dc.beginPath();dc.rect(o.clip[0],o.clip[1],o.clip[2],o.clip[3]);dc.clip();dc.fillStyle='#fff';dc.fillRect(o.clip[0],o.clip[1],o.clip[2],o.clip[3])}
   dc.translate(o.dx||0,o.dy||0);dc.scale(sc,sc);if(o.rot){dc.translate(W/2,H);dc.rotate(o.rot);dc.translate(-W/2,-H)}
-  for(let i=0;i<N;i++){const y0=cy+gy(i*th-cy),y1=cy+gy((i+1)*th-cy),f=1+kk*(1-2*(i+0.5)/N)+Math.abs(kk)*0.5;for(let j=0;j<M;j++){const x0=cx+gx(j*tw-cx),x1=cx+gx((j+1)*tw-cx);dc.drawImage(src,j*tw,i*th,tw,th,W/2+(x0-W/2)*f,y0,(x1-x0)*f+0.7,y1-y0+0.7)}}
+  // 2) 위아래 폭 차이: 줄마다 폭이 달라 줄 경계에 턱이 생긴다. 줄을 2px 높이로 잘게 나눠 턱을 1px 아래로 줄인다
+  if(kk){const N=Math.ceil(H/2),hh=H/N;for(let i=0;i<N;i++){const f=1+kk*(1-2*(i+0.5)/N)+Math.abs(kk)*0.5;dc.drawImage(s2,0,i*hh,W,hh,W/2-W*f/2,i*hh,W*f,hh+0.5)}}else dc.drawImage(s2,0,0);
   dc.restore()}
 function faceAt(v,W,H,k){const m=SF[selfKey()];return [W/2+(m.cx-v.cx)*k,H/2+(m.top+(m.neck-m.top)*0.62-v.cy)*k]}
-function tiltCopy(dc,src,kk){const W=src.width,H=src.height,N=96,hh=H/N;dc.setTransform(1,0,0,1,0,0);dc.fillStyle='#fff';dc.fillRect(0,0,W,H);for(let i=0;i<N;i++){const f=1+kk*(1-2*(i+0.5)/N)+Math.abs(kk)*0.5;dc.drawImage(src,0,i*hh,W,hh,W/2-W*f/2,i*hh,W*f,hh+0.7)}}
+function tiltCopy(dc,src,kk){const W=src.width,H=src.height,N=Math.ceil(H/2),hh=H/N;dc.setTransform(1,0,0,1,0,0);dc.fillStyle='#fff';dc.fillRect(0,0,W,H);for(let i=0;i<N;i++){const f=1+kk*(1-2*(i+0.5)/N)+Math.abs(kk)*0.5;dc.drawImage(src,0,i*hh,W,hh,W/2-W*f/2,i*hh,W*f,hh+0.5)}}
 const ANG=[[20,'위에서 내려다봄'],[10,'조금 위에서'],[0,'눈높이'],[-10,'조금 아래에서'],[-20,'아래에서 올려다봄']],angName=p=>p>=15?'위에서':p>=6?'조금 위에서':p<=-15?'아래에서':p<=-6?'조금 아래에서':'눈높이';
 let LM={},want=0,done=0,failed=0;
 const ST={},ZIMG={},ZBASE='docs/view2d_sit/parts/';function zimg(w,n){const k=w+'/'+n;if(!ZIMG[k]){const im=new Image();im.src=ZBASE+k+'.webp';ZIMG[k]=im}return ZIMG[k]}
