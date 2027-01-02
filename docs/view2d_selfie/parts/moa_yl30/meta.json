@@ -36,7 +36,20 @@
    "outline_overlap": 0.993
   }
  },
- "expr": {},
+ "expr": {
+  "E06": {
+   "rescued": true
+  },
+  "E07": {
+   "rescued": true
+  },
+  "E12": {
+   "rescued": true
+  },
+  "E20": {
+   "rescued": true
+  }
+ },
  "hair": {
   "H00": {
    "restack_overlap": 0.963
@@ -47,5 +60,6 @@
   "H00": 2631
  },
  "local": true,
- "usable": true
+ "usable": true,
+ "scalp_trim": 5800
 }

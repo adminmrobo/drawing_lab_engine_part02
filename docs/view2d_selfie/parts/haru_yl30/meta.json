@@ -15,7 +15,17 @@
   "fx"
  ],
  "patch": {},
- "expr": {},
+ "expr": {
+  "E04": {
+   "rescued": true
+  },
+  "E12": {
+   "rescued": true
+  },
+  "E15": {
+   "rescued": true
+  }
+ },
  "hair": {
   "H00": {
    "restack_overlap": 0.921
@@ -26,5 +36,6 @@
   "H00": 0
  },
  "local": true,
- "usable": true
+ "usable": true,
+ "scalp_trim": 311
 }

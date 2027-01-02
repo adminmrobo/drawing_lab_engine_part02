@@ -36,7 +36,47 @@
    "outline_overlap": 0.971
   }
  },
- "expr": {},
+ "expr": {
+  "E01": {
+   "rescued": true
+  },
+  "E02": {
+   "rescued": true
+  },
+  "E03": {
+   "rescued": true
+  },
+  "E05": {
+   "rescued": true
+  },
+  "E06": {
+   "rescued": true
+  },
+  "E08": {
+   "rescued": true
+  },
+  "E10": {
+   "rescued": true
+  },
+  "E12": {
+   "rescued": true
+  },
+  "E13": {
+   "rescued": true
+  },
+  "E18": {
+   "rescued": true
+  },
+  "E21": {
+   "rescued": true
+  },
+  "E23": {
+   "rescued": true
+  },
+  "E24": {
+   "rescued": true
+  }
+ },
  "hair": {
   "H00": {
    "restack_overlap": 0.939
@@ -47,5 +87,6 @@
   "H00": 1332
  },
  "local": true,
- "usable": true
+ "usable": true,
+ "scalp_trim": 2064
 }

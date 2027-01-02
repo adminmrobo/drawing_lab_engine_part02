@@ -26,5 +26,6 @@
   "H00": 63
  },
  "local": true,
- "usable": true
+ "usable": true,
+ "scalp_trim": 1433
 }

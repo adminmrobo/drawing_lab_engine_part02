@@ -15,7 +15,50 @@
   "fx"
  ],
  "patch": {},
- "expr": {},
+ "expr": {
+  "E01": {
+   "rescued": true
+  },
+  "E02": {
+   "rescued": true
+  },
+  "E03": {
+   "rescued": true
+  },
+  "E04": {
+   "rescued": true
+  },
+  "E05": {
+   "rescued": true
+  },
+  "E08": {
+   "rescued": true
+  },
+  "E10": {
+   "rescued": true
+  },
+  "E13": {
+   "rescued": true
+  },
+  "E14": {
+   "rescued": true
+  },
+  "E15": {
+   "rescued": true
+  },
+  "E18": {
+   "rescued": true
+  },
+  "E20": {
+   "rescued": true
+  },
+  "E23": {
+   "rescued": true
+  },
+  "E24": {
+   "rescued": true
+  }
+ },
  "hair": {
   "H00": {
    "restack_overlap": 0.85
@@ -26,5 +69,6 @@
   "H00": 423
  },
  "local": true,
- "usable": true
+ "usable": true,
+ "scalp_trim": 1229
 }

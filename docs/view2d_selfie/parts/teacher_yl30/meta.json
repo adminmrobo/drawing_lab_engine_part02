@@ -47,5 +47,6 @@
   "H00": 0
  },
  "local": true,
- "usable": true
+ "usable": true,
+ "scalp_trim": 0
 }
