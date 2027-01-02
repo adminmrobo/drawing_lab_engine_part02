@@ -73,7 +73,7 @@
    "restack_overlap": 0.99
   },
   "H29": {
-   "restack_overlap": 0.968
+   "restack_overlap": 0.986
   }
  },
  "gesture": {
@@ -106,5 +106,9 @@
    "changed_elsewhere": 534
   }
  },
- "mouth_top": 660
+ "mouth_top": 660,
+ "scalp_cover": {
+  "H00": 0,
+  "H29": 877
+ }
 }

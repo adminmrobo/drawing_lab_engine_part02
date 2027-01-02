@@ -1,0 +1,7 @@
+﻿time,key,status,seconds,tries,model,quality,size,refs,message
+2027-01-02T17:02:01+09:00,pit_haru_hm_H29_full,ok,44.292,1,ChatGPT image generation,,1254x1254,refs/pit_haru_hm_B.png;refs/wig_haru_H29.png,생성 완료
+2027-01-02T17:02:29+09:00,pit_haru_hm_H29_only,ok,27.532,1,ChatGPT image generation,,1254x1254,out:pit_haru_hm_H29_full,생성 완료
+2027-01-02T17:02:30+09:00,pit_haru_hi_H29_full,ok,73.272,1,ChatGPT image generation,,1254x1254,refs/pit_haru_hi_B.png;refs/wig_haru_H29.png,생성 완료
+2027-01-02T17:02:53+09:00,pit_haru_hi_H29_only,ok,22.645,1,ChatGPT image generation,,1254x1254,out:pit_haru_hi_H29_full,생성 완료
+2027-01-02T17:01:39+09:00,pit_moa_lo_H00_full,ok,22.296,1,ChatGPT image generation,,1254x1254,refs/pit_moa_lo_B.png;refs/wig_moa_H00.png,생성 완료
+2027-01-02T17:02:01+09:00,pit_moa_lo_H00_only,ok,21.405,1,ChatGPT image generation,,1254x1254,out:pit_moa_lo_H00_full,생성 완료

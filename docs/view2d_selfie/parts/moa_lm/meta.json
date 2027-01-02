@@ -106,5 +106,9 @@
    "changed_elsewhere": 349
   }
  },
- "mouth_top": 404
+ "mouth_top": 404,
+ "scalp_cover": {
+  "H00": 0,
+  "H29": 0
+ }
 }

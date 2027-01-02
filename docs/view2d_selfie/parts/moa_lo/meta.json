@@ -70,7 +70,7 @@
  },
  "hair": {
   "H00": {
-   "restack_overlap": 0.986
+   "restack_overlap": 0.997
   },
   "H29": {
    "restack_overlap": 0.994
@@ -106,5 +106,9 @@
    "changed_elsewhere": 464
   }
  },
- "mouth_top": 313
+ "mouth_top": 313,
+ "scalp_cover": {
+  "H00": 0,
+  "H29": 0
+ }
 }

@@ -41,7 +41,11 @@ def run(src,odir,who):
         hairF&=~eyez|(ND.binary_erosion(fO,iterations=1)&(O.min(2)<232))                          # 눈 자리: 머리카락만 그린 그림에 실제로 있는 가닥만
         vis=(fF&~fB)|ND.binary_closing(hairF,iterations=3)
         vis=keep(ND.binary_opening(vis,iterations=1),600);lab,n=ND.label(~vis);sz=ND.sum(~vis,lab,range(1,n+1));vis|=np.isin(lab,[i+1 for i,s in enumerate(sz) if s<200])
-        save(F,soft(ND.binary_dilation(vis,iterations=1)&fF,1.2),f'{d}/hair_{h}_front.webp');save(O,soft(fO,0.8),f'{d}/hair_{h}_back.webp')
+        # 정수리 쪽 마무리 두 가지. ① 머리카락으로 둘러싸인 구멍(머리끈 속 따위)은 메운다. ② 얹은 그림에서는 머리가 조금 작게 그려져
+        #   맨머리 밑그림이 머리카락 밖으로 삐져나오는 곳이 있다. 그 자리는 얹은 그림이 흰 바탕이므로, 흰색 그대로 덮어 맨머리를 가린다(무대 바탕이 흰색이라 보이지 않는다)
+        ce=top+int((neck-top)*.4);vis[:ce]|=ND.binary_fill_holes(vis[:ce])&fF[:ce]
+        stick=np.zeros_like(vis);stick[:ce]=ND.binary_opening((fB&~fF)[:ce],iterations=2);M.setdefault('scalp_cover',{})[h]=int(stick.sum())
+        save(F,soft((ND.binary_dilation(vis,iterations=1)&fF)|ND.binary_dilation(stick,iterations=2),1.2),f'{d}/hair_{h}_front.webp');save(O,soft(fO,0.8),f'{d}/hair_{h}_back.webp')
         st=fB|fO;M['hair'][h]=dict(restack_overlap=round(float((st&fF).sum()/(st|fF).sum()),3))
     json.dump(M,open(f'{d}/meta.json','w'),ensure_ascii=False,indent=1);return M
 if __name__=='__main__':
