@@ -1,0 +1,109 @@
+{
+ "size": [
+  1024,
+  1024
+ ],
+ "top": 99,
+ "neck": 672,
+ "cx": 510,
+ "head_w": 544,
+ "order": [
+  "hair back",
+  "body or expression",
+  "eye/mouth patch",
+  "hair front",
+  "fx"
+ ],
+ "patch": {
+  "eyes_closed": {
+   "pieces": 10,
+   "outline_overlap": 0.999
+  },
+  "eyes_half": {
+   "pieces": 11,
+   "outline_overlap": 0.999
+  },
+  "wink": {
+   "pieces": 22,
+   "outline_overlap": 0.999
+  },
+  "mouth_small": {
+   "pieces": 22,
+   "outline_overlap": 0.999
+  },
+  "mouth_wide": {
+   "pieces": 14,
+   "outline_overlap": 0.999
+  }
+ },
+ "expr": {
+  "E01": {
+   "slug": "joy",
+   "head_overlap": 0.998,
+   "fx": false
+  },
+  "E02": {
+   "slug": "sadness",
+   "head_overlap": 0.999,
+   "fx": false
+  },
+  "E03": {
+   "slug": "anger",
+   "head_overlap": 0.998,
+   "fx": true
+  },
+  "E04": {
+   "slug": "surprise",
+   "head_overlap": 0.995,
+   "fx": true
+  },
+  "E15": {
+   "slug": "flustered",
+   "head_overlap": 0.997,
+   "fx": true
+  },
+  "E25": {
+   "slug": "tehe",
+   "head_overlap": 0.999,
+   "fx": false
+  }
+ },
+ "hair": {
+  "H00": {
+   "restack_overlap": 0.997
+  },
+  "H29": {
+   "restack_overlap": 0.987
+  }
+ },
+ "gesture": {
+  "G1": {
+   "slug": "wave",
+   "bbox": [
+    52,
+    519,
+    295,
+    1021
+   ],
+   "pivot": [
+    170,
+    1024
+   ],
+   "changed_elsewhere": 975
+  },
+  "G2": {
+   "slug": "victory",
+   "bbox": [
+    112,
+    501,
+    269,
+    1021
+   ],
+   "pivot": [
+    178,
+    1024
+   ],
+   "changed_elsewhere": 1501
+  }
+ }
+}
