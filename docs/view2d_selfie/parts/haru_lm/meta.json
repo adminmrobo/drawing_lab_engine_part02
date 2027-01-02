@@ -71,6 +71,9 @@
  "hair": {
   "H00": {
    "restack_overlap": 0.99
+  },
+  "H29": {
+   "restack_overlap": 0.965
   }
  },
  "gesture": {

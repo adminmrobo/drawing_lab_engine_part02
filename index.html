@@ -334,7 +334,7 @@ function drawSelfie(t,alpha){const w=selfKey(),m=SF[w],live=S.sway&&!S.pause,now
   const tk=(TRK.on&&TRK.seen)||TRK.demo,idle=live&&!tk,br=live?Math.sin(t*1.6):0,lean=idle?Math.sin(t*0.7)*0.011+Math.sin(t*0.31+1)*0.006:0,hl=(idle?Math.sin(t*0.7-0.55)*0.016+Math.sin(t*0.31+0.5)*0.008:0)+(live?Math.sin(t*1.6-0.8)*0.003:0)+(tk?(TRK.rollSlow-TRK.roll)*TRK.flip*0.5:0);
   const mouthNow=S.talk?S.talkMouth:S.mouth;if(S.talk&&!S.pause&&mouthNow!==TR.lastMouth&&mouthNow>0)TR.nod=1;TR.lastMouth=mouthNow;TR.nod*=0.86;
   const pop=Math.sin(Math.PI*xf)*0.012,nod=S.sway?TR.nod:0;
-  g.save();const T0=g.getTransform();if(tk){g.translate(512,1024);g.scale(1.12,1.12);g.translate(-512,-1024);g.translate(-TRK.yaw*TRK.flip*90,TRK.pitch*45);g.translate(m.cx,m.neck+140);g.rotate(TRK.roll*TRK.flip*0.6);g.translate(-m.cx,-m.neck-140)}g.translate(m.cx,1024);g.rotate(lean+nod*0.004);g.scale(1+pop,1+br*0.004+pop);g.translate(-m.cx,-1024);g.translate(0,br*2+nod*2.5);
+  g.save();const T0=g.getTransform();if(tk){g.translate(512,1024);g.scale(1.06,1.06);g.translate(-512,-1024);g.translate(-TRK.yaw*TRK.flip*90,TRK.pitch*45);g.translate(m.cx,m.neck+140);g.rotate(TRK.roll*TRK.flip*0.6);g.translate(-m.cx,-m.neck-140)}g.translate(m.cx,1024);g.rotate(lean+nod*0.004);g.scale(1+pop,1+br*0.004+pop);g.translate(-m.cx,-1024);g.translate(0,br*2+nod*2.5);
   // 고개 값, 카메라 기울임, 거리 어느 것으로든 그림의 아래 끝이 화면 아래 끝보다 올라오면, 화면에서 잰 만큼 그림을 내린다
   {const F=g.getTransform(),W=g.canvas.width,H=g.canvas.height,pa=F.transformPoint({x:0,y:1024}),pb=F.transformPoint({x:1024,y:1024}),sl=(pb.y-pa.y)/((pb.x-pa.x)||1),gap=H-Math.min(pa.y-sl*pa.x,pa.y+sl*(W-pa.x))+1;if(gap>0)g.setTransform(new DOMMatrix().translate(0,gap).multiply(F))}
   const put=(n,o)=>{const im=simg(w,n);if(!ok(im))return false;o=o||{};g.save();g.globalAlpha=alpha*(o.a==null?1:o.a);if(o.rot){const px=o.px==null?m.cx:o.px,py=o.py==null?m.neck:o.py;g.translate(px,py);g.rotate(o.rot);g.translate(-px,-py)}g.drawImage(im,0,o.dy||0);if(o.ext)g.drawImage(im,0,1020,1024,1,0,1023+(o.dy||0),1024,220);g.restore();return true};
@@ -354,7 +354,7 @@ function drawSelfie(t,alpha){const w=selfKey(),m=SF[w],live=S.sway&&!S.pause,now
   if(E&&m.expr[E].fx)put(E+'_fx',{a:xf,dy:live?Math.sin(t*3)*2:0});
   g.restore();
 }
-function view(){if(useSit()){const m=ST[S.who],Hh=m.feet-m.top;let y0=0,y1=1536;if(S.shot==='knee'){y0=m.top-40;y1=m.top+Hh*0.62}else if(S.shot==='waist'){y0=m.top-40;y1=m.top+Hh*0.42}return {k:1536/(y1-y0)*S.dist,cx:S.shot==='full'?512:m.cx,cy:(y0+y1)/2,m:{},sit:true}}if(useSelfie()){const m=SF[selfKey()];let y0=0,y1=1024;if(S.shot==='face'){y0=m.top-70;y1=m.neck+40}return {k:1024/(y1-y0)*S.dist,cx:S.shot==='face'?m.cx:512,cy:(y0+y1)/2,m:{},self:true}}const m=LM[S.who+'_'+S.ang]||{top:140,feet:1408,cx:512,neck:318},H=m.feet-m.top;
+function view(){if(useSit()){const m=ST[S.who],Hh=m.feet-m.top;let y0=0,y1=1536;if(S.shot==='knee'){y0=m.top-40;y1=m.top+Hh*0.62}else if(S.shot==='waist'){y0=m.top-40;y1=m.top+Hh*0.5}return {k:1536/(y1-y0)*S.dist,cx:S.shot==='full'?512:m.cx,cy:(y0+y1)/2,m:{},sit:true}}if(useSelfie()){const m=SF[selfKey()];let y0=0,y1=1024;if(S.shot==='face'){y0=m.top-70;y1=m.neck+40}return {k:1024/(y1-y0)*S.dist,cx:S.shot==='face'?m.cx:512,cy:(y0+y1)/2,m:{},self:true}}const m=LM[S.who+'_'+S.ang]||{top:140,feet:1408,cx:512,neck:318},H=m.feet-m.top;
   let y0=0,y1=1536,cx=512;
   if(S.shot==='knee'){y0=m.top-40;y1=m.top+H*0.74}
   else if(S.shot==='waist'){y0=m.top-40;y1=m.top+H*0.52}
@@ -483,7 +483,8 @@ function frame(ms){
   if(S.talk&&!S.pause){S.mouthT-=dt;if(S.mouthT<=0){const r=Math.random(),wide=[0,0.08,0.3][S.talkSize],was=S.talkMouth;S.talkMouth=r<0.42?0:(r>1-wide&&was!==2)?2:1;if(S.talkMouth===was&&was===1&&Math.random()<0.5)S.talkMouth=0;S.mouthT=0.11+Math.random()*0.1}}
   if(S.fade<1)S.fade=Math.min(1,S.fade+Math.min(0.1,now-(frame.t||now))/0.22);frame.t=now;
   const v=view(),ch=v.self?1024:1536;if(cv.height!==ch){cv.height=ch;cv.style.aspectRatio=v.self?'1/1':'2/3';cv.style.maxWidth=v.self?'min(100%,78vh)':'calc(80vh*2/3)'}
-  const kkM=tiltK(),lens=v.self,wa=WIN[S.dev],Wo=lens&&wa[0]>wa[1]?Math.ceil(1024*wa[0]/wa[1]):1024,zs=lens&&S.dev==='phone'?0.88:1;if(kkM||lens)g=offc('main',Wo,ch).getContext('2d');
+  const kkM=tiltK(),lens=v.self,wa=WIN[S.dev],Wo=lens&&wa[0]>wa[1]?Math.ceil(1024*wa[0]/wa[1]):1024,zs=lens?(S.dev==='phone'?0.88:0.9):1;   // 머리 위에 여유를 둔다: 고개가 움직여도 머리띠나 번이 화면 위로 잘리지 않게
+  if(kkM||lens)g=offc('main',Wo,ch).getContext('2d');
   g.setTransform(1,0,0,1,0,0);g.fillStyle='#fff';g.fillRect(0,0,Wo,ch);
   g.translate(Wo/2,ch/2);g.rotate(S.roll*Math.PI/180);g.scale(v.k*zs,v.k*zs);g.translate(-v.cx,-v.cy);
   if(S.floor&&v.m.feet){g.save();g.globalAlpha=0.16;g.fillStyle='#3a4266';g.beginPath();g.ellipse(v.m.cx,v.m.feet-4,190,26,0,0,7);g.fill();g.restore()}
