@@ -37,11 +37,15 @@
   }
  },
  "expr": {},
- "hair": {},
+ "hair": {
+  "H00": {
+   "restack_overlap": 0.874
+  }
+ },
  "mouth_top": 305,
  "scalp_cover": {
   "H00": 0
  },
  "local": true,
- "usable": false
+ "usable": true
 }

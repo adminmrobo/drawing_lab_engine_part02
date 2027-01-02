@@ -16,11 +16,15 @@
  ],
  "patch": {},
  "expr": {},
- "hair": {},
+ "hair": {
+  "H00": {
+   "restack_overlap": 0.958
+  }
+ },
  "mouth_top": null,
  "scalp_cover": {
-  "H00": 0
+  "H00": 1237
  },
  "local": true,
- "usable": false
+ "usable": true
 }
