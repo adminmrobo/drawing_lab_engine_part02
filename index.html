@@ -216,8 +216,10 @@ function lensCopy(dc,src,o){const W=src.width,H=src.height,k=o.k||0,kk=o.kk||0,c
   dc.restore()}
 function faceAt(v,W,H,k){const m=SF[selfKey()];return [W/2+(m.cx-v.cx)*k,H/2+(m.top+(m.neck-m.top)*0.62-v.cy)*k]}
 function tiltCopy(dc,src,kk){const W=src.width,H=src.height,N=96,hh=H/N;dc.setTransform(1,0,0,1,0,0);dc.fillStyle='#fff';dc.fillRect(0,0,W,H);for(let i=0;i<N;i++){const f=1+kk*(1-2*(i+0.5)/N)+Math.abs(kk)*0.5;dc.drawImage(src,0,i*hh,W,hh,W/2-W*f/2,i*hh,W*f,hh+0.7)}}
-const ANG=[[20,'위에서 내려다봄'],[0,'눈높이'],[-20,'아래에서 올려다봄']],angName=p=>p>5?'위에서':p<-5?'아래에서':'눈높이';
+const ANG=[[20,'위에서 내려다봄'],[10,'조금 위에서'],[0,'눈높이'],[-10,'조금 아래에서'],[-20,'아래에서 올려다봄']],angName=p=>p>=15?'위에서':p>=6?'조금 위에서':p<=-15?'아래에서':p<=-6?'조금 아래에서':'눈높이';
 let LM={},want=0,done=0,failed=0;
+const ST={},ZIMG={},ZBASE='docs/view2d_sit/parts/';function zimg(w,n){const k=w+'/'+n;if(!ZIMG[k]){const im=new Image();im.src=ZBASE+k+'.webp';ZIMG[k]=im}return ZIMG[k]}
+function useSit(){return S.mode==='sit'&&!!ST[S.who]&&S.ang==='v00'&&(S.shot==='full'||S.shot==='knee'||S.shot==='waist')}
 const SF={},SIMG={},SBASE='docs/view2d_selfie/parts/',TBASE=SBASE.replace('parts/','thumbs/');
 function simg(w,n){const k=w+'/'+n;if(!SIMG[k]){const im=new Image();im.src=SBASE+k+'.webp';SIMG[k]=im}return SIMG[k]}
 function loadSelfie(w){fetch(SBASE+w+'/meta.json').then(r=>r.ok?r.json():null).then(j=>{if(!j)return;SF[w]=j;for(const n of['B','hair_H00_back','hair_H00_front','p_eyes_closed','p_mouth_small','p_mouth_wide'])simg(w,n);sync()}).catch(()=>{})}
@@ -226,15 +228,16 @@ function fetchSet(w,a){for(const p of PARTS){const k=key(w,a,p);if(IMG[k])contin
 fetch(BASE+'landmarks.json').then(r=>r.json()).then(j=>{LM=j}).catch(()=>{});
 for(const [w] of WHO)loadSelfie(w);
 // 위에서·아래에서 본 그림 묶음(있는 캐릭터만). 카메라 높이가 12도를 넘으면 이 그림으로 바꿔 끼운다
-function selfKey(){const p=S.pitch,w=S.who;return w+(p>=12&&SF[w+'_hi']?'_hi':p<=-12&&SF[w+'_lo']?'_lo':'')}
+function selfKey(){const p=S.pitch,w=S.who,pick=(a,b)=>SF[w+a]?a:b&&SF[w+b]?b:'';return w+(p>=15?pick('_hi','_hm'):p>=6?pick('_hm'):p<=-15?pick('_lo','_lm'):p<=-6?pick('_lm'):'')}
 function tiltK(){return useSelfie()&&selfKey()!==S.who?0:S.pitch/30*0.3}
-for(const w of['haru','moa','sia','teacher'].flatMap(c=>[c+'_hi',c+'_lo']))fetch(SBASE+w+'/meta.json').then(r=>r.ok?r.json():null).then(j=>{if(!j)return;SF[w]=j;for(const n of['B','hair_H00_back','hair_H00_front',...Object.keys(j.patch).map(k=>'p_'+k)])simg(w,n);sync()}).catch(()=>{});
+for(const w of['haru','moa','sia','teacher'])fetch(ZBASE+w+'/meta.json').then(r=>r.ok?r.json():null).then(j=>{if(!j)return;ST[w]=j;for(const n of['B','chair','hair_H00_back','hair_H00_front'])zimg(w,n);sync()}).catch(()=>{});
+for(const w of['haru','moa','sia','teacher'].flatMap(c=>[c+'_hi',c+'_lo',c+'_hm',c+'_lm']))fetch(SBASE+w+'/meta.json').then(r=>r.ok?r.json():null).then(j=>{if(!j)return;SF[w]=j;for(const n of['B','hair_H00_back','hair_H00_front',...Object.keys(j.patch).map(k=>'p_'+k)])simg(w,n);sync()}).catch(()=>{});
 fetchSet(S.who,S.ang);setTimeout(()=>{for(const [w] of WHO)for(const a of['v00','v30'])fetchSet(w,a)},600);
 function chips(id,list,get,set,soon){const el=$(id);el.textContent='';for(const [v,label] of list){const b=document.createElement('button');b.textContent=label;if(soon){b.disabled=true;b.title='그림 준비 중'}else{b.setAttribute('aria-pressed',get()===v);b.onclick=()=>{set(v);sync()}}b.dataset.v=String(v);el.appendChild(b)}el._get=get}
 const GROUPS=[];
 function group(id,list,get,set){chips(id,list,get,set);GROUPS.push(id)}
 function sync(){for(const id of GROUPS){const el=$(id);[...el.children].forEach(c=>c.setAttribute('aria-pressed',String(el._get())===c.dataset.v))}group('talkSize',[[0,'작게'],[1,'보통'],[2,'크게']],()=>S.talkSize,v=>{S.talkSize=+v});
-for(const id of['talk','auto','sway','pause'])$(id).setAttribute('aria-pressed',S[id]);$('yawO').textContent=S.yaw+'도';supSync();$('distO').textContent='약 '+Math.round(camCm())+'cm';{const P=PLACE[S.place],cm=camCm(),k=lensK(cm),sit=S.mode==='sit';$('rowPlace').hidden=!sit;$('placeNote').textContent=({web:'웹캠은 가로로 넓은 화면(16:9)입니다. 팔 길이보다 조금 먼 곳에 고정되어 있어 얼굴이 덜 부풀고, 화면 양옆이 남습니다.',phone:'폰은 세로로 긴 화면(9:16)입니다. 팔 길이 안쪽이라 가까워서 얼굴 가운데(코와 볼)가 커 보이고, 어깨는 화면 밖으로 나갑니다.',cam:'카메라는 3:2 화면입니다. 멀리 두고 당겨 찍어 얼굴이 납작하고 고르게 보입니다.'})[P[1]]+' 지금 거리 약 '+Math.round(cm)+'cm, 가운데 부풀림 '+Math.round(k*100)+'%'+(k<0.005?'(없음)':'')+', 높이 '+angName(S.pitch)+(S.pitch?' '+Math.abs(S.pitch)+'도':'')+'.'}$('rollO').textContent=S.roll+'도';$('pitchO').textContent=angName(S.pitch)+(S.pitch?' '+Math.abs(S.pitch):'');modeSync();{const real=!!(SF[S.who+'_hi']||SF[S.who+'_lo'])&&S.mode==='sit';$('angNote').textContent=real?'이 캐릭터는 위와 아래에서 본 그림이 따로 있습니다. 위에서는 정수리가 보이고 턱이 목을 가리며, 아래에서는 턱 밑이 보입니다. 1차 묶음이라 눈·입 조각 다섯 가지, 표정 여섯 가지(기쁨·슬픔·화남·놀람·당황·데헷), 머리 모양 두 가지, 손짓 두 가지(손 흔들기·브이)가 있습니다. 그 밖의 표정과 머리 모양을 고르면 기본으로 보이고, 다른 손짓은 보이지 않습니다.':'위에서 내려다보면 머리 쪽이, 아래에서 올려다보면 턱과 어깨 쪽이 커 보입니다. 이 화면은 정면 그림의 위쪽과 아래쪽 폭을 다르게 늘여 흉내 낸 것입니다. 위와 아래에서 본 그림은 앉아서 방송할 때에만 있습니다.'}const has=!!SF[S.who];{const gh=has&&SF[S.who].gesture;[...$('gest').children].forEach(c=>{c.disabled=!gh&&c.dataset.v!==''});$('gestNote').textContent=gh?'밑그림에 아래팔과 손만 더 그린 뒤, 달라진 곳만 잘라 머리카락 위에 얹었습니다. 표정이나 머리 모양과 함께 고를 수 있습니다.':'이 캐릭터의 손짓 그림은 준비 중입니다.'}[...$('exprSoon').children].forEach(c=>{c.disabled=!has||!SF[S.who].expr[c.dataset.v]});[...$('hairStyle').children].forEach(c=>{c.disabled=!has&&c.dataset.v!=='H00';c.style.display=c.dataset.v==='H00'||(has?!!SF[S.who].hair[c.dataset.v]:c.dataset.v[0]==='H')?'':'none'});$('selfNote').textContent=has?'':'이 인물의 셀카 크기 그림(표정 24종·머리 모양)은 준비 중입니다. 지금은 전신 그림에서 자른 얼굴을 보여 줍니다.'}
+for(const id of['talk','auto','sway','pause'])$(id).setAttribute('aria-pressed',S[id]);$('yawO').textContent=S.yaw+'도';supSync();$('distO').textContent='약 '+Math.round(camCm())+'cm';{const P=PLACE[S.place],cm=camCm(),k=lensK(cm),sit=S.mode==='sit';$('rowPlace').hidden=!sit;$('placeNote').textContent=({web:'웹캠은 가로로 넓은 화면(16:9)입니다. 팔 길이보다 조금 먼 곳에 고정되어 있어 얼굴이 덜 부풀고, 화면 양옆이 남습니다.',phone:'폰은 세로로 긴 화면(9:16)입니다. 팔 길이 안쪽이라 가까워서 얼굴 가운데(코와 볼)가 커 보이고, 어깨는 화면 밖으로 나갑니다.',cam:'카메라는 3:2 화면입니다. 멀리 두고 당겨 찍어 얼굴이 납작하고 고르게 보입니다.'})[P[1]]+' 지금 거리 약 '+Math.round(cm)+'cm, 가운데 부풀림 '+Math.round(k*100)+'%'+(k<0.005?'(없음)':'')+', 높이 '+angName(S.pitch)+(S.pitch?' '+Math.abs(S.pitch)+'도':'')+'.'}$('rollO').textContent=S.roll+'도';$('pitchO').textContent=angName(S.pitch)+(S.pitch?' '+Math.abs(S.pitch):'');modeSync();{const real=!!(SF[S.who+'_hi']||SF[S.who+'_lo'])&&S.mode==='sit';$('angNote').textContent=real?'높이는 다섯 단계(위, 조금 위, 눈높이, 조금 아래, 아래)이고, 단계마다 따로 그린 그림을 씁니다. 웹캠은 조금 위, 노트북 캠은 조금 아래에 해당합니다. 위에서는 정수리가 보이고 턱이 목을 가리며, 아래에서는 턱 밑이 보입니다. 1차 묶음이라 눈·입 조각 다섯 가지, 표정 여섯 가지(기쁨·슬픔·화남·놀람·당황·데헷), 머리 모양 두 가지, 손짓 두 가지(손 흔들기·브이)가 있습니다. 그 밖의 표정과 머리 모양을 고르면 기본으로 보이고, 다른 손짓은 보이지 않습니다.':'위에서 내려다보면 머리 쪽이, 아래에서 올려다보면 턱과 어깨 쪽이 커 보입니다. 이 화면은 정면 그림의 위쪽과 아래쪽 폭을 다르게 늘여 흉내 낸 것입니다. 위와 아래에서 본 그림은 앉아서 방송할 때에만 있습니다.'}const has=!!SF[S.who];{const gh=has&&SF[S.who].gesture;[...$('gest').children].forEach(c=>{c.disabled=!gh&&c.dataset.v!==''});$('gestNote').textContent=gh?'밑그림에 아래팔과 손만 더 그린 뒤, 달라진 곳만 잘라 머리카락 위에 얹었습니다. 표정이나 머리 모양과 함께 고를 수 있습니다.':'이 캐릭터의 손짓 그림은 준비 중입니다.'}[...$('exprSoon').children].forEach(c=>{c.disabled=!has||!SF[S.who].expr[c.dataset.v]});[...$('hairStyle').children].forEach(c=>{c.disabled=!has&&c.dataset.v!=='H00';c.style.display=c.dataset.v==='H00'||(has?!!SF[S.who].hair[c.dataset.v]:c.dataset.v[0]==='H')?'':'none'});$('selfNote').textContent=has?'':'이 인물의 셀카 크기 그림(표정 24종·머리 모양)은 준비 중입니다. 지금은 전신 그림에서 자른 얼굴을 보여 줍니다.'}
 function turn(w,a){if(w===S.who&&a===S.ang)return;if(w!==S.who&&!SF[w]){S.sx='B';S.hs='H00'}if(w!==S.who&&SF[w]&&!SF[w].hair[S.hs])S.hs='H00';S.prev={who:S.who,ang:S.ang};S.fade=0;S.who=w;S.ang=a;fetchSet(w,a)}
 group('mode',[['sit','의자에 앉아서'],['stand','의자 옆에 서서']],()=>S.mode,v=>setMode(v));
 group('who',WHO,()=>S.who,v=>turn(v,S.ang));[...$('who').children].forEach(b=>{const i=new Image();i.src='face_'+b.dataset.v+'.webp';i.alt='';b.prepend(i)});
@@ -249,18 +252,18 @@ group('who',WHO,()=>S.who,v=>turn(v,S.ang));[...$('who').children].forEach(b=>{c
   C.append(...$('t_live').querySelectorAll(':scope>.row'));$('t_hand').remove();$('t_live').remove()}
 let TAB='pose';function tab(v){TAB=v;[...$('tabs').children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));for(const k of['pose','face','camera','wear'])$('t_'+k).hidden=k!==v}[...$('tabs').children].forEach(b=>b.onclick=()=>tab(b.dataset.v));tab('pose');
 // 앉아서 방송(얼굴과 상반신, 셀카 크기 그림) / 서서 방송(전신 그림). 조작판의 탭과 담는 범위, 카메라 화면이 함께 바뀐다
-const SITSHOT={web:['bust',1],phone:['bust',1],cam:['bust',0.8]},STANDSHOT={web:['waist',1],phone:['full',1],cam:['knee',1]};function devShot(dev){return (S.mode==='sit'?SITSHOT:STANDSHOT)[dev]}
+const SITSHOT={web:['bust',1],phone:['bust',1],cam:['knee',1]},STANDSHOT={web:['waist',1],phone:['full',1],cam:['knee',1]};function devShot(dev){return S.mode==='sit'?(dev==='cam'&&!ST[S.who]?['bust',0.8]:SITSHOT[dev]):STANDSHOT[dev]}
 function setMode(v){S.mode=v;const sit=v==='sit';if(sit){if(S.shot!=='bust'&&S.shot!=='face')S.shot='bust';S.yaw=0;$('yaw').value=0;turn(S.who,'v00')}else{if(S.shot==='bust'||S.shot==='face')S.shot='full';if(TRK.demo)demoStop();if(TRK.on||TRK.stream)trkStop()}S.dist=1;$('dist').value=100;sync()}
 // 그림 단추마다 어느 카메라에서 되는지 알린다: '위·아래' 표시 = 위와 아래에서 본 그림도 있음. 표시 없음 = 정면에서만
-function supSync(){const w=S.who,hi=SF[w+'_hi'],lo=SF[w+'_lo'],off=useSelfie()&&selfKey()!==w,K={exprSoon:'expr',hairStyle:'hair',gest:'gesture'};
-  for(const id in K)for(const b of $(id).children){const v=b.dataset.v,sup=!!(v&&hi&&lo&&hi[K[id]]&&hi[K[id]][v]&&lo[K[id]]&&lo[K[id]][v]);b.classList.toggle('allang',sup);b.classList.toggle('nohere',off&&!sup&&v!==''&&!b.disabled)}
-  const t="'위·아래' 표시가 있는 것은 카메라를 위나 아래로 옮겨도 그대로 보입니다. 표시가 없는 것은 정면(눈높이)에서만 보입니다. 대각선 30도에서는 기본 얼굴과 기본 머리만 보이고, 왼쪽·오른쪽 카메라는 그림 준비 중입니다."+(off?' 지금은 카메라가 '+(S.pitch>0?'위':'아래')+'에 있어, 흐리게 보이는 것을 고르면 기본으로 보입니다.':'');
+function supSync(){const w=S.who,sets=['_hi','_hm','_lm','_lo'].map(k=>SF[w+k]).filter(Boolean),here=SF[selfKey()],sitv=useSit(),off=sitv||(useSelfie()&&selfKey()!==w),K={exprSoon:'expr',hairStyle:'hair',gest:'gesture'};
+  for(const id in K)for(const b of $(id).children){const v=b.dataset.v,sup=!!(v&&sets.length&&sets.every(m=>m[K[id]]&&m[K[id]][v])),ok1=!sitv&&here&&here[K[id]]&&here[K[id]][v];b.classList.toggle('allang',sup);b.classList.toggle('nohere',off&&!ok1&&v!==''&&!b.disabled)}
+  const t="'위·아래' 표시가 있는 것은 카메라 높이 다섯 단계 어디에서나 그대로 보입니다. 표시가 없는 것은 정면(눈높이)에서만 보입니다. 대각선 30도에서는 기본 얼굴과 기본 머리만 보이고, 왼쪽·오른쪽 카메라는 그림 준비 중입니다."+(sitv?' 지금은 의자에 앉은 온몸을 보고 있어, 눈 깜빡임·말하기와 기본 머리만 됩니다. 표정·손짓·다른 머리 모양은 담는 범위를 가슴 위나 얼굴로 바꾸면 보입니다.':off?' 지금은 카메라가 '+(S.pitch>0?'위':'아래')+'에 있어, 흐리게 보이는 것을 고르면 기본으로 보입니다.':'');
   for(const e of document.querySelectorAll('.supNote'))if(e.textContent!==t)e.textContent=t}
 function thumbSync(){const w=S.who,has=SF[w];for(const id of['exprSoon','hairStyle','gest'])for(const b of $(id).children){let im=b.firstChild;if(!im||im.tagName!=='IMG'){im=new Image();im.alt='';im.loading='lazy';b.prepend(im);if(id==='exprSoon')b.lastChild.textContent=b.lastChild.textContent.replace(/^E\d+ /,'').replace(/\(.*\)/,'')}
     const v=b.dataset.v,ok=has&&(id==='exprSoon'?has.expr[v]:id==='hairStyle'?has.hair[v]:v===''||(has.gesture&&has.gesture[v])),src=ok?TBASE+w+'/'+(v===''?'G0':v)+'.webp':'';if(im.dataset.s!==src){im.dataset.s=src;if(src)im.src=src;else im.removeAttribute('src')}}}
 function modeSync(){thumbSync();const sit=S.mode==='sit';$('rowExpr').hidden=!sit;for(const id of['rowPose','rowFloor'])$(id).hidden=sit;for(const id of['gestRow','rowHair','rowDeco'])if($(id))$(id).hidden=!sit;document.querySelectorAll('.wearRow').forEach(r=>r.hidden=sit);$('wearNote').hidden=!sit;$('standNote').hidden=sit;$('selfie').hidden=!sit;
-  [...$('shot').children].forEach(c=>{c.hidden=sit!==(c.dataset.v==='bust'||c.dataset.v==='face')});
-  $('modeNote').textContent=sit?'의자에 앉아 방송합니다. 지금은 얼굴과 상반신만 보이고, 의자에 앉은 온몸 그림은 준비 중입니다. 표정 25종, 손짓, 머리 모양을 씁니다.':'의자 옆에 서서 방송합니다. 온몸이 보이고, 자세와 옷을 고릅니다. 의자 그림은 준비 중입니다.'}
+  [...$('shot').children].forEach(c=>{const bf=c.dataset.v==='bust'||c.dataset.v==='face';c.hidden=sit?!(bf||ST[S.who]):bf});
+  $('modeNote').textContent=sit?'의자에 앉아 방송합니다. 가슴 위와 얼굴에서는 표정 25종, 손짓, 머리 모양을 씁니다. 카메라 탭의 담는 범위를 전신·무릎 위·허리 위로 바꾸면 의자에 앉은 온몸이 보입니다(눈 깜빡임, 말하기, 기본 머리).':'의자 옆에 서서 방송합니다. 온몸이 보이고, 자세와 옷을 고릅니다. 의자는 옆에 놓입니다.'}
 group('pose',[['quiet','기본 서기']],()=>'quiet',()=>{});
 chips('poseSoon',[['a','차렷'],['b','앉기'],['c','손 흔들기'],['d','팔짱'],['e','걷기'],['f','옆차기']],null,null,true);
 const EXPR=[['base','기본 얼굴',0,0],['closed','눈 감음',1,0],['small','입 조금 벌림',0,1],['wide','입 크게 벌림',0,2],['laugh','눈 감고 크게 웃음',1,2],['hum','눈 감고 입 조금',1,1],['half','눈 반쯤 감음',2,0],['wink','윙크',3,0]];
@@ -292,7 +295,17 @@ $('roll').oninput=e=>{S.roll=+e.target.value;sync()};$('pitch').oninput=e=>{S.pi
 sync();
 const ok=im=>im&&im.complete&&im.naturalWidth>0;
 function tinted(k,im,col){const id=k+col;if(TINT[id])return TINT[id];const c=document.createElement('canvas');c.width=1024;c.height=1536;const x=c.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='color';x.fillStyle=col;x.fillRect(0,0,1024,1536);x.globalCompositeOperation='destination-in';x.drawImage(im,0,0);const ks=Object.keys(TINT);if(ks.length>12)delete TINT[ks[0]];return TINT[id]=c}
-function drawChar(w,a,t,alpha){
+// 의자에 앉은 온몸: 머리카락 뒤 → 앉은 그림(의자 포함) → 눈·입 조각 → 머리카락 앞. 몸과 의자는 가만히 있고 머리카락만 조금 흔들린다
+function drawSit(t,alpha){const w=S.who,m=ST[w],live=S.sway&&!S.pause,sw=live?Math.sin(t*1.1)*0.006:0,c01=x=>x<0?0:x>1?1:x;
+  const put=(n,a,rot)=>{const im=zimg(w,n);if(!ok(im))return;g.save();g.globalAlpha=alpha*a;if(rot){g.translate(m.cx,m.top+60);g.rotate(rot);g.translate(-m.cx,-m.top-60)}g.drawImage(im,0,0);g.restore()};
+  if(S.hair)put('hair_H00_back',1,sw*1.4);put('B',1);
+  const ms=c01(AV.mouth/0.4),mw=c01((AV.mouth-0.4)/0.6);if(ms>0.02)put('p_mouth_small',ms);if(mw>0.02)put('p_mouth_wide',mw);
+  const ec=Math.max(c01((AV.eye-0.3)/0.3),AV.wink);if(ec>0.02)put('p_eyes_closed',ec);
+  if(S.hair)put('hair_H00_front',1,sw)}
+// 서 있을 때는 빈 의자를 옆에 놓는다. 앉은 그림의 머리 크기에 맞춰 줄이고, 의자 아래 끝을 발 높이에 맞춘다
+function drawChair(w,a,alpha){const z=ST[w],im=z&&zimg(w,'chair'),m=LM[w+'_'+a];if(!z||!ok(im)||!m||!m.feet)return;const sc=(m.neck-m.top)/(z.neck-z.top),b=z.chair.bbox,cw=(b[2]-b[0])*sc,x0=Math.min(m.cx+40,1024-cw-6);
+  g.save();g.globalAlpha=alpha;g.drawImage(im,b[0],b[1],b[2]-b[0],b[3]-b[1],x0,m.feet-(b[3]-b[1])*sc,cw,(b[3]-b[1])*sc);g.restore()}
+function drawChar(w,a,t,alpha){if(S.mode==='stand')drawChair(w,a,alpha);
   const br=S.sway&&!S.pause?Math.sin(t*1.6):0,sw=S.sway&&!S.pause?Math.sin(t*1.1)*0.006:0,m=LM[w+'_'+a]||{top:140,cx:512};
   const put=(p,dy,rot,col)=>{let im=IMG[key(w,a,p)];if(!ok(im))return;if(col)im=tinted(key(w,a,p),im,col);g.save();g.globalAlpha=alpha;if(rot){g.translate(m.cx,m.top+110);g.rotate(rot);g.translate(-m.cx,-m.top-110)}g.drawImage(im,0,dy||0);g.restore()};
   const eyes=S.blinkT>=0?1:S.eyes,mouth=S.talk?S.talkMouth:S.mouth;
@@ -337,7 +350,7 @@ function drawSelfie(t,alpha){const w=selfKey(),m=SF[w],live=S.sway&&!S.pause,now
   if(E&&m.expr[E].fx)put(E+'_fx',{a:xf,dy:live?Math.sin(t*3)*2:0});
   g.restore();
 }
-function view(){if(useSelfie()){const m=SF[selfKey()];let y0=0,y1=1024;if(S.shot==='face'){y0=m.top-70;y1=m.neck+40}return {k:1024/(y1-y0)*S.dist,cx:S.shot==='face'?m.cx:512,cy:(y0+y1)/2,m:{},self:true}}const m=LM[S.who+'_'+S.ang]||{top:140,feet:1408,cx:512,neck:318},H=m.feet-m.top;
+function view(){if(useSit()){const m=ST[S.who],Hh=m.feet-m.top;let y0=0,y1=1536;if(S.shot==='knee'){y0=m.top-40;y1=m.top+Hh*0.62}else if(S.shot==='waist'){y0=m.top-40;y1=m.top+Hh*0.42}return {k:1536/(y1-y0)*S.dist,cx:S.shot==='full'?512:m.cx,cy:(y0+y1)/2,m:{},sit:true}}if(useSelfie()){const m=SF[selfKey()];let y0=0,y1=1024;if(S.shot==='face'){y0=m.top-70;y1=m.neck+40}return {k:1024/(y1-y0)*S.dist,cx:S.shot==='face'?m.cx:512,cy:(y0+y1)/2,m:{},self:true}}const m=LM[S.who+'_'+S.ang]||{top:140,feet:1408,cx:512,neck:318},H=m.feet-m.top;
   let y0=0,y1=1536,cx=512;
   if(S.shot==='knee'){y0=m.top-40;y1=m.top+H*0.74}
   else if(S.shot==='waist'){y0=m.top-40;y1=m.top+H*0.52}
@@ -354,7 +367,7 @@ function buildCams(){const V=$('views'),R=$('camrows');V.textContent='';R.textCo
     const r=document.createElement('div');r.className='camrow';r.id='camr'+i;r.innerHTML='<b>카메라 '+(i+1)+'</b><div class="chips" id="cdev'+i+'"></div><div class="chips" id="cpos'+i+'"></div><div class="chips" id="cpit'+i+'"></div>';R.appendChild(r);
     group('cdev'+i,Object.entries(DEV).map(([k,d])=>[k,d.label]),()=>c.dev,v=>{c.dev=v;layoutCams()});
     group('cpos'+i,[['v00','정면'],['v30','대각선 30도']],()=>c.ang,v=>{c.ang=v;layoutCams()});
-    group('cpit'+i,ANG.map(a=>[a[0],a[1].slice(0,a[1].indexOf(' ')>0?a[1].indexOf(' '):9)]),()=>c.pit,v=>{c.pit=+v;layoutCams()})});
+    group('cpit'+i,ANG.map(a=>[a[0],angName(a[0])]),()=>c.pit,v=>{c.pit=+v;layoutCams()})});
   group('ncam',[[1,'카메라 1대'],[2,'2대'],[3,'3대']],()=>NC,v=>{NC=+v;layoutCams()});
   chips('posSoon',[['a','60도'],['b','옆 90도'],['c','뒤 대각선']],null,null,true);layoutCams()}
 function layoutCams(){CAMS.forEach((c,i)=>{const d=DEV[c.dev],cn=$('cam'+i),on=i<NC;$('camf'+i).style.display=on?'':'none';$('camr'+i).style.display=on?'':'none';cn.width=d.w*2;cn.height=d.h*2;cn.style.width=d.w+'px';cn.setAttribute('aria-label','카메라 '+(i+1)+' 화면을 큰 화면으로 보내기');
@@ -365,7 +378,7 @@ function layoutCams(){CAMS.forEach((c,i)=>{const d=DEV[c.dev],cn=$('cam'+i),on=i
   P.innerHTML=h;sync()}
 function paintCam(cn,c){const d=DEV[c.dev],keep={ang:S.ang,shot:S.shot,dist:S.dist,roll:S.roll,fade:S.fade,pitch:S.pitch},g0=g;const ds=devShot(c.dev);S.ang=c.ang;S.shot=ds[0];S.dist=ds[1];S.pitch=c.pit;S.roll=0;S.fade=1;fetchSet(S.who,S.ang);
   const v=view(),ch=v.self?1024:1536,W=cn.width,H=cn.height,k=v.k*H/ch;const kk=tiltK(),kl=v.self?lensK(DCM[c.dev]/ds[1]):0;g=(kk||kl?offc(cn.id,W,H):cn).getContext('2d');g.setTransform(1,0,0,1,0,0);g.fillStyle='#fff';g.fillRect(0,0,W,H);g.translate(W/2,H/2);g.scale(k,k);g.translate(-v.cx,-v.cy);
-  if(v.self)drawSelfie(tp,1);else drawChar(S.who,S.ang,tp,1);
+  if(v.self)drawSelfie(tp,1);else if(v.sit)drawSit(tp,1);else drawChar(S.who,S.ang,tp,1);
   if(kl){const c2=cn.getContext('2d'),fa=faceAt(v,W,H,k);c2.setTransform(1,0,0,1,0,0);c2.fillStyle='#fff';c2.fillRect(0,0,W,H);lensCopy(c2,OFF[cn.id],{kk,k:kl,cx:fa[0],cy:fa[1]})}else if(kk)tiltCopy(cn.getContext('2d'),OFF[cn.id],kk);
   g=g0;Object.assign(S,keep);return v.self}
 buildCams();
@@ -440,9 +453,9 @@ linkBuild();
 // 카메라 자리: 위에서 본 그림. 그림이 있는 자리(정면, 대각선 30도)는 눌러서 옮기고, 없는 자리는 점선으로만 보인다
 const SPOTS=[[0,'정면','v00'],[30,'대각선 30도','v30'],[60,'60도',null],[90,'옆 90도',null],[135,'뒤 대각선',null],[-30,'반대쪽 30도',null],[-60,'반대쪽 60도',null],[-90,'반대쪽 옆',null],[-135,'반대쪽 뒤',null]];
 let mapKey='';
-function sideDraw(){const X=92,Y=84,r=120,cur=S.pitch>5?20:S.pitch<-5?-20:0;
+function sideDraw(){const X=92,Y=84,r=120,cur=S.pitch>=15?20:S.pitch>=6?10:S.pitch<=-15?-20:S.pitch<=-6?-10:0;
   let h='<path d="M'+(X-26)+' 170 Q'+(X-30)+' 128 '+X+' 122 Q'+(X+30)+' 128 '+(X+26)+' 170z" fill="#e8e3f3" stroke="#9aa1bd"/><circle cx="'+X+'" cy="'+Y+'" r="26" fill="#f3d9e2" stroke="#c93a66"/><path d="M'+(X+24)+' '+(Y-5)+'l10 7l-10 5z" fill="#c93a66"/><circle cx="'+(X+12)+'" cy="'+(Y-5)+'" r="2.5" fill="#27376f"/><text x="'+(X-8)+'" y="'+(Y+22)+'" text-anchor="middle" font-size="10" fill="#5d6178">옆모습</text>';
-  for(const [p,l] of [[20,'위에서'],[0,'눈높이'],[-20,'아래에서']]){const a=p*1.6*Math.PI/180,x=X+r*Math.cos(a),y=Y-5-r*Math.sin(a),on=p===cur;
+  for(const [p,l] of [[20,'위에서'],[10,'조금 위'],[0,'눈높이'],[-10,'조금 아래'],[-20,'아래에서']]){const a=p*1.6*Math.PI/180,x=X+r*Math.cos(a),y=Y-5-r*Math.sin(a),on=p===cur;
     h+='<g role="button" tabindex="0" data-v="'+p+'" aria-pressed="'+on+'" aria-label="'+l+' 보는 높이로 옮기기">'+(on?'<line x1="'+(X+34)+'" y1="'+(Y-3)+'" x2="'+(x-14)+'" y2="'+y+'" stroke="#c93a66" stroke-dasharray="4 3"/>':'')+'<circle cx="'+x+'" cy="'+y+'" r="13" fill="'+(on?'#27376f':'#fff')+'" stroke="#27376f" stroke-width="2"/><rect x="'+(x-6)+'" y="'+(y-4)+'" width="12" height="8" rx="2" fill="'+(on?'#fff':'#27376f')+'"/><text x="'+(x+19)+'" y="'+(y+4)+'" font-size="12" fill="#27376f">'+l+'</text></g>'}
   $('mapSide').innerHTML=h;$('mapSide').querySelectorAll('[role=button]').forEach(e=>{const go=()=>{S.pitch=+e.dataset.v;$('pitch').value=S.pitch;sync()};e.onclick=go;e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();go()}}})}
 function mapDraw(){const key=S.ang+'|'+S.dist+'|'+S.who+'|'+S.pitch;if(key===mapKey)return;mapKey=key;sideDraw();const X=150,Y=84,rad=a=>a*Math.PI/180,r=78+Math.min(2,S.dist-1)*12;
@@ -470,7 +483,7 @@ function frame(ms){
   g.setTransform(1,0,0,1,0,0);g.fillStyle='#fff';g.fillRect(0,0,Wo,ch);
   g.translate(Wo/2,ch/2);g.rotate(S.roll*Math.PI/180);g.scale(v.k*zs,v.k*zs);g.translate(-v.cx,-v.cy);
   if(S.floor&&v.m.feet){g.save();g.globalAlpha=0.16;g.fillStyle='#3a4266';g.beginPath();g.ellipse(v.m.cx,v.m.feet-4,190,26,0,0,7);g.fill();g.restore()}
-  if(v.self)drawSelfie(tp,1);else{if(S.fade<1&&S.prev)drawChar(S.prev.who,S.prev.ang,tp,1-S.fade);
+  if(v.self)drawSelfie(tp,1);else if(v.sit)drawSit(tp,1);else{if(S.fade<1&&S.prev)drawChar(S.prev.who,S.prev.ang,tp,1-S.fade);
   drawChar(S.who,S.ang,tp,S.fade)}
   if(lens){g=GM;const a=WIN[S.dev],ww=a[0]>=a[1]?1024:Math.round(1024*a[0]/a[1]),wh=a[0]>=a[1]?Math.round(1024*a[1]/a[0]):1024,wx=(1024-ww)/2,wy=(1024-wh)/2,dw=Wo*wh/1024,fa=faceAt(v,Wo,1024,v.k*zs),hand=S.place==='phone_hand'&&S.sway&&!S.pause;
     GM.setTransform(1,0,0,1,0,0);GM.fillStyle='#e4e6f0';GM.fillRect(0,0,1024,1024);lensCopy(GM,OFF.main,{kk:kkM,k:lensK(camCm()),cx:fa[0],cy:fa[1],dx:512-dw/2,dy:wy+(hand?Math.sin(tp*1.7)*3:0),dw,clip:[wx,wy,ww,wh],rot:hand?Math.sin(tp*1.1)*0.006:0});GM.strokeStyle='#9aa1bd';GM.lineWidth=2;GM.strokeRect(wx+1,wy+1,ww-2,wh-2)}

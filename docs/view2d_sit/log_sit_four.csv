@@ -1,0 +1,29 @@
+﻿time,key,status,seconds,tries,model,quality,size,refs,message
+2027-01-02T15:09:52+09:00,sit_haru_B,ok,21.0,1,ChatGPT image generation,,1024x1536,refs/stand_haru_dress.png,생성 완료
+2027-01-02T15:15:39+09:00,sit_haru_chair,ok,61.1,1,ChatGPT image generation,,1024x1536,out:sit_haru_B,생성 완료
+2027-01-02T15:17:46+09:00,sit_haru_P1_eyes_closed,ok,213.9,1,ChatGPT image generation,,1024x1536,out:sit_haru_B,생성 완료
+2027-01-02T15:15:05+09:00,sit_haru_P4_mouth_small,ok,44.8,1,ChatGPT image generation,,1024x1536,out:sit_haru_B,생성 완료
+2027-01-02T15:17:28+09:00,sit_haru_P5_mouth_wide,ok,185.3,1,ChatGPT image generation,,1024x1536,out:sit_haru_B,생성 완료
+2027-01-02T15:15:49+09:00,sit_haru_H00_full,ok,97.6,1,ChatGPT image generation,,1024x1536,out:sit_haru_B;refs/wig_haru_H00.png,생성 완료
+2027-01-02T15:16:52+09:00,sit_haru_H00_only,ok,17.8,1,ChatGPT image generation,,1024x1536,out:sit_haru_H00_full,생성 완료
+2027-01-02T15:12:58+09:00,sit_moa_B,ok,208.0,1,ChatGPT image generation,,1024x1536,refs/stand_moa_dress.png,생성 완료
+2027-01-02T15:17:00+09:00,sit_moa_chair,ok,168.7,1,ChatGPT image generation,,1024x1536,out:sit_moa_B,생성 완료
+2027-01-02T15:14:27+09:00,sit_moa_P1_eyes_closed,ok,15.1,1,ChatGPT image generation,,1024x1536,out:sit_moa_B,생성 완료
+2027-01-02T15:17:31+09:00,sit_moa_P4_mouth_small,ok,199.6,1,ChatGPT image generation,,1024x1536,out:sit_moa_B,생성 완료
+2027-01-02T15:16:52+09:00,sit_moa_P5_mouth_wide,ok,115.7,1,ChatGPT image generation,,1024x1536,out:sit_moa_B,생성 완료
+2027-01-02T15:16:43+09:00,sit_moa_H00_full,ok,151.0,1,ChatGPT image generation,,1024x1536,out:sit_moa_B;refs/wig_moa_H00.png,생성 완료
+2027-01-02T15:19:42+09:00,sit_moa_H00_only,ok,81.7,3,ChatGPT image generation,,1024x1536,out:sit_moa_H00_full,생성 완료; 가발의 얼굴 빈 공간 복원
+2027-01-02T15:10:54+09:00,sit_sia_B,ok,83.5,1,ChatGPT image generation,,1024x1536,refs/stand_sia_dress.png,생성 완료
+2027-01-02T15:16:24+09:00,sit_sia_chair,ok,132.4,1,ChatGPT image generation,,1024x1536,out:sit_sia_B,생성 완료
+2027-01-02T15:16:05+09:00,sit_sia_P1_eyes_closed,ok,79.0,1,ChatGPT image generation,,1024x1536,out:sit_sia_B,생성 완료
+2027-01-02T15:14:42+09:00,sit_sia_P4_mouth_small,ok,14.8,1,ChatGPT image generation,,1024x1536,out:sit_sia_B,생성 완료
+2027-01-02T15:15:05+09:00,sit_sia_P5_mouth_wide,ok,22.7,1,ChatGPT image generation,,1024x1536,out:sit_sia_B,생성 완료
+2027-01-02T15:15:23+09:00,sit_sia_H00_full,ok,17.9,1,ChatGPT image generation,,1024x1536,out:sit_sia_B;refs/wig_sia_H00.png,생성 완료
+2027-01-02T15:16:07+09:00,sit_sia_H00_only,ok,41.3,1,ChatGPT image generation,,1024x1536,out:sit_sia_H00_full,생성 완료
+2027-01-02T15:12:14+09:00,sit_teacher_B,ok,163.8,1,ChatGPT image generation,,1024x1536,refs/stand_teacher_dress.png,생성 완료
+2027-01-02T15:16:05+09:00,sit_teacher_chair,ok,33.7,1,ChatGPT image generation,,1024x1536,out:sit_teacher_B,생성 완료
+2027-01-02T15:16:20+09:00,sit_teacher_P1_eyes_closed,ok,41.1,1,ChatGPT image generation,,1024x1536,out:sit_teacher_B,생성 완료
+2027-01-02T15:17:03+09:00,sit_teacher_P4_mouth_small,ok,46.8,1,ChatGPT image generation,,1024x1536,out:sit_teacher_B,생성 완료
+2027-01-02T15:16:26+09:00,sit_teacher_P5_mouth_wide,ok,20.7,1,ChatGPT image generation,,1024x1536,out:sit_teacher_B,생성 완료
+2027-01-02T15:17:12+09:00,sit_teacher_H00_full,ok,64.0,1,ChatGPT image generation,,1024x1536,out:sit_teacher_B;refs/wig_teacher_H00.png,생성 완료
+2027-01-02T15:19:42+09:00,sit_teacher_H00_only,ok,32.7,2,ChatGPT image generation,,1024x1536,out:sit_teacher_H00_full,생성 완료; 가발의 얼굴 빈 공간 복원

@@ -51,6 +51,9 @@ def run(src,odir,who):
         vis&=~((O.min(2)>238)&fB&(np.abs(F.astype(int)-Bi).sum(2)<130))
         # 머리카락만 그린 그림에는 몸 뒤로 넘어간 머리카락도 있다. 그 자리에서 얹은 그림이 옷 색(밝고 옅은 색)이고 밑그림과 조금만 다르면 옷 주름 차이이므로 뺀다
         vis&=~((F.min(2)>150)&(F.max(2).astype(int)-F.min(2)<45)&fB&(B.min(2)>150)&(np.abs(F.astype(int)-Bi).sum(2)<130))
+        # 턱 아래 가운데(목과 옷깃)에서는, 얹은 그림의 색이 머리카락만 그린 그림의 색과 다르면 머리카락이 아니다. 얹은 그림에서 목이나 옷깃이 밑그림과 조금 다르게 그려져 겹선이 생기는 것을 막는다
+        nz=np.zeros_like(vis);nz[top+int((neck-top)*.8):neck+int((neck-top)*.45),cx-int(M['head_w']*.42):cx+int(M['head_w']*.42)]=True
+        vis&=~(nz&ND.binary_erosion(fB,iterations=3)&(np.abs(F.astype(int)-O.astype(int)).sum(2)>100))
         vis=ND.binary_closing(vis,iterations=1);lab,n=ND.label(~vis);sz=ND.sum(~vis,lab,range(1,n+1));vis|=np.isin(lab,[i+1 for i,s in enumerate(sz) if s<150])
         save(F,soft(ND.binary_dilation(vis,iterations=1)&fF,1.2),f'{d}/hair_{h}_front.webp');save(O,soft(fO,0.8),f'{d}/hair_{h}_back.webp')
         st=fB|fO;M['hair'][h]=dict(restack_overlap=round(float((st&fF).sum()/(st|fF).sum()),3))

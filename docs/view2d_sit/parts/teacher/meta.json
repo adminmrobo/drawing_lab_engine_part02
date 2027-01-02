@@ -1,0 +1,39 @@
+{
+ "size": [
+  1024,
+  1536
+ ],
+ "top": 35,
+ "neck": 287,
+ "feet": 1507,
+ "cx": 511,
+ "head_w": 206,
+ "patch": {
+  "eyes_closed": {
+   "pieces": 11,
+   "outline_overlap": 0.998
+  },
+  "mouth_small": {
+   "pieces": 7,
+   "outline_overlap": 0.997
+  },
+  "mouth_wide": {
+   "pieces": 6,
+   "outline_overlap": 0.997
+  }
+ },
+ "hair": {
+  "H00": {
+   "restack_overlap": 0.983
+  }
+ },
+ "chair": {
+  "bbox": [
+   214,
+   398,
+   807,
+   1426
+  ],
+  "same_place": 0.935
+ }
+}
